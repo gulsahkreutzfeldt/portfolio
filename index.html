@@ -174,6 +174,20 @@ a.work-link:hover .work-cta svg{transform:translateX(3px)}
 .tile-1{background:linear-gradient(135deg,#eceefc,#d6d9f7)}
 .tile-img{aspect-ratio:16/9;background:#111} /* real thumbnail, kept at its own 16:9 so nothing is cropped (2026-11-29) */
 .tile-img img{display:block;width:100%;height:100%;object-fit:cover}
+/* image viewer (2026-11-29): click a thumbnail to see it large */
+button.tile{border:0;padding:0;margin:0;width:100%;font:inherit;color:inherit;cursor:zoom-in}
+button.tile:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.lightbox{border:0;padding:0;background:transparent;max-width:min(1400px,92vw);max-height:none;overflow:visible;margin:auto;top:28px}
+.lightbox::backdrop{background:rgba(17,16,15,.82)}
+.lightbox img{display:block;width:100%;height:auto;max-height:calc(88vh - 64px);object-fit:contain;border-radius:14px}
+.lightbox[open]{animation:lb-in calc(260ms*var(--t)) var(--ease)}
+@keyframes lb-in{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+.lb-close{position:absolute;top:-56px;right:0;width:44px;height:44px;border-radius:50%;border:0;background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 0 var(--ink);transition:transform calc(160ms*var(--t)) var(--ease)}
+.lb-close:hover{transform:translateY(-1px)}
+.lb-close:active{transform:translateY(2px);box-shadow:0 0 0 var(--ink)}
+.lb-close:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.lb-close svg{width:22px;height:22px;fill:currentColor}
+html:has(.lightbox[open]){overflow:hidden}
 #aviv .tile{box-shadow:0 2px 6px rgba(17,16,15,.08),0 18px 36px -14px rgba(17,16,15,.35)} /* soft depth for the final thumbnail (2026-11-29) */
 [data-theme="dark"] #aviv .tile{box-shadow:0 2px 6px rgba(0,0,0,.3),0 18px 36px -14px rgba(0,0,0,.7)}
 .tile-2{background:linear-gradient(135deg,#f4edf3,#e2d1de)}
@@ -477,7 +491,7 @@ a.case-head{color:inherit;text-decoration:none}
       <div class="gallery">
         <article class="work soon" id="aviv" data-reveal>
           <div class="work-link">
-            <span class="tile tile-1 tile-img"><img src="images/aviv-thumb.webp" width="2000" height="1125" loading="lazy" decoding="async" alt="AVIV Group, Immowelt: Better listings, better visibility. 12k+ real estate agents in Germany and France, 14 days to give agents a reason to act. Next to it, the Immowelt listing page with its recommendation panel."></span>
+            <button type="button" class="tile tile-1 tile-img zoom" data-zoom aria-haspopup="dialog" aria-label="View the AVIV thumbnail larger"><img src="images/aviv-thumb.webp" width="2000" height="1125" loading="lazy" decoding="async" alt="AVIV Group, Immowelt: Better listings, better visibility. 12k+ real estate agents in Germany and France, 14 days to give agents a reason to act. Next to it, the Immowelt listing page with its recommendation panel."></button>
             <span class="work-text">
               <span class="tags"><span class="tag">B2B</span><span class="tag">Product strategy</span></span>
               <span class="work-title">Changing where the product starts at <span class="accent">Immowelt and SeLoger</span></span>
@@ -792,6 +806,24 @@ a.case-head{color:inherit;text-decoration:none}
     kws.forEach(function(k){ kio.observe(k); });
   })();
 
+})();
+</script>
+<dialog class="lightbox" id="lightbox" aria-label="Image preview">
+  <button class="lb-close" type="button" aria-label="Close image"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg></button>
+  <img alt="">
+</dialog>
+<script>
+(function(){
+  var dlg=document.getElementById('lightbox'); if(!dlg||!dlg.showModal) return;
+  var img=dlg.querySelector('img');
+  document.querySelectorAll('[data-zoom]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var src=b.querySelector('img'); img.src=src.currentSrc||src.src; img.alt=src.alt;
+      dlg.showModal(); dlg.querySelector('.lb-close').focus();
+    });
+  });
+  dlg.querySelector('.lb-close').addEventListener('click',function(){dlg.close();});
+  dlg.addEventListener('click',function(e){ if(e.target===dlg) dlg.close(); });
 })();
 </script>
 </body>
