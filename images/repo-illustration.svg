@@ -2,20 +2,20 @@
   <title id="t">Illustration: research recordings and transcripts flow through an AI agent and come out as a searchable set of recommendations</title>
   <defs>
     <style>
-      .flow{fill:none;stroke:#6f6f6f;stroke-width:5;stroke-linecap:round;stroke-dasharray:0 16;animation:m 1.4s linear infinite}
+      .flow{fill:none;stroke:#c9c9c9;stroke-width:5;stroke-linecap:round;stroke-dasharray:0 16;animation:m 1.4s linear infinite}
       @keyframes m{to{stroke-dashoffset:-16}}
       @media (prefers-reduced-motion: reduce){.flow{animation:none}}
-      .ln{stroke:#9c9c9c;stroke-width:10;stroke-linecap:round}
+      .ln{stroke:#cfcfcf;stroke-width:10;stroke-linecap:round}
     </style>
   </defs>
 
-  <rect width="1600" height="900" fill="#242424"/>
+  <rect width="1600" height="900" fill="#ececec"/>
 
   <!-- left: recordings and transcripts -->
-  <rect x="190" y="230" width="320" height="400" rx="20" fill="#9a9a9a" transform="rotate(-6 350 430)"/>
-  <rect x="230" y="260" width="320" height="400" rx="20" fill="#b4b4b4"/>
-  <circle cx="300" cy="330" r="28" fill="#5a5a5a"/>
-  <path d="M291 316 L314 330 L291 344 Z" fill="#b4b4b4"/>
+  <rect x="190" y="230" width="320" height="400" rx="20" fill="#dcdcdc" transform="rotate(-6 350 430)"/>
+  <rect x="230" y="260" width="320" height="400" rx="20" fill="#e2e2e2"/>
+  <circle cx="300" cy="330" r="28" fill="#c4c4c4"/>
+  <path d="M291 316 L314 330 L291 344 Z" fill="#e2e2e2"/>
   <line class="ln" x1="350" y1="330" x2="490" y2="330"/>
   <line class="ln" x1="272" y1="430" x2="508" y2="430"/>
   <line class="ln" x1="272" y1="490" x2="470" y2="490"/>
@@ -26,8 +26,8 @@
   <path class="flow" d="M570 520 C650 520 660 450 730 450"/>
 
   <!-- middle: the AI agent -->
-  <circle cx="800" cy="450" r="70" fill="#b4b4b4"/>
-  <path d="M800 406 C806 434 816 444 844 450 C816 456 806 466 800 494 C794 466 784 456 756 450 C784 444 794 434 800 406 Z" fill="#5a5a5a"/>
+  <circle cx="800" cy="450" r="70" fill="#e2e2e2"/>
+  <path d="M800 406 C806 434 816 444 844 450 C816 456 806 466 800 494 C794 466 784 456 756 450 C784 444 794 434 800 406 Z" fill="#c4c4c4"/>
 
   <!-- flows out -->
   <path class="flow" d="M870 450 C930 450 950 370 1010 370"/>
@@ -35,17 +35,17 @@
   <path class="flow" d="M870 450 C930 450 950 650 1010 650"/>
 
   <!-- right: a searchable repository -->
-  <rect x="1010" y="200" width="400" height="76" rx="38" fill="#b4b4b4"/>
-  <circle cx="1058" cy="236" r="14" fill="none" stroke="#5a5a5a" stroke-width="7"/>
-  <line x1="1068" y1="246" x2="1082" y2="260" stroke="#5a5a5a" stroke-width="7" stroke-linecap="round"/>
+  <rect x="1010" y="200" width="400" height="76" rx="38" fill="#e2e2e2"/>
+  <circle cx="1058" cy="236" r="14" fill="none" stroke="#c4c4c4" stroke-width="7"/>
+  <line x1="1068" y1="246" x2="1082" y2="260" stroke="#c4c4c4" stroke-width="7" stroke-linecap="round"/>
   <line class="ln" x1="1110" y1="238" x2="1300" y2="238"/>
 
-  <g fill="#b4b4b4">
+  <g fill="#e2e2e2">
     <rect x="1010" y="320" width="400" height="100" rx="18"/>
     <rect x="1010" y="460" width="400" height="100" rx="18"/>
     <rect x="1010" y="600" width="400" height="100" rx="18"/>
   </g>
-  <g fill="none" stroke="#5a5a5a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+  <g fill="none" stroke="#c4c4c4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
     <path d="M1050 370 L1061 381 L1080 360"/>
     <path d="M1050 510 L1061 521 L1080 500"/>
     <path d="M1050 650 L1061 661 L1080 640"/>
