@@ -19,10 +19,17 @@ SKIP = ("invite your friends",)  # housekeeping posts that are not writing
 START, END = "<!-- WRITING:START -->", "<!-- WRITING:END -->"
 
 
+UA = "Mozilla/5.0 (compatible; portfolio-newsletter-sync; +https://gulsahkreutzfeldt.com)"
+
+
 def fetch(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "portfolio-writing-sync"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return r.read()
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/rss+xml, application/xml;q=0.9, */*;q=0.8"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return r.read()
+    except Exception as e:  # shown as a GitHub annotation, readable without signing in
+        print("::error::could not read the feed: %r" % (e,))
+        sys.exit(1)
 
 
 def clean(text):
