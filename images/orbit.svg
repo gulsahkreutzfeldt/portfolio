@@ -1,0 +1,6 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="361.961" height="188.381" viewBox="0 0 361.961 188.381" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="stroke0_0_100" fill="white">
+<path d="M361.961 94.1907C361.961 146.211 280.934 188.381 180.981 188.381C81.0278 188.381 0 146.211 0 94.1907C0 42.1706 81.0278 0 180.981 0C280.934 0 361.961 42.1706 361.961 94.1907Z"/>
+</mask>
+<ellipse id="Orbital path &#194;&#183; behind portrait" cx="180.981" cy="94.1907" rx="180.981" ry="94.1907" stroke-width="2.69116" stroke="black" mask="url(#stroke0_0_100)"/>
+</svg>
