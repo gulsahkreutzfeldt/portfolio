@@ -1,0 +1,80 @@
+"""Copy the latest posts from The Overthinker's Manual (Substack RSS) into index.html.
+
+Runs daily on GitHub Actions (.github/workflows/writing.yml), so visitors never
+connect to Substack: the posts are plain HTML in the page. Only the part between
+<!-- WRITING:START --> and <!-- WRITING:END --> is rewritten.
+
+Usage: python scripts/update-writing.py [path/to/index.html]
+"""
+import html
+import re
+import sys
+import urllib.request
+import xml.etree.ElementTree as ET
+from email.utils import parsedate_to_datetime
+
+FEED = "https://theoverthinkersmanual.substack.com/feed"
+COUNT = 3
+SKIP = ("invite your friends",)  # housekeeping posts that are not writing
+START, END = "<!-- WRITING:START -->", "<!-- WRITING:END -->"
+
+
+def fetch(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "portfolio-writing-sync"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return r.read()
+
+
+def clean(text):
+    return " ".join(html.unescape(text or "").split())
+
+
+def items(xml_bytes):
+    root = ET.fromstring(xml_bytes)
+    out = []
+    for it in root.iter("item"):
+        title = clean(it.findtext("title"))
+        if not title or title.lower().startswith(SKIP):
+            continue
+        link = (it.findtext("link") or "").strip()
+        if not link.startswith("https://"):
+            continue
+        sub = clean(it.findtext("description"))
+        when = parsedate_to_datetime(it.findtext("pubDate"))
+        out.append((when, title, sub, link))
+    out.sort(key=lambda x: x[0], reverse=True)
+    return out[:COUNT]
+
+
+def render(posts):
+    rows = []
+    for when, title, sub, link in posts:
+        date = f"{when.day} {when.strftime('%b %Y')}"
+        rows.append(
+            '        <li><a class="post" href="%s" rel="noopener">'
+            '<time datetime="%s">%s</time>'
+            '<span class="post-title">%s</span>'
+            '<span class="post-sub">%s</span></a></li>'
+            % (html.escape(link), when.strftime("%Y-%m-%d"), date, html.escape(title), html.escape(sub))
+        )
+    return START + "\n" + "\n".join(rows) + "\n        " + END
+
+
+def main():
+    path = sys.argv[1] if len(sys.argv) > 1 else "index.html"
+    page = open(path, encoding="utf-8").read()
+    if START not in page or END not in page:
+        sys.exit("markers not found in " + path)
+    posts = items(fetch(FEED))
+    if not posts:
+        sys.exit("feed returned no posts, leaving the page unchanged")
+    new = re.sub(re.escape(START) + r".*?" + re.escape(END), lambda m: render(posts), page, count=1, flags=re.S)
+    if new != page:
+        open(path, "w", encoding="utf-8", newline="\n").write(new)
+        print("updated", path)
+    else:
+        print("no change")
+
+
+if __name__ == "__main__":
+    main()

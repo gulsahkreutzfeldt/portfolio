@@ -98,7 +98,7 @@ section{scroll-margin-top:24px}
 .nav-links{display:flex;gap:clamp(14px,3vw,26px);flex-wrap:wrap}
 .nav-links a{font-size:.95rem;color:var(--ink-muted);text-decoration:none;transition:color calc(160ms*var(--t))} /* minimal menu, 2026-11-29 */
 .nav-links a:hover,.nav-links a:focus-visible{color:var(--ink)}
-@media (max-width:560px){.nav{display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px 12px}.nav-right{display:contents}.mark{grid-area:1/1}.pill{grid-area:1/2}.nav-links{grid-area:2/1;gap:18px}.switch{grid-area:2/2;justify-self:end}}
+@media (max-width:560px){.nav{display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px 12px}.nav-right{display:contents}.mark{grid-area:1/1}.pill{grid-area:1/2;white-space:nowrap}.nav-links{grid-area:2/1/3/3;gap:16px;flex-wrap:nowrap}.nav-links a{font-size:.92rem;white-space:nowrap}.switch{grid-area:2/2;justify-self:end}.switch .track+span{display:none}}
 
 .switch{display:inline-flex;align-items:center;gap:10px;background:none;border:0;padding:4px;cursor:pointer;color:var(--ink-muted);font-size:.92rem}
 .switch .track{width:38px;height:22px;border-radius:999px;border:1.5px solid var(--ink);background:var(--surface);position:relative;transition:background-color calc(200ms*var(--t))}
@@ -323,6 +323,15 @@ a.case-head{color:inherit;text-decoration:none}
   .map > .node{margin-bottom:0}
 }
 
+/* writing: latest Substack posts, filled daily by scripts/update-writing.py (2026-11-29) */
+.posts{list-style:none;margin:0 0 22px;padding:0;max-width:calc((100% - var(--space-gutter))*7/12);border-top:1px solid var(--line)}
+.posts li{border-bottom:1px solid var(--line)}
+.post{display:grid;gap:2px;padding:16px 0;color:inherit;text-decoration:none}
+.post time{font-size:.8rem;color:var(--ink-muted);font-variant-numeric:tabular-nums}
+.post-title{font-weight:500;color:var(--ink);background-image:linear-gradient(var(--accent-2),var(--accent-2));background-repeat:no-repeat;background-position:0 100%;background-size:0 2px;transition:background-size calc(240ms*var(--t)) var(--ease);justify-self:start}
+.post:hover .post-title,.post:focus-visible .post-title{background-size:100% 2px}
+.post-sub{font-size:.95rem;color:var(--ink-muted)}
+@media (max-width:760px){.posts{max-width:none}}
 /* habits */
 .habits{position:relative}
 .habit{position:relative}
@@ -461,7 +470,7 @@ a.case-head{color:inherit;text-decoration:none}
   <header class="nav">
     <a class="mark" href="#top"><b></b>Gülşah Kreutzfeldt</a>
     <div class="nav-right">
-      <nav class="nav-links" aria-label="Main"><a href="#work">Work</a><a href="#how">How I lead</a><a href="#about">About</a></nav>
+      <nav class="nav-links" aria-label="Main"><a href="#work">Work</a><a href="#how">How I lead</a><a href="#about">About</a><a href="#writing">Writing</a></nav>
       <button class="switch" id="theme" role="switch" aria-checked="false" aria-label="Dark mode">
         <span class="track"><span class="knob"></span></span><span>Dark</span>
       </button>
@@ -618,6 +627,19 @@ a.case-head{color:inherit;text-decoration:none}
         </div>
         </div>
       </div>
+    </section>
+
+    <section class="block" id="writing" aria-labelledby="writing-h">
+      <h2 id="writing-h" data-reveal>Writing</h2>
+      <p class="lede" data-reveal style="--i:1">Latest from my newsletter, The Overthinker&rsquo;s Manual.</p>
+      <ul class="posts" data-reveal style="--i:2">
+        <!-- WRITING:START -->
+        <li><a class="post" href="https://theoverthinkersmanual.substack.com/p/ai-removed-the-effort-not-the-judgment" rel="noopener"><time datetime="2026-06-29">29 Jun 2026</time><span class="post-title">AI removed the effort. Not the judgment.</span><span class="post-sub">Why working faster doesn’t mean thinking less, and the questions you now have to answer before AI executes anything.</span></a></li>
+        <li><a class="post" href="https://theoverthinkersmanual.substack.com/p/your-ai-isnt-thinking-thats-the-most" rel="noopener"><time datetime="2026-06-11">11 Jun 2026</time><span class="post-title">Your AI isn’t thinking. That’s the most human thing about it.</span><span class="post-sub">An overthinker’s field notes on how UX stopped hiding the machine and started lending it our words, and why that might be the most human thing we’ve built in years</span></a></li>
+        <li><a class="post" href="https://theoverthinkersmanual.substack.com/p/why-your-perfect-design-is-killing" rel="noopener"><time datetime="2026-02-16">16 Feb 2026</time><span class="post-title">Why your “perfect” design is killing conversions: the critical thinking framework every designer needs</span><span class="post-sub">Following best practices religiously? You might be optimizing your way straight into user frustration and revenue loss. Here’s how to think like a systems designer instead of a component collector.</span></a></li>
+        <!-- WRITING:END -->
+      </ul>
+      <p data-reveal style="--i:3"><a class="link" href="https://theoverthinkersmanual.substack.com" rel="noopener">Read the newsletter</a></p>
     </section>
 
     <section class="block contact" id="contact" aria-labelledby="contact-h">
