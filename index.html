@@ -364,7 +364,7 @@ a.case-head{color:inherit;text-decoration:none}
 .stop-panel .role strong{font-weight:600;color:var(--accent)}
 .stop-panel .what p{max-width:calc((100% - var(--space-gutter))*7/12)}
 .stop-panel .what p:last-child{margin-bottom:0}
-.stop-panel .gave{margin:0;padding-left:16px;border-left:3px solid var(--accent)}
+.stop-panel .gave{margin:6px 0 0;max-width:calc((100% - var(--space-gutter))*7/12);padding-left:16px;border-left:3px solid var(--accent)}
 .stop-panel .gave b{display:block;font-size:.85rem;font-weight:500;color:var(--ink-muted);margin-bottom:2px}
 .journey-nav{display:flex;gap:10px;margin-top:24px}
 .journey-nav .btn{padding:6px 16px;font-size:.92rem;box-shadow:0 2px 0 var(--ink)}
@@ -429,7 +429,7 @@ a.case-head{color:inherit;text-decoration:none}
 .contact-row .btn:hover{box-shadow:0 3px 0 var(--ink)}
 .contact-row .btn:active{box-shadow:0 0 0 var(--ink);transform:translateY(2px)}
 /* phones: the 7-column limit would halve these, so they take the full width (must come after the rules above) */
-@media (max-width:760px){.stop-panel .what p,.contact h2{max-width:none}}
+@media (max-width:760px){.stop-panel .what p,.stop-panel .gave,.contact h2{max-width:none}}
 .foot{margin-top:clamp(56px,9vw,110px);padding:24px 0 40px;border-top:1px solid var(--line);color:var(--ink-muted);font-size:.92rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .foot-legal{display:flex;gap:18px;flex-wrap:wrap}
 .foot p{margin:0}
@@ -554,46 +554,51 @@ a.case-head{color:inherit;text-decoration:none}
           <svg class="hop" style="--k:3" viewBox="0 0 200 100" aria-hidden="true"><path d="M10.3 58.2A99 99 0 0 1 189.7 58.2"/></svg>
           <button class="stop" type="button" role="tab" id="t-arch" data-reveal style="--i:0" aria-controls="p-arch" aria-selected="false" tabindex="-1">
             <span class="when">01</span><span class="dot" aria-hidden="true"></span>
-            <span class="where">Architecture and construction</span><span class="hl">I keep the plan alive</span>
+            <span class="where">Architecture projects</span><span class="hl">Managed architecture projects for 4 to 5 years</span>
           </button>
           <button class="stop" type="button" role="tab" id="t-ma" data-reveal style="--i:1" aria-controls="p-ma" aria-selected="false" tabindex="-1">
             <span class="when">02</span><span class="dot" aria-hidden="true"></span>
-            <span class="where">M.A. Systems Thinking</span><span class="hl">How the system answers back</span>
+            <span class="where">M.A. Systems Thinking</span><span class="hl">Diagnosis before design</span>
           </button>
           <button class="stop" type="button" role="tab" id="t-verimi" data-reveal style="--i:2" aria-controls="p-verimi" aria-selected="false" tabindex="-1">
             <span class="when">03</span><span class="dot" aria-hidden="true"></span>
-            <span class="where">Verimi, digital identity</span><span class="hl">Calculated risks, regulated ground</span>
+            <span class="where">Verimi, digital identity</span><span class="hl">Turned a paper process into a digital product</span>
           </button>
           <button class="stop" type="button" role="tab" id="t-aviv" data-reveal style="--i:3" aria-controls="p-aviv" aria-selected="false" tabindex="-1">
             <span class="when">04</span><span class="dot" aria-hidden="true"></span>
-            <span class="where">AVIV Group, real estate</span><span class="hl">Design for perceived value</span>
+            <span class="where">AVIV Group, real estate</span><span class="hl">Launched a new paid product</span>
           </button>
           <button class="stop" type="button" role="tab" id="t-db" data-reveal style="--i:4" aria-controls="p-db" aria-selected="false" tabindex="-1">
             <span class="when">Current</span><span class="dot" aria-hidden="true"></span>
-            <span class="where">Deutsche Bank, now</span><span class="hl">Research that moves the roadmap</span>
+            <span class="where">Deutsche Bank, now</span><span class="hl">Focused on the design decision cycle</span>
           </button>
           </div>
         </div>
         <div class="stop-panels" data-reveal style="--i:5">
         <div class="stop-panel" role="tabpanel" id="p-arch" aria-labelledby="t-arch" tabindex="0">
           <p class="role">Project manager, about four to five years</p>
-          <div class="what"><p>I ran several projects at once, each with a full cast of stakeholders. In large organizations people forget what needs to be done. I keep track, manage expectations and keep the work moving, today at program level. In 2019 I taught myself product design.</p></div>
+          <div class="what"><p>I managed architecture projects where clients, engineers and contractors each pulled in a different direction. My job was to hold the vision, make the trade-offs explicit and still deliver. I run product work the same way: one direction, clear decisions, no surprises at the end.</p></div>
+          <p class="gave"><b>What I bring</b>Turning competing interests into one plan that ships</p>
         </div>
         <div class="stop-panel" role="tabpanel" id="p-ma" aria-labelledby="t-ma" tabindex="0">
           <p class="role">Master of Arts, Systems Thinking, HTW Berlin</p>
-          <div class="what"><p>Systems thinking is not the same as a design system. It asks how the environment responds to what you put into it: friction points, connections, and parallel work a solution can build on. I map where a product sits, what it affects and what affects it.</p></div>
+          <div class="what"><p>My master&rsquo;s trained me to read a product and an organization as one system. Before a team invests in a solution, I find the root cause and the leverage point. That way, effort goes where it actually changes outcomes.</p></div>
+          <p class="gave"><b>What I bring</b>Deciding where an organization should intervene</p>
         </div>
         <div class="stop-panel" role="tabpanel" id="p-verimi" aria-labelledby="t-verimi" tabindex="0">
           <p class="role">Product designer, Verimi, February 2022 to February 2024</p>
-          <div class="what"><p>Digital identity for use cases from health insurers to secure logins. I designed multi-device flows, multi-factor authentication across devices, identity verification methods, and the digital wallet.</p><p>A startup needs strong decisions and calculated risks. I learned to make them while handling identity data in a highly regulated environment.</p></div>
+          <div class="what"><p>In regulated identity, every flow carries legal, security and business stakes. I digitalized car rental contracting end to end, across users, devices, identity checks and signing. I also built the design system behind Verimi&rsquo;s white-label products for partners such as health insurers.</p></div>
+          <p class="gave"><b>What I bring</b>Making compliance a product strength, not a blocker</p>
         </div>
         <div class="stop-panel" role="tabpanel" id="p-aviv" aria-labelledby="t-aviv" tabindex="0">
           <p class="role">Product designer, Immowelt and SeLoger, March 2024 to February 2026</p>
-          <div class="what"><p>I led the whole portfolio management domain. The real problem was churn rather than acquisition, so everything I designed had to raise the value agents perceive in the product.</p></div>
+          <div class="what"><p>I set the direction for how a portfolio tool proves its value to enterprise clients, based on research into where they were blocked. I launched a new paid product, put new monetization topics on the roadmap, and solved mandatory multi-factor authentication with permission-based user management. The B2B design language I co-led scaled across product areas and to mobile.</p></div>
+          <p class="gave"><b>What I bring</b>Connecting user value to revenue</p>
         </div>
         <div class="stop-panel" role="tabpanel" id="p-db" aria-labelledby="t-db" tabindex="0">
           <p class="role"><strong>Senior Product Designer</strong>, Deutsche Bank</p>
-          <div class="what"><p>I lead research for the Cash domain, and it shapes what gets built: my findings have put <mark class="kw">five items on the roadmap</mark>. I also set up the product&rsquo;s first tracking baseline, so the team can now measure what its changes do. On the design side I own liquidity management, the tools treasurers and accountants work in.</p></div>
+          <div class="what"><p>On the design side I own liquidity management, the tools treasurers and accountants work in. I led the design principles for the whole Cash domain and introduced rituals that halved the time from design to decision. I also lead research for the domain and turned it into decision infrastructure: a recommendations repository every Cash designer uses, the product&rsquo;s first tracking baseline, and findings that put <mark class="kw">five items on the roadmap</mark>.</p></div>
+          <p class="gave"><b>What I bring</b>Building how a whole domain makes decisions</p>
         </div>
         </div>
       </div>
