@@ -1,6 +1,6 @@
 """Copy the latest posts from The Overthinker's Manual (Substack RSS) into index.html.
 
-Runs daily on GitHub Actions (.github/workflows/writing.yml), so visitors never
+Runs twice a day on GitHub Actions (.github/workflows/writing.yml), so visitors never
 connect to Substack: the posts are plain HTML in the page. Only the part between
 <!-- WRITING:START --> and <!-- WRITING:END --> is rewritten.
 
@@ -9,6 +9,8 @@ Usage: python scripts/update-writing.py [path/to/index.html]
 import html
 import re
 import sys
+import time
+import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
@@ -20,16 +22,37 @@ START, END = "<!-- WRITING:START -->", "<!-- WRITING:END -->"
 
 
 UA = "Mozilla/5.0 (compatible; portfolio-newsletter-sync; +https://gulsahkreutzfeldt.com)"
+HEADERS = {
+    "User-Agent": UA,
+    "Accept": "application/rss+xml, application/xml;q=0.9, */*;q=0.8",
+    "Accept-Language": "en;q=0.9, de;q=0.8",
+}
+# Substack sometimes answers 403 or 429 to GitHub's runners for a while, so wait
+# and try again before giving up. Waits in seconds between the attempts.
+WAITS = (15, 60, 180)
+RETRY_CODES = {403, 408, 425, 429, 500, 502, 503, 504}
 
 
-def fetch(url):
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/rss+xml, application/xml;q=0.9, */*;q=0.8"})
-    try:
-        with urllib.request.urlopen(req, timeout=30) as r:
-            return r.read()
-    except Exception as e:  # shown as a GitHub annotation, readable without signing in
-        print("::error::could not read the feed: %r" % (e,))
-        sys.exit(1)
+def fetch(url, waits=WAITS, sleep=time.sleep):
+    last = None
+    for attempt in range(len(waits) + 1):
+        if attempt:
+            wait = waits[attempt - 1]
+            print("attempt %d failed (%r), trying again in %ds" % (attempt, last, wait))
+            sleep(wait)
+        req = urllib.request.Request(url, headers=HEADERS)
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            last = e
+            if e.code not in RETRY_CODES:
+                break
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            last = e
+    # shown as a GitHub annotation, readable without signing in
+    print("::error::could not read the feed after %d attempts: %r" % (attempt + 1, last))
+    sys.exit(1)
 
 
 def clean(text):

@@ -1,9 +1,11 @@
 name: Update newsletter posts
 
-# Once a day, copy the latest Substack posts into index.html and publish.
+# Twice a day, copy the latest Substack posts into index.html and publish.
 on:
   schedule:
     - cron: "17 6 * * *"
+    # second chance later in the day, from a fresh runner, if Substack blocked the first
+    - cron: "17 18 * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -16,9 +18,10 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: python scripts/update-writing.py index.html
