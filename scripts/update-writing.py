@@ -1,6 +1,6 @@
 """Copy the latest posts from The Overthinker's Manual (Substack RSS) into index.html.
 
-Runs twice a day on GitHub Actions (.github/workflows/writing.yml), so visitors never
+Runs on demand on GitHub Actions (.github/workflows/writing.yml), so visitors never
 connect to Substack: the posts are plain HTML in the page. Only the part between
 <!-- WRITING:START --> and <!-- WRITING:END --> is rewritten.
 

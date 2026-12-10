@@ -1,15 +1,9 @@
 name: Update newsletter posts
 
-# Twice a day, copy the latest Substack posts into index.html and publish.
+# Copy the latest Substack posts into index.html and publish.
+# Manual only: run it from the Actions tab with "Run workflow" when there is a new post.
 on:
-  schedule:
-    - cron: "17 6 * * *"
-    # second chance later in the day, from a fresh runner, if Substack blocked the first
-    - cron: "17 18 * * *"
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: [".github/workflows/writing.yml", "scripts/update-writing.py"]
 
 permissions:
   contents: write
