@@ -190,8 +190,16 @@ h1 em{font-style:normal;color:var(--accent)}
 footer{padding:40px 0 56px;font-size:.85rem;color:var(--ink-muted)}
 footer a{color:var(--ink)}
 
-@media (max-width:1100px){.panel{grid-template-columns:repeat(2,minmax(0,1fr))}.rejected{border-left:0;padding-left:0;margin-left:0}.grid{grid-template-columns:1fr 1fr}.anat ol{grid-template-columns:1fr 1fr}}
-@media (max-width:640px){.panel{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.anat ol{grid-template-columns:1fr}.reset{position:static;justify-self:start}}
+@media (max-width:1100px){.panel{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rejected{border-left:0;padding-left:0;margin-left:0}
+.grid{grid-template-columns:1fr 1fr}
+.anat ol{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){.panel{grid-template-columns:1fr}
+.grid{grid-template-columns:1fr}
+.anat ol{grid-template-columns:1fr}
+.reset{position:static;justify-self:start}
+}
 </style>
 </head>
 <body>
@@ -200,6 +208,7 @@ footer a{color:var(--ink)}
     <a class="mark" href="index.html"><b></b>Gülşah Kreutzfeldt</a>
   </header>
 
+  <main>
   <section class="intro">
     <p class="eyebrow">Component playground · AVIV Group</p>
     <h1>The listings table, <em>yours to try</em></h1>
@@ -322,6 +331,7 @@ footer a{color:var(--ink)}
       </ol>
     </div>
   </section>
+  </main>
 
   <footer>Designed at AVIV Group for the agent portfolio. Rebuilt here from the Figma component for my portfolio. <a href="aviv-case-study.html#c6">Back to the case study</a></footer>
 </div>
@@ -447,8 +457,8 @@ function render(){
   runUpdating();
   alignRows();
 }
-/* Her rule: image centred for 1 to 3 lines of text, top aligned for 4 or more.
-   Measured, so it also holds when a narrow screen wraps the address. */
+/* image centred for 1 to 3 lines of text, top aligned for 4 or more.
+ Measured, so it also holds when a narrow screen wraps the address. */
 function alignRows(){
   cmp.querySelectorAll('.tb .c-prop').forEach(c=>{
     const t=c.querySelector('.p-text'),img=c.querySelector('.thumb');if(!t||!img)return;

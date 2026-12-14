@@ -5,8 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gülşah Kreutzfeldt, product designer</title>
 <meta name="description" content="Systems thinker and senior product designer for complex B2B products, based in Berlin.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gulsahkreutzfeldt.com/">
+<meta property="og:title" content="Gülşah Kreutzfeldt, product designer">
+<meta property="og:description" content="Systems thinker and senior product designer for complex B2B products, based in Berlin.">
+<meta property="og:image" content="https://gulsahkreutzfeldt.com/images/og-home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<noscript><style>.unfold{grid-template-rows:1fr}.unfold-inner{visibility:visible;opacity:1}.hero-field{display:none}.stop-panel[hidden]{display:grid;margin-bottom:24px}.journey-nav{display:none}[data-reveal]{opacity:1;transform:none}.block h2::before{transform:none}.case::before,.cases::after,.habits::before,.habit::after{transform:none}.journey.pre .track-line,.journey.pre .stop .dot{transform:none}.kw{background-size:100% 100%;color:var(--on-accent)}</style></noscript>
+<noscript><style>.unfold{grid-template-rows:1fr}
+.unfold-inner{visibility:visible;opacity:1}
+.hero-field{display:none}
+.stop-panel[hidden]{display:grid;margin-bottom:24px}
+.journey-nav{display:none}
+[data-reveal]{opacity:1;transform:none}
+.block h2::before{transform:none}
+.case::before,.cases::after,.habits::before,.habit::after{transform:none}
+.journey.pre .track-line,.journey.pre .stop .dot{transform:none}
+.kw{background-size:100% 100%;color:var(--on-accent)}</style></noscript>
 <style>
 /* Self-hosted Instrument Sans (SIL OFL 1.1, licence in fonts/). Variable font, one file covers 400 to 700. */
 @font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/instrument-sans-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -17,8 +34,8 @@
   --t:1;
   /* one 12-column grid: text blocks end where the card image ends (7 of 12 columns) */
   --space-gutter:clamp(20px,4vw,48px);
-  /* Palette (2026-11-28): warm ivory, near black, deep plum, dusty mauve, champagne.
-     Token names kept from the earlier pink system: --accent is the accent, --accent-2 the second accent, --accent-wash the hover tint. */
+  /* Palette: warm ivory, near black, deep dark, dusty mauve, champagne.
+ Token names kept from the earlier accent system: --accent is the accent, --accent-2 the second accent, --accent-wash the hover tint. */
   --surface:#ffffff;
   --surface-2:#f2f2f2;
   --ink:#0f1111;
@@ -49,7 +66,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-  /* 24px dot grid behind the whole page (2026-11-29; first only behind the hero) */
+  /* 24px dot grid behind the whole page */
   margin:0;background:radial-gradient(circle,var(--dots) 1.4px,transparent 1.6px) 0 0/24px 24px var(--surface);color:var(--ink);
   font-family:'Instrument Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased;
@@ -63,7 +80,7 @@ button{font:inherit;color:inherit}
 .wrap{max-width:1120px;margin:0 auto;padding:0 clamp(20px,5vw,64px)}
 section{scroll-margin-top:24px}
 
-/* text links: underline draws in, press fills with pink */
+/* text links: underline draws in, press fills with accent */
 .link{
   color:var(--ink);text-decoration:none;cursor:pointer;
   background-image:linear-gradient(var(--accent-2),var(--accent-2));
@@ -96,11 +113,19 @@ section{scroll-margin-top:24px}
 .mark:active b{transform:scale(.8);background:var(--accent-2)}
 .nav-right{display:flex;align-items:center;gap:clamp(14px,3vw,30px);flex-wrap:wrap}
 .nav-links{display:flex;gap:clamp(14px,3vw,26px);flex-wrap:wrap}
-/* button rule (2026-12-03): 16px between the visible edges of neighbouring buttons. The Dark switch has 4px padding, so Get in touch pulls in to sit 16px from its label. */
+/* button rule: 16px between the visible edges of neighbouring buttons. The Dark switch has 4px padding, so Get in touch pulls in to sit 16px from its label. */
 @media (min-width:561px){.nav-right .pill{margin-left:calc(16px - 4px - clamp(14px,3vw,30px))}}
-.nav-links a{font-size:.95rem;color:var(--ink-muted);text-decoration:none;transition:color calc(160ms*var(--t))} /* minimal menu, 2026-11-29 */
+.nav-links a{font-size:.95rem;color:var(--ink-muted);text-decoration:none;transition:color calc(160ms*var(--t))} /* minimal menu */
 .nav-links a:hover,.nav-links a:focus-visible{color:var(--ink)}
-@media (max-width:560px){.nav{display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px 12px}.nav-right{display:contents}.mark{grid-area:1/1}.pill{grid-area:1/2;white-space:nowrap}.nav-links{grid-area:2/1/3/3;gap:16px;flex-wrap:nowrap}.nav-links a{font-size:.92rem;white-space:nowrap}.switch{grid-area:2/2;justify-self:end}.switch .track+span{display:none}}
+@media (max-width:560px){.nav{display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px 12px}
+.nav-right{display:contents}
+.mark{grid-area:1/1}
+.pill{grid-area:1/2;white-space:nowrap}
+.nav-links{grid-area:2/1/3/3;gap:16px;flex-wrap:nowrap}
+.nav-links a{font-size:.92rem;white-space:nowrap}
+.switch{grid-area:2/2;justify-self:end}
+.switch .track+span{display:none}
+}
 
 .switch{display:inline-flex;align-items:center;gap:10px;background:none;border:0;padding:4px;cursor:pointer;color:var(--ink-muted);font-size:.92rem}
 .switch .track{width:38px;height:22px;border-radius:999px;border:1.5px solid var(--ink);background:var(--surface);position:relative;transition:background-color calc(200ms*var(--t))}
@@ -111,11 +136,11 @@ section{scroll-margin-top:24px}
 .switch[aria-checked="true"]:active .knob{transform:translateX(11px)}
 
 /* hero */
-/* hero (Figma node 11:1420, 2026-11-29): text on columns 1 to 7, portrait on 8 to 12, on a dot grid */
+/* hero: text on columns 1 to 7, portrait on 8 to 12, on a dot grid */
 .hero{position:relative;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--space-gutter);align-items:center;padding:clamp(48px,9vw,115px) 0 clamp(24px,4vw,48px)}
 :root{--dots:#dcdcdc}
 [data-theme="dark"]{--dots:#2e2a28}
-/* status line above the headline (2026-12-02, her request) */
+/* status line above the headline */
 .now{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;font-size:.78rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-muted)}
 .now-dot{position:relative;width:8px;height:8px;border-radius:50%;background:#2fa86a;flex:none}
 .now-dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:#2fa86a;animation:now-pulse 2.4s ease-out infinite}
@@ -171,7 +196,7 @@ section{scroll-margin-top:24px}
 
 
 /* work gallery (NN/g card guidance): one clickable area per card, consistent order,
-   front-loaded titles, two scannable facts, a status instead of a fake link when there is no page yet */
+ front-loaded titles, two scannable facts, a status instead of a fake link when there is no page yet */
 .gallery{display:grid;gap:clamp(56px,10vw,120px)}
 .work-link{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--space-gutter);align-items:center;color:inherit;text-decoration:none;border-radius:20px}
 a.work-link:hover .tile{transform:translateY(-3px)}
@@ -180,9 +205,9 @@ a.work-link:hover .work-cta{background-image:linear-gradient(var(--accent),var(-
 a.work-link:hover .work-cta svg{transform:translateX(3px)}
 .tile{position:relative;display:block;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:var(--surface-2);transition:transform calc(320ms*var(--t)) var(--ease)}
 .tile-1{background:linear-gradient(135deg,#eceefc,#d6d9f7)}
-.tile-img{aspect-ratio:16/9;background:#111} /* real thumbnail, kept at its own 16:9 so nothing is cropped (2026-11-29) */
+.tile-img{aspect-ratio:16/9;background:#111} /* real thumbnail, kept at its own 16:9 so nothing is cropped */
 .tile-img img{display:block;width:100%;height:100%;object-fit:cover}
-/* image viewer (2026-11-29): click a thumbnail to see it large */
+/* image viewer: click a thumbnail to see it large */
 button.tile{border:0;padding:0;margin:0;width:100%;font:inherit;color:inherit;cursor:zoom-in}
 button.tile:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .lightbox{border:0;padding:0;background:transparent;max-width:min(1400px,92vw);max-height:none;overflow:visible;margin:auto;top:28px}
@@ -196,7 +221,7 @@ button.tile:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .lb-close:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .lb-close svg{width:22px;height:22px;fill:currentColor}
 html:has(.lightbox[open]){overflow:hidden}
-#aviv .tile{box-shadow:0 2px 6px rgba(17,16,15,.08),0 18px 36px -14px rgba(17,16,15,.35)} /* soft depth for the final thumbnail (2026-11-29) */
+#aviv .tile{box-shadow:0 2px 6px rgba(17,16,15,.08),0 18px 36px -14px rgba(17,16,15,.35)} /* soft depth for the final thumbnail */
 [data-theme="dark"] #aviv .tile{box-shadow:0 2px 6px rgba(0,0,0,.3),0 18px 36px -14px rgba(0,0,0,.7)}
 .tile-2{background:linear-gradient(135deg,#f4edf3,#e2d1de)}
 .tile-3{background:linear-gradient(135deg,#f1f1ee,#e1e0da)}
@@ -331,7 +356,7 @@ a.case-head{color:inherit;text-decoration:none}
   .map > .node{margin-bottom:0}
 }
 
-/* brands: quiet logo row sliding right to left (2026-11-29) */
+/* brands: quiet logo row sliding right to left */
 .logos{margin-top:clamp(36px,6vw,72px);overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .logos-track{display:flex;width:max-content;animation:logos 45s linear infinite}
 .logos:hover .logos-track{animation-play-state:paused}
@@ -341,8 +366,12 @@ a.case-head{color:inherit;text-decoration:none}
 [data-theme="dark"] .logos img{filter:invert(1);opacity:calc(var(--o,.32) + .08)}
 @keyframes logos{to{transform:translateX(-50%)}}
 @media (max-width:760px){.logos img{height:calc(var(--h,26px)*.8)}}
-@media (prefers-reduced-motion: reduce){.logos{-webkit-mask-image:none;mask-image:none}.logos-track{animation:none;width:auto}.logos ul{flex-wrap:wrap;row-gap:16px;padding-right:0}.logos ul[aria-hidden]{display:none}}
-/* writing: latest Substack posts, filled daily by scripts/update-writing.py (2026-11-29) */
+@media (prefers-reduced-motion: reduce){.logos{-webkit-mask-image:none;mask-image:none}
+.logos-track{animation:none;width:auto}
+.logos ul{flex-wrap:wrap;row-gap:16px;padding-right:0}
+.logos ul[aria-hidden]{display:none}
+}
+/* writing: latest Substack posts, filled daily by scripts/update-writing.py */
 .posts{list-style:none;margin:0 0 22px;padding:0;max-width:calc((100% - var(--space-gutter))*7/12);border-top:1px solid var(--line)}
 .posts li{border-bottom:1px solid var(--line)}
 .post{display:grid;gap:2px;padding:16px 0;color:inherit;text-decoration:none}
@@ -361,8 +390,8 @@ a.case-head{color:inherit;text-decoration:none}
 .habit .plus{width:28px;height:28px}
 .habit .plus::before,.habit .plus::after{width:10px}
 .habit .sec-body{padding:0 0 22px 40px}
-.habit .sec-body p{font-size:1rem;color:var(--ink-muted);max-width:none} /* runs to the plus button (2026-12-02) */
-.habit .sec-body strong{color:var(--ink);font-weight:600} /* phrases for a scanning hiring manager (2026-11-29) */
+.habit .sec-body p{font-size:1rem;color:var(--ink-muted);max-width:none} /* runs to the plus button */
+.habit .sec-body strong{color:var(--ink);font-weight:600} /* phrases for a scanning hiring manager */
 
 /* about */
 .about{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(28px,6vw,72px);align-items:start}
@@ -382,7 +411,7 @@ a.case-head{color:inherit;text-decoration:none}
 .track-line{position:absolute;left:10%;right:10%;top:37px;height:1px;background:var(--line)}
 .track-fill{position:absolute;left:0;top:0;height:1px;width:0;background:var(--accent-2);transition:width calc(560ms*var(--t)) var(--ease)}
 /* a dotted half circle hops from each stop to the next; the dots march left to right.
-   Each arc spans one stop-to-stop distance, sits on the dot line, and starts and ends clear of the 01 to 05 labels. */
+ Each arc spans one stop-to-stop distance, sits on the dot line, and starts and ends clear of the 01 to 05 labels. */
 .track-scroll{padding-top:max(calc(10% - 30px),36px)}
 .hop{position:absolute;bottom:calc(100% - 37px);left:calc((100% - 32px)/10 + var(--k)*(100% + 8px)/5);width:calc((100% + 8px)/5);height:auto;aspect-ratio:2/1;overflow:visible;pointer-events:none}
 .hop path{fill:none;stroke:var(--accent-2);stroke-width:2;stroke-linecap:round;stroke-dasharray:0 7;animation:march calc(900ms/max(var(--t),.001)) linear infinite}
@@ -433,7 +462,7 @@ a.case-head{color:inherit;text-decoration:none}
 [data-reveal="drop"]{transform:translateY(-12px)}
 [data-reveal].in{opacity:1;transform:none}
 .hero h1 span{display:inline-block}
-/* the pink marker: one dot that arrives before every heading */
+/* the accent marker: one dot that arrives before every heading */
 .block h2::before{content:none;display:inline-block;width:.42em;height:.42em;border-radius:50%;background:var(--accent);margin-right:.38em;vertical-align:.1em;
   transform:scale(0);transition:transform calc(520ms*var(--t)) var(--spring) calc(280ms*var(--t))}
 .block h2.in::before{transform:scale(1)}
@@ -514,7 +543,7 @@ a.case-head{color:inherit;text-decoration:none}
     </section>
 
     <section class="logos" aria-label="Brands I have worked with" data-reveal>
-      <div class="logos-track"><ul><li><img src="images/logos/deutschebank.png" alt="Deutsche Bank" style="--h:34px"></li><li><img src="images/logos/immowelt.png" alt="Immowelt" style="--h:22px"></li><li><img src="images/logos/seloger.png" alt="SeLoger" style="--h:27px"></li><li><img src="images/logos/verimi.png" alt="Verimi" style="--h:25px"></li><li><img src="images/logos/quirion.png" alt="quirion" style="--h:25px"></li><li><img src="images/logos/luca.png" alt="luca" style="--h:30px"></li><li><img src="images/logos/thepending.png" alt="The Pending" style="--h:46px;--o:.5"></li><li><img src="images/logos/higherself.png" alt="Higher Self" style="--h:52px;--o:.55"></li></ul><ul aria-hidden="true"><li><img src="images/logos/deutschebank.png" alt="" style="--h:34px"></li><li><img src="images/logos/immowelt.png" alt="" style="--h:22px"></li><li><img src="images/logos/seloger.png" alt="" style="--h:27px"></li><li><img src="images/logos/verimi.png" alt="" style="--h:25px"></li><li><img src="images/logos/quirion.png" alt="" style="--h:25px"></li><li><img src="images/logos/luca.png" alt="" style="--h:30px"></li><li><img src="images/logos/thepending.png" alt="" style="--h:46px;--o:.5"></li><li><img src="images/logos/higherself.png" alt="" style="--h:52px;--o:.55"></li></ul></div>
+      <div class="logos-track"><ul><li><img src="images/logos/deutschebank.png" width="973" height="184" alt="Deutsche Bank" style="--h:34px"></li><li><img src="images/logos/immowelt.png" width="795" height="123" alt="Immowelt" style="--h:22px"></li><li><img src="images/logos/seloger.png" width="771" height="192" alt="SeLoger" style="--h:27px"></li><li><img src="images/logos/verimi.png" width="380" height="88" alt="Verimi" style="--h:25px"></li><li><img src="images/logos/quirion.png" width="598" height="140" alt="quirion" style="--h:25px"></li><li><img src="images/logos/luca.png" width="192" height="86" alt="luca" style="--h:30px"></li><li><img src="images/logos/thepending.png" width="606" height="253" alt="The Pending" style="--h:46px;--o:.5"></li><li><img src="images/logos/higherself.png" width="415" height="386" alt="Higher Self" style="--h:52px;--o:.55"></li></ul><ul aria-hidden="true"><li><img src="images/logos/deutschebank.png" width="973" height="184" alt="" style="--h:34px"></li><li><img src="images/logos/immowelt.png" width="795" height="123" alt="" style="--h:22px"></li><li><img src="images/logos/seloger.png" width="771" height="192" alt="" style="--h:27px"></li><li><img src="images/logos/verimi.png" width="380" height="88" alt="" style="--h:25px"></li><li><img src="images/logos/quirion.png" width="598" height="140" alt="" style="--h:25px"></li><li><img src="images/logos/luca.png" width="192" height="86" alt="" style="--h:30px"></li><li><img src="images/logos/thepending.png" width="606" height="253" alt="" style="--h:46px;--o:.5"></li><li><img src="images/logos/higherself.png" width="415" height="386" alt="" style="--h:52px;--o:.55"></li></ul></div>
     </section>
 
     <section class="block" id="work" aria-labelledby="work-h">
@@ -547,19 +576,7 @@ a.case-head{color:inherit;text-decoration:none}
           </div>
         </article>
 
-        <!-- Hidden until she gives facts (2026-11-29). Remove the comment markers to show it again.
-        <article class="work soon" id="service" data-reveal style="--i:2">
-          <div class="work-link">
-            <span class="tile tile-3"><span class="placeholder-img"><span>Image placeholder</span><small>4:3</small></span></span>
-            <span class="work-text">
-              <span class="tags"><span class="tag">Service design</span></span>
-              <span class="work-title">Service design project</span>
-              <span class="work-sub">Title, summary, role and impact to come.</span>
-              <span class="status">Write-up in progress</span>
-            </span>
-          </div>
-        </article>
-        -->
+        
       </div>
     </section>
 

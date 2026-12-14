@@ -62,7 +62,7 @@ img{display:block}
 .tag[hidden]{display:none}
 .tag{display:inline-flex;align-items:center;gap:4px;height:24px;padding:2px 16px;border-radius:100px;font-size:14px;line-height:20px;white-space:nowrap}
 .tag.plain{padding:0}
-/* soft chips (her request, 2026-12-11): light wash, darker text, no solid fills */
+/* soft chips: light wash, darker text, no solid fills */
 .tag.ok-strong{background:var(--ok-wash);color:var(--ok-strong)}
 .tag.ok{background:var(--ok-wash);color:var(--ok-ink)}
 .tag.info{background:var(--info-wash);color:var(--info-ink)}
@@ -72,7 +72,7 @@ img{display:block}
 .row-err{display:flex;gap:6px;align-items:flex-start;color:#b32730;font-size:14px;line-height:20px;font-weight:700}
 .row-err svg{flex:none;margin-top:2px}
 .tag.inactive{background:var(--subdued);color:var(--ink-light)}
-/* all chips: 16px left and right of the label (her request, 2026-12-11) */
+/* all chips: 16px left and right of the label */
 .bw{filter:grayscale(1)}
 .link{text-decoration:underline;font-size:14px;line-height:20px}
 .crumbs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;line-height:20px}
@@ -209,13 +209,13 @@ img{display:block}
 /* Verwalten: a boost is already running, so it reads as an active state, not a sales prompt */
 .btn.running{background:var(--ok-wash);color:var(--ok-ink);border:1px solid var(--ok-wash)}
 /* running boost: green dot and the boost name (or "N Boosts aktiv"). The label stays the same on hover;
-   a click always opens the boost modal, where boosts are added or stopped. */
+ a click always opens the boost modal, where boosts are added or stopped. */
 .st{display:inline-flex;align-items:center;gap:6px}
 .gdot{width:8px;height:8px;border-radius:50%;background:var(--ok-strong);flex:none}
 .btn.running:hover{background:#dde8e0;border-color:#dde8e0}
 
 .tfoot{display:flex;align-items:center;justify-content:space-between;padding:32px 0 128px;font-size:14px;line-height:20px;color:var(--ink-sub)}
-/* load as you go (her request, 2026-12-11): no pager, the next 20 rows load when the end of the list comes into view */
+/* load as you go: no pager, the next 20 rows load when the end of the list comes into view */
 .more{display:flex;align-items:center;gap:8px}
 .more[hidden]{display:none}
 .more i{width:16px;height:16px;border-radius:50%;border:2px solid var(--line,#ddd);border-top-color:var(--ink);animation:spin .8s linear infinite}
@@ -294,7 +294,7 @@ body:has(#list:not([hidden]) .mab:not([hidden])) .snack{bottom:96px}
 .stats-head h2{font-size:22px;line-height:28px;font-weight:700}
 .stats-acts{display:flex;gap:16px;align-items:center}
 /* button rule: 16px between the visible edges of buttons. Borderless buttons (text, icon) keep 8px padding for the hover
-   wash and pull it into the gap with -8px margins, so their text or icon sits 16px from the next button. */
+ wash and pull it into the gap with -8px margins, so their text or icon sits 16px from the next button. */
 .btn.ghost{padding:8px}
 .btn.ghost,.btn.icon:not(.bordered){margin-inline:-8px}
 .btn.ghost:hover,.btn.icon:not(.bordered):hover{background:rgba(50,50,50,.08)}
@@ -434,7 +434,7 @@ body:has(#list:not([hidden]) .mab:not([hidden])) .snack{bottom:96px}
 <header class="nav">
   <img src="images/aviv-proto/d2/nav-logo.svg" width="134" height="30" alt="immowelt">
   <nav class="nav-entries" aria-label="Hauptnavigation"><span>Startseite</span><span class="on">Anzeigen</span><span>Leads<b class="nav-badge" aria-label="3 neue">3</b></span><span>Einblicke</span><span>Meine Agentur</span><span>Meine Produkte</span></nav>
-  <div class="nav-right"><span><img class="i24" src="images/aviv-proto/d2/comment-dots.svg" alt=""></span><span><img class="i24" src="images/aviv-proto/d2/bell.svg" alt=""></span><span class="avatar"><i><img src="images/aviv-proto/d2/avatar.png" alt=""></i></span></div>
+  <div class="nav-right"><span><img class="i24" src="images/aviv-proto/d2/comment-dots.svg" alt=""></span><span><img class="i24" src="images/aviv-proto/d2/bell.svg" alt=""></span><span class="avatar"><i><img src="images/aviv-proto/d2/avatar.webp" width="32" height="32" alt=""></i></span></div>
 </header>
 
 <!-- ===================== LIST ===================== -->
@@ -672,9 +672,9 @@ const req=r=>r.mail==null?0:r.mail+r.call;
 const eur=n=>n.toLocaleString('de-DE')+' €';
 /* a 7-day comparison needs two full weeks: no trends before day 14 */
 const trOf=r=>r.status==='aktiv'&&r.days>=14?r.tr:null;
-/* at risk (her rule): live for 14 days or more and fewer than 10 Anfragen */
+/* at risk: live for 14 days or more and fewer than 10 Anfragen */
 const riskOf=r=>r.status==='aktiv'&&r.days>=14&&r.mail!=null?(req(r)<10?'warn':'ok'):null;
-/* badge only when at risk (her rule, 2026-12-11): on-track listings show nothing */
+/* badge only when at risk: on-track listings show nothing */
 const riskTag=r=>riskOf(r)==='warn'?'<span class="risk warn">Gefährdet</span>':'';
 const ageTxt=r=>r.days?`${r.days} ${r.days===1?'Tag':'Tage'} aktiv`:`Erstellt am ${r.created}`;
 const PER=20;
@@ -877,7 +877,7 @@ function renderDetail(){
 }
 
 /* recommendations: only the ones that apply to this listing, open ones first, done ones last.
-   Completeness and photo counts are illustrative per listing; listing 1 keeps Figma's 25 % and 7 photos. */
+ Completeness and photo counts are illustrative per listing; listing 1 keeps Figma's 25 % and 7 photos. */
 const R='images/aviv-proto/recs/';
 const pos=(f,i)=>`<img src="${R}${f}.svg" alt="" style="inset:${i}">`;
 const rot=(f,box,w,h)=>`<span class="rot" style="inset:${box}"><img src="${R}${f}.svg" alt="" style="width:${w};height:${h}"></span>`;
@@ -892,7 +892,7 @@ const ILL={
  photos:pos('photos-g','8.33% 0 7.98% 0')+pos('watermark','0')};
 const ill=k=>`<span class="ill" aria-hidden="true">${ILL[k]}</span>`;
 /* completeness: 8 equal parts. Price, property type, m², address, energy certificate, title, description,
-   and photos (3 per room; partial credit). Which parts are missing is illustrative per listing. */
+ and photos (3 per room; partial credit). Which parts are missing is illustrative per listing. */
 const FIELDS=[['price','Preis'],['type','Objektart'],['size','Wohnfläche'],['addr','vollständige Adresse'],['energy','Energieausweis'],['title','Titel'],['desc','Beschreibung']];
 const MISSING=[[],['energy'],['energy','desc'],['energy','title','desc'],['desc']];
 /* listings that also miss a basic: no house number in the address, so they stay under 50 % */
@@ -925,10 +925,10 @@ function renderRecs(r){
     return `<div class="acc${open?' open':''}"><button class="acc-top" data-acc aria-expanded="${open}"><span class="acc-n">${mark}</span><b>${x.t}</b><img class="chev" src="${D2}acc-chevron.svg" alt=""></button><div class="acc-body">${x.body}</div></div>`}).join('')}
 
 /* chart: illustrative series built per listing from its live days; totals match the listing's numbers.
-   "Today" is 07/07/2025, the last date on the Figma axis. */
+ "Today" is 07/07/2025, the last date on the Figma axis. */
 const PERIODS={d:'Täglich',w:'Wöchentlich',m:'Monatlich'};
 /* listing life bar: from day 0 to the day similar properties sell on average (illustrative, per listing),
-   with a mark at day 14, where trends, the risk badge and the boost recommendation start */
+ with a mark at day 14, where trends, the risk badge and the boost recommendation start */
 const avgSold=r=>{const base=r.type==='Haus'?130:100,v=base+Math.round(r.price/1e6*15)+(r.id*7)%25;return Math.min(180,Math.max(75,v))};
 function renderLife(r){const el=$('#rLife');if(r.status!=='aktiv'||!r.days){el.hidden=true;el.innerHTML='';$('#rSince').textContent='';return}
   el.hidden=false;const d=r.days,avg=avgSold(r),end=Math.max(avg,Math.ceil((d+7)/7)*7),pc=v=>(v/end*100).toFixed(2)+'%',k=riskOf(r);
