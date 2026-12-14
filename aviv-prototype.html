@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1512">
+<meta name="robots" content="noindex">
+<title>Prototyp: Meine Anzeigen (illustrativ)</title>
+<style>
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* Tokens read from the Figma file (immowelt theme of the AVIV design system) */
+:root{
+  --ink:#323232; --ink-sub:#4b4b4b; --ink-light:#646464; --ink-disabled:#959595;
+  --line:#e0e0e0; --subdued:#eee; --surface-light:#f9f9f9; --border-subdued:#aeaeae;
+  --brand:#fc0; --selected:#4b4b4b;
+  --ok-strong:#006d31; --ok-wash:#edf2ee; --ok-ink:#00391a;
+  --info-wash:#edf1f6; --info-ink:#00344b;
+  --warn-wash:#ffeee0; --warn-ink:#422c0e;
+  --inactive:#7f561c;
+  --down:#b3261e;--info:#1f5fae;--series-1:#40559c; --series-2:#e39c4f;
+  --shadow-16:0 4px 16px rgba(0,0,0,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#fff;overflow-y:scroll;overflow-x:hidden}
+main{overflow-x:clip}
+body{min-width:1512px;font-family:'Inter',system-ui,sans-serif;color:var(--ink);font-size:14px;line-height:20px;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input{font:inherit;color:inherit}
+img{display:block}
+.i24{width:24px;height:24px;flex:none}.i20{width:20px;height:20px;flex:none}.i16{width:16px;height:16px;flex:none}.i12{width:12px;height:12px;flex:none}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+/* ---------- nav ---------- */
+.nav{height:80px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:16px max(80px,calc(50% - 676px));background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.16);position:relative;z-index:5}
+.nav-entries{display:flex;gap:16px}
+.nav-entries span{display:flex;align-items:center;gap:8px;height:48px;padding:12px 16px;border-radius:98px}
+.nav-entries span.on{font-weight:700}
+.nav-badge{min-width:24px;height:24px;padding:0 4px;border-radius:100px;background:var(--brand);display:inline-flex;align-items:center;justify-content:center}
+.nav-right{display:flex;gap:8px;align-items:center}
+.nav-right span{padding:12px;border-radius:24px;display:flex}
+.nav-right span.avatar{padding:4px 16px}
+.avatar i{width:40px;height:40px;border-radius:100px;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center}
+.avatar img{width:32px;height:32px;border-radius:100px;object-fit:cover}
+
+/* ---------- buttons, tags ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:8px 16px;border-radius:98px;font-weight:700;white-space:nowrap;transition:background-color .15s}
+.btn.lg{height:48px;padding:12px 16px}
+.btn.primary{background:var(--brand)}
+.btn.primary:hover{background:#f2c200}
+.btn.outline{border:1px solid var(--ink)}
+.btn.outline:hover{background:rgba(50,50,50,.06)}
+.btn.outline:disabled{border-color:var(--line);color:var(--ink-disabled);cursor:default;background:none}
+.btn.outline:disabled img{opacity:.45}
+.btn.grey:disabled{background:var(--line);color:var(--ink-disabled);cursor:default}
+.btn.grey:disabled img{opacity:.45}
+.btn.icon{width:40px;padding:8px;border-radius:32px}
+.btn.icon.bordered{border:1px solid var(--ink);background:#fff}
+.btn.icon.bordered:hover{background:var(--surface-light)}
+.btn.text{padding:12px 16px;height:48px}
+.btn.sm{font-size:14px;line-height:20px}
+.tag[hidden]{display:none}
+.tag{display:inline-flex;align-items:center;gap:4px;height:24px;padding:2px 16px;border-radius:100px;font-size:14px;line-height:20px;white-space:nowrap}
+.tag.plain{padding:0}
+/* soft chips (her request, 2026-12-11): light wash, darker text, no solid fills */
+.tag.ok-strong{background:var(--ok-wash);color:var(--ok-strong)}
+.tag.ok{background:var(--ok-wash);color:var(--ok-ink)}
+.tag.info{background:var(--info-wash);color:var(--info-ink)}
+.tag.warn{background:var(--warn-wash);color:var(--warn-ink)}
+.tag.grey{background:var(--subdued);color:#000}
+.tag.err{background:#fbe9ea;color:#b32730}
+.row-err{display:flex;gap:6px;align-items:flex-start;color:#b32730;font-size:14px;line-height:20px;font-weight:700}
+.row-err svg{flex:none;margin-top:2px}
+.tag.inactive{background:var(--subdued);color:var(--ink-light)}
+/* all chips: 16px left and right of the label (her request, 2026-12-11) */
+.bw{filter:grayscale(1)}
+.link{text-decoration:underline;font-size:14px;line-height:20px}
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;line-height:20px}
+
+/* checkbox atom */
+.cb{position:relative;width:24px;height:24px;flex:none;cursor:pointer}
+.cb input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.cb i{position:absolute;inset:3px;border:1px solid var(--border-subdued);border-radius:4px;background:#fff;pointer-events:none}
+.cb input:checked+i{background:var(--selected);border-color:var(--selected)}
+.cb input:checked+i::after{content:"";position:absolute;inset:2px;background:url(images/aviv-proto/check.svg) center/12px 12px no-repeat}
+.cb input:focus-visible+i{outline:2px solid var(--ink);outline-offset:2px}
+
+/* ---------- page ---------- */
+.page{padding:0 max(80px,calc(50% - 676px))}
+.ph{padding-top:32px;display:flex;flex-direction:column;gap:16px}
+.ph-title{display:flex;gap:10px;align-items:flex-start}
+.ph-title h1{flex:1;font-size:32px;line-height:40px;font-weight:700}
+.ph-actions{display:flex;gap:16px}
+.divider{height:1px;position:relative}
+/* the line runs edge to edge while the content stays centred; the main wrappers clip it so the page never scrolls sideways */
+.divider::before{content:"";position:absolute;inset:0 -100vw;background:var(--subdued)}
+
+.filters{padding-top:24px}
+.fbar{display:flex;gap:8px;height:40px;position:relative}
+.chip-f{display:flex;align-items:center;justify-content:center;gap:8px;min-width:64px;height:40px;padding:6px 14px;border:1px solid var(--border-subdued);border-radius:98px;white-space:nowrap}
+.chip-f:hover{border-color:var(--ink)}
+.chip-f.bold{font-weight:700}
+.chip-f.on{background:var(--selected);border-color:var(--selected);color:#fff}
+.chip-f .count{font-size:12px;line-height:16px;background:#fff;color:var(--ink);border-radius:10px;padding:0 6px;font-weight:700}
+.search{width:523px;display:flex;align-items:center;gap:8px;height:40px;padding:0 8px 0 16px;border:1px solid var(--border-subdued);border-radius:100px;background:#fff}
+.search:focus-within{border-color:var(--ink)}
+.search input{flex:1;border:0;outline:0;background:none;min-width:0}
+.search input::placeholder{color:var(--ink-light)}
+.quota{display:flex;justify-content:space-between;align-items:flex-end;padding:22px 0 0}
+.quota-items{display:flex;gap:24px;align-items:center;font-size:14px;line-height:20px}
+.quota-title{display:flex;gap:4px;align-items:center;font-weight:700}
+.quota-boosts{display:flex;gap:16px;transition:opacity .2s}
+.quota-boosts>div{display:flex;gap:6px;align-items:center;padding:8px 16px 8px 0}
+.quota-boosts b{font-weight:700}
+.qicon{width:20px;height:20px;border-radius:100px;background:var(--subdued);display:flex;align-items:center;justify-content:center}
+.quota.collapsed .quota-boosts{opacity:0;pointer-events:none}
+.quota-toggle{border-radius:20px}
+.quota-toggle img{transition:transform .2s}
+.quota.collapsed .quota-toggle img{transform:rotate(-90deg)}
+
+/* table */
+.table-wrap{padding-top:10px}
+.table{outline:1px solid var(--line);outline-offset:-1px;border-radius:16px;overflow:hidden}
+.thead{display:flex;align-items:center;height:40px;background:var(--surface-light);box-shadow:inset 0 -1px 0 var(--line);font-size:14px;line-height:20px;font-weight:700}
+.th{display:flex;align-items:center;gap:8px;height:40px;padding:8px 0}
+.th.sortable{cursor:pointer;user-select:none}
+.th .sorti{transition:transform .15s}
+.th.asc .sorti{transform:scaleY(-1)}
+.th.active{color:#000}
+.c-cb{width:48px;justify-content:flex-end;padding:8px 12px}
+.c-prop{width:516px}
+.c-sv{width:160px;padding-right:15px}
+.c-au{width:140px}
+.c-req{width:200px}
+.row{display:flex;align-items:stretch;justify-content:space-between;box-shadow:inset 0 -1px 0 var(--line);transition:background-color .15s}
+.row:last-child{box-shadow:none}
+.row{cursor:pointer}
+.row:hover{background:#fcfcfc}
+.row.sel{background:var(--surface-light)}
+.td-cb,.td-cta{cursor:default}
+.row-main{display:flex;align-items:stretch}
+.row .td-cb{width:48px;display:flex;justify-content:center;padding:16px 12px}
+.row .td-thumb{width:96px;padding:16px 0}
+.thumb{width:96px;height:72px;border-radius:8px;object-fit:cover;background:var(--subdued);cursor:pointer}
+.td-info{width:420px;padding:16px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.info-top{display:flex;flex-direction:column;gap:8px}
+.info-tags{display:flex;gap:8px}
+.addr{font-weight:700;font-size:16px;line-height:24px;width:388px;cursor:pointer;text-align:left}
+.addr:hover{text-decoration:underline}
+.feat{display:flex;gap:4px;font-size:14px;line-height:20px;flex-wrap:wrap}
+.helper{font-size:12px;line-height:16px;color:var(--ink-light)}
+.boosts{display:flex;gap:8px}
+.boosts:empty{display:none}
+.td-num{display:flex;align-items:center}
+.td-sv{width:160px}.td-au{width:140px}
+.td-num{gap:8px}
+/* trend: last 7 days vs the 7 days before */
+.trend{display:inline-flex;align-items:center;gap:2px;font-size:12px;line-height:16px;font-weight:700;white-space:nowrap}
+.trend svg{width:12px;height:12px;flex:none}
+.trend.up{color:var(--ok-strong)}
+.trend.down{color:var(--down)}
+.trend.flat{color:var(--ink-light);font-weight:400}
+.trend-note{display:flex;justify-content:flex-end;align-items:center;gap:6px;font-size:12px;line-height:16px;color:var(--ink-light);padding-bottom:8px}
+/* Anfragen: total first, then calls (priority), then messages */
+.td-req{width:200px;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:12px 16px 12px 0;font-size:14px;line-height:20px}
+.td-req{align-items:flex-start}
+.req-btn{display:inline-flex;align-items:center;gap:8px;height:32px;padding:6px 8px;margin-left:-8px;border-radius:98px;font-size:14px;line-height:20px}
+.req-btn:hover,.req-btn[aria-expanded="true"]{background:rgba(50,50,50,.08)}
+.req-btn b{font-weight:700}
+.req-btn .missed{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 6px;border-radius:98px;background:#fbe9ea;color:#b32730;font-size:12px;line-height:16px;font-weight:700}
+.req-btn .missed img{width:14px;height:14px}
+.req-btn .chev{opacity:.6}
+/* Anfragen popover: the split between calls and messages */
+.reqpop{width:300px;padding:8px 16px 0;display:flex;flex-direction:column;gap:12px;cursor:default}
+.rp-h{display:flex;align-items:center;gap:8px}
+.rp-h b{font-size:16px;line-height:24px}
+.rp-bar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--subdued)}
+.rp-bar i{display:block;height:100%}
+.rp-row{display:grid;grid-template-columns:20px 1fr auto;gap:2px 8px;align-items:center}
+.rp-row .dot{width:8px;height:8px;border-radius:50%;justify-self:center}
+.rp-row b{font-weight:700}
+.rp-row small{grid-column:2/4;font-size:12px;line-height:16px;color:var(--ink-sub)}
+.rp-row small.miss{color:var(--down);font-weight:700}
+.reqpop+.sep{margin-top:12px}
+.req-total{display:flex;align-items:center;gap:8px}
+.req-total b{font-weight:700}
+.req-line{display:flex;align-items:center;gap:6px;color:var(--ink-sub);white-space:nowrap}
+.req-line b{color:var(--ink);font-weight:700}
+.req-ico{position:relative;width:20px;height:20px;flex:none;display:flex}
+.req-ico i{position:absolute;top:-2px;right:-3px;width:8px;height:8px;border-radius:8px;border:1.5px solid #fff;box-sizing:content-box}
+.req-ico i.urgent{background:var(--down)}
+.req-ico i.unread{background:var(--info)}
+.row:hover .req-ico i,.row.sel .req-ico i{border-color:#fcfcfc}
+.missed{color:var(--down);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.td-cta{flex:1;display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:0 24px 0 0;position:relative}
+.cta-wrap{display:flex;gap:16px;align-items:center}
+/* row buttons: borderless. Text or icon plus a hover wash; -margins keep 16px between what you see (button rule) */
+.cta-wrap .btn.row-b{height:32px;padding:6px 8px;margin-inline:-8px;gap:6px;font-size:14px;line-height:20px;border:0;background:none;color:var(--ink)}
+.cta-wrap .btn.row-b:hover{background:rgba(50,50,50,.08)}
+.cta-wrap .btn.row-b.on{color:var(--ok-ink)}
+.cta-wrap .btn.row-b.err{color:#b32730}
+.cta-wrap .btn.row-b.err:hover{background:#fbe9ea}
+.cta-wrap .btn.row-b.on:hover{background:var(--ok-wash)}
+.cta-wrap .btn.row-b:disabled{color:var(--ink-disabled);cursor:default;background:none}
+.cta-wrap .btn.row-b:disabled img{opacity:.45}
+.td-cta .cta-wrap .btn.icon{width:32px;height:32px;padding:6px;margin-inline:-6px}
+.td-cta .cta-wrap .btn.icon:disabled{cursor:default;background:none}.td-cta .cta-wrap .btn.icon:disabled img{opacity:.35}
+/* Verwalten: a boost is already running, so it reads as an active state, not a sales prompt */
+.btn.running{background:var(--ok-wash);color:var(--ok-ink);border:1px solid var(--ok-wash)}
+/* running boost: green dot and the boost name (or "N Boosts aktiv"). The label stays the same on hover;
+   a click always opens the boost modal, where boosts are added or stopped. */
+.st{display:inline-flex;align-items:center;gap:6px}
+.gdot{width:8px;height:8px;border-radius:50%;background:var(--ok-strong);flex:none}
+.btn.running:hover{background:#dde8e0;border-color:#dde8e0}
+
+.tfoot{display:flex;align-items:center;justify-content:space-between;padding:32px 0 128px;font-size:14px;line-height:20px;color:var(--ink-sub)}
+/* load as you go (her request, 2026-12-11): no pager, the next 20 rows load when the end of the list comes into view */
+.more{display:flex;align-items:center;gap:8px}
+.more[hidden]{display:none}
+.more i{width:16px;height:16px;border-radius:50%;border:2px solid var(--line,#ddd);border-top-color:var(--ink);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* menu */
+.menu{position:absolute;z-index:30;background:#fff;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.16);padding:8px 0;min-width:240px}
+.menu button,.menu label{display:flex;align-items:center;gap:12px;width:100%;padding:16px;text-align:left;cursor:pointer}
+.menu button:hover,.menu label:hover{background:var(--surface-light)}
+.menu .sep{height:1px;background:var(--subdued);margin:4px 0}
+
+/* multi action bar */
+.mab{position:fixed;left:50%;bottom:24px;transform:translate(-50%,0);display:flex;align-items:center;gap:16px;height:56px;padding:0 24px 0 16px;background:var(--ink);color:#fff;border-radius:16px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.16));z-index:20;transition:transform .25s ease,opacity .25s}
+.mab[hidden]{display:flex;transform:translate(-50%,120px);opacity:0;pointer-events:none}
+.mab .desc{display:flex;align-items:center;gap:16px}
+.mab .vdiv{width:1px;align-self:stretch;background:#5a5a5a}
+.mab .acts{display:flex;gap:16px}
+.mab .acts button{display:flex;gap:8px;align-items:center;font-size:14px;line-height:20px;font-weight:700;color:#eee;padding:8px 0;border-radius:32px}
+.mab .acts button:hover span{text-decoration:underline}
+.mab .x{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:32px}
+.mab .x:hover{background:rgba(255,255,255,.1)}
+
+/* modal */
+.scrim{position:fixed;inset:0;background:rgba(50,50,50,.3);z-index:40;display:flex;justify-content:center;align-items:flex-start;padding-top:clamp(24px,calc((100vh - 698px)/2),208px);opacity:0;transition:opacity .2s}
+.scrim[hidden]{display:none}
+.scrim.open{opacity:1}
+.modal{width:836px;background:#fff;border:1px solid var(--subdued);border-radius:16px;box-shadow:var(--shadow-16);overflow:hidden;transform:translateY(12px);transition:transform .2s}
+.scrim.open .modal{transform:none}
+.m-top{height:64px;display:flex;align-items:center;padding:0 8px;margin-bottom:-20px}
+.m-top h2{font-size:20px;line-height:26px;font-weight:700;padding-left:8px}
+.m-close{width:40px;height:40px;border-radius:32px;display:flex;align-items:center;justify-content:center}
+.m-close:hover{background:var(--subdued)}
+.m-body{padding:24px 32px 32px 56px;display:flex;flex-direction:column;gap:16px}
+.m-sub{color:var(--ink-sub)}
+.cards{display:flex;flex-direction:column;gap:12px}
+.bcard{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:16px;border:1px solid var(--line);border-radius:8px;transition:border-color .2s}
+.bcard.active{border-color:#b9cbbd}
+.bc-text{flex:1;display:flex;flex-direction:column;gap:8px;max-width:480px}
+.bc-title{display:flex;gap:8px;align-items:center;font-weight:700}
+.bc-icon{width:32px;height:32px;flex:none;border-radius:100px;background:var(--subdued);display:flex;align-items:center;justify-content:center}
+.bc-desc{color:var(--ink-sub)}
+.bc-quota{margin-top:4px}
+.bc-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none}
+.bc-note{font-size:12px;line-height:16px;color:var(--ink-sub);text-align:right}
+.bcard .btn img{width:20px;height:20px}
+
+/* snackbar + toast */
+.snack{position:fixed;left:50%;bottom:24px;transform:translate(-50%,0);width:328px;display:flex;align-items:center;padding:8px;background:var(--ink);color:#fff;border-radius:8px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.16));z-index:60;transition:transform .25s ease,opacity .25s}
+body:has(#list:not([hidden]) .mab:not([hidden])) .snack{bottom:96px}
+.snack[hidden]{display:flex;transform:translate(-50%,140px);opacity:0;pointer-events:none}
+.snack p{flex:1;padding:8px;font-size:14px;line-height:20px}
+.snack p b{font-weight:700}
+.snack .undo{font-size:14px;line-height:20px;font-weight:700;color:#eee;padding:8px;border-radius:32px}
+.snack .undo:hover{text-decoration:underline}
+.snack .x{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:32px}
+.snack .x:hover{background:rgba(255,255,255,.1)}
+
+/* ---------- detail ---------- */
+.dh{padding-top:40px;display:flex;flex-direction:column;gap:16px}
+.dh .crumbs,.dh .dtitle{padding:0 max(80px,calc(50% - 676px))}
+.dtitle{display:flex;gap:40px;align-items:flex-start}
+.dtitle h1{flex:1;font-size:28px;line-height:36px;font-weight:700}
+.dtitle .cta{display:flex;gap:16px;position:relative}
+/* detail body, Figma 2006:8326: main column + recommendations panel */
+.dbody{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:40px;align-items:start;padding:24px max(80px,calc(50% - 676px)) 0}
+.dmain{min-width:0}
+.dinfo{display:flex;gap:24px}
+.dthumb{width:160px;height:120px;border-radius:8px;object-fit:cover}
+.dfacts{width:508px;display:flex;flex-direction:column;gap:16px}
+.price{display:flex;gap:4px;align-items:baseline}
+.price b{font-size:24px;line-height:32px;font-weight:700}
+.price span{color:var(--ink-light)}
+.stats{padding-top:32px}
+.stats-head{display:flex;gap:24px;align-items:center}
+.stats-head>div:first-child{flex:1}
+.stats-head h2{font-size:22px;line-height:28px;font-weight:700}
+.stats-acts{display:flex;gap:16px;align-items:center}
+/* button rule: 16px between the visible edges of buttons. Borderless buttons (text, icon) keep 8px padding for the hover
+   wash and pull it into the gap with -8px margins, so their text or icon sits 16px from the next button. */
+.btn.ghost{padding:8px}
+.btn.ghost,.btn.icon:not(.bordered){margin-inline:-8px}
+.btn.ghost:hover,.btn.icon:not(.bordered):hover{background:rgba(50,50,50,.08)}
+.btn.primary:disabled{background:var(--line);color:var(--ink-disabled);cursor:default}
+.btn.primary:disabled img{opacity:.45}
+.tip{position:relative;display:flex;padding-top:2px;cursor:help}
+.tip em{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);width:220px;background:var(--ink);color:#fff;font-style:normal;font-size:12px;line-height:16px;padding:8px 10px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .15s;z-index:5}
+.tip:hover em,.tip:focus em{opacity:1}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.kcard{border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;background:#fff;overflow:hidden}
+.kcard .lab{display:flex;align-items:center;gap:8px;padding:16px 16px 0;color:var(--ink-sub);white-space:nowrap;font-size:14px;line-height:20px}
+.kcard .val{display:flex;align-items:baseline;gap:8px;padding:8px 16px 16px}
+.kcard .num{font-size:24px;line-height:32px;font-weight:700}
+.chartc{border:1px solid var(--line);border-radius:16px;margin-top:16px;overflow:hidden;background:#fff}
+.ch-head{display:flex;gap:8px;align-items:center;padding:24px 24px 0}
+.ch-head>div{flex:1}
+.ch-head h3{font-size:20px;line-height:26px;font-weight:700}
+.ch-head p{color:var(--ink-sub)}
+.period{display:flex;align-items:center;gap:16px;height:48px;padding:0 12px 0 16px;border:1px solid var(--border-subdued);border-radius:8px;background:#fff;color:var(--ink-light)}
+.period:hover{border-color:var(--ink)}
+.chips{display:flex;gap:8px;padding:16px 24px 0;flex-wrap:wrap}
+.chip{display:flex;align-items:center;gap:8px;height:32px;padding:6px 12px;border:1px solid var(--selected);border-radius:100px;font-size:14px;line-height:20px;background:#fff}
+.chip:hover{background:var(--surface-light)}
+.chip.on{background:var(--selected);color:#fff}
+.chip.on img{filter:brightness(0) invert(1)}
+.chart-wrap{padding:40px 24px 0;position:relative}
+.chart{position:relative;height:280px}
+.chart-empty{height:100%;display:flex;align-items:center;justify-content:center;color:var(--ink-light);font-size:14px;line-height:20px}
+.menu button[aria-current]{font-weight:700}
+.chart svg{display:block;overflow:visible;font-family:inherit}
+.legend{display:flex;gap:8px 16px;flex-wrap:wrap}
+.legend label{display:flex;gap:4px;align-items:center;height:44px;cursor:pointer;font-size:14px;line-height:20px}
+.legend .dot{width:12px;height:12px;border-radius:8px}
+.ctip{position:absolute;min-width:184px;white-space:nowrap;background:var(--ink);color:#fff;border-radius:8px;padding:12px;pointer-events:none;opacity:0;transition:opacity .12s;z-index:3}
+.ctip.on{opacity:1}
+.ctip .d{font-size:14px;line-height:20px;color:#eee;margin-bottom:6px}
+.ctip .v{display:flex;align-items:center;gap:8px;font-weight:700;line-height:24px}
+.ctip .v i{width:8px;height:8px;border-radius:8px;border:1.5px solid #fff}
+.dbanner{display:flex;gap:24px;margin-top:24px;padding:8px 8px 16px 16px;background:var(--surface-light);border-top:1px solid var(--line)}
+.dbanner .ill{padding:16px 0;flex:none}
+.dbanner h4{font-weight:700;padding-top:8px}
+.dbanner p{padding-top:2px;max-width:683px}
+.dbanner .btn{margin-top:8px}
+/* recommendations panel */
+.recs{border:1px solid var(--line);border-radius:16px;background:#fff;position:sticky;top:24px;overflow:hidden;transition:box-shadow .3s}
+.recs.flash{box-shadow:0 0 0 3px var(--brand)}
+.recs-body{padding:24px}
+/* listing life: how long it has been live, with the day-14 mark */
+.life{margin:12px 0}
+.life-track{position:relative;height:8px;border-radius:100px;background:rgba(50,50,50,.1)}
+.life-track>i{position:absolute;left:0;top:0;bottom:0;border-radius:100px;background:var(--ink)}
+.life-track>i.ok{background:var(--ok-strong)}.life-track>i.warn{background:#c77a12}
+.life-track{margin-right:6px}
+.life-track>b{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;border:2px solid var(--ink)}
+.life-track>s{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;border-radius:2px;background:#fff;box-shadow:0 0 0 1px rgba(50,50,50,.35)}
+.life-lab{position:relative;height:16px;margin-top:6px;font-size:12px;line-height:16px;color:var(--ink-light)}
+.life-lab span{position:absolute;top:0;white-space:nowrap}
+.life-lab .m{transform:translateX(-50%)}
+.life-lab .m.end{transform:none;right:0;left:auto!important}
+.rec-title{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.rec-title small{margin-left:auto;font-size:12px;line-height:16px;color:var(--ink-light)}
+.rec-head h3{font-size:16px;line-height:24px;font-weight:700}
+.rec-head p.age-lab{font-size:12px;line-height:16px;font-weight:700;color:var(--ink-light);margin-bottom:4px}
+.rec-head h3 b{font-size:28px;line-height:36px;margin-right:4px}
+.rec-title{align-items:baseline}.rec-title .risk{align-self:center}
+.life-track>u{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--ink);border:3px solid #fff;box-shadow:0 0 0 1px rgba(50,50,50,.25)}
+.life-track>u.ok{background:var(--ok-strong)}.life-track>u.warn{background:#c77a12}
+.rec-head p{color:var(--ink-sub)}
+.risk{display:inline-flex;align-items:center;gap:6px;height:24px;padding:2px 16px;border-radius:100px;font-size:12px;line-height:16px;font-weight:600}
+.risk::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.risk.warn{background:#fdf0e1;color:#975102}
+.risk.ok{background:var(--ok-wash);color:var(--ok-ink)}
+.bar{height:8px;border-radius:4px;background:rgba(50,50,50,.1);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand);border-radius:4px}
+.recs-sec{margin-top:24px;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.recs-sec>h3{font-size:16px;line-height:24px;font-weight:700;margin-bottom:4px}
+.rec-list{display:flex;flex-direction:column}
+.rec-none{color:var(--ink-sub)}
+/* radius scale: 16 for cards and panels, 8 for cards nested inside them and small surfaces, full round for pills */
+.acc+.acc{border-top:1px solid var(--line)}
+.acc-top{display:flex;align-items:center;gap:12px;width:calc(100% + 16px);margin:4px -8px;padding:12px 8px;border-radius:8px;text-align:left}
+.acc-top:hover{background:var(--surface-light)}
+.acc-top b{flex:1;font-weight:700}
+.acc-n{position:relative;width:24px;height:24px;flex:none;display:flex;align-items:center;justify-content:center;font-size:11px;line-height:16px;font-weight:700;color:var(--ok-strong)}
+.acc-n img{position:absolute;left:2.5px;top:2.5px;width:19px;height:19px}
+.acc-n img.done{left:0;top:0;width:24px;height:24px}
+.acc .chev{width:24px;height:24px;flex:none;transition:transform .2s}
+.acc.open .chev{transform:rotate(180deg)}
+.acc-body{display:none;padding:0 0 16px 36px;flex-direction:column;gap:16px;align-items:flex-start}
+.acc.open .acc-body{display:flex}
+.acc-body p{color:var(--ink-sub)}
+.acc-body p b{color:var(--ink)}
+.acc-body .btn img{width:20px;height:20px}
+.boost-card{width:100%;border:1px solid var(--line);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.boost-card h4{font-weight:700}
+.boost-card .act{display:flex;align-items:center;gap:16px;margin-top:8px}
+.boost-card .act span{font-size:12px;line-height:16px;color:var(--ink-sub)}
+.boost-card .act b{color:var(--ink)}
+/* Figma illustrations, 72px, assembled from their vector parts */
+.ill{position:relative;width:72px;height:72px;flex:none}
+.ill img{position:absolute;display:block;max-width:none}
+.ill .rot{position:absolute;display:flex;align-items:center;justify-content:center;container-type:size}
+.ill .rot img{position:relative;transform:rotate(5.41deg)}
+.score-ill{position:relative;display:flex;flex-direction:column;gap:8px;height:72px;justify-content:center;padding-left:4px}
+.score-ill .blob{position:absolute;width:162px;height:162px;left:calc(50% - 86px);top:calc(50% - 90px);transform:rotate(-90deg)}
+.score-ill .pct{position:relative;display:flex;gap:4px;align-items:baseline}
+.score-ill .pct b{font-size:24px;line-height:32px;font-weight:700}
+.score-ill .pct span{color:var(--ink-light)}
+.score-ill .bar{position:relative;width:134px;height:16px;border-radius:100px;border:2px solid var(--ink);background:#fff;padding:2px}
+.score-ill .bar i{border-radius:100px}
+.del{border-top:1px solid var(--subdued);margin-top:32px;padding:40px 0 32px;text-align:center}
+.del p{margin-bottom:24px}
+.del .row-btns{display:flex;gap:16px;justify-content:center}
+.foot{background:var(--surface-light);margin-top:0;padding:48px max(80px,calc(50% - 676px)) 32px;font-size:14px;line-height:20px}
+.foot-cols{display:flex;gap:80px}
+.foot-cols div{display:flex;flex-direction:column;gap:12px}
+.foot-bottom{border-top:1px solid var(--line);margin-top:40px;padding-top:24px;display:flex;gap:24px}
+.foot small{display:block;margin-top:16px;font-size:11px;color:var(--ink-light)}
+
+/* prototype label */
+/* Figma-style hotspot hint: clicking a dead spot flashes everything that is clickable */
+.hot{position:absolute;z-index:65;pointer-events:none;background:rgba(13,153,255,.18);outline:2px solid #0d99ff;outline-offset:-1px;border-radius:6px;animation:hot .9s ease-out forwards}
+@keyframes hot{0%,55%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.hot{animation:none;opacity:.9}}
+.proto{position:fixed;left:16px;bottom:16px;z-index:70;display:flex;align-items:center;gap:8px;padding:6px 6px 6px 12px;border-radius:100px;background:#fff;border:1px solid var(--line);box-shadow:0 1px 4px rgba(0,0,0,.12);font-size:12px;line-height:16px;color:var(--ink-sub)}
+.proto button{font-size:12px;line-height:16px;font-weight:700;padding:4px 10px;border-radius:100px;background:var(--subdued)}
+.proto button:hover{background:var(--line)}
+.toast{position:fixed;left:50%;top:96px;transform:translate(-50%,-8px);background:var(--ink);color:#fff;font-size:14px;line-height:20px;padding:10px 16px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:80}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+.screen[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <img src="images/aviv-proto/d2/nav-logo.svg" width="134" height="30" alt="immowelt">
+  <nav class="nav-entries" aria-label="Hauptnavigation"><span>Startseite</span><span class="on">Anzeigen</span><span>Leads<b class="nav-badge" aria-label="3 neue">3</b></span><span>Einblicke</span><span>Meine Agentur</span><span>Meine Produkte</span></nav>
+  <div class="nav-right"><span><img class="i24" src="images/aviv-proto/d2/comment-dots.svg" alt=""></span><span><img class="i24" src="images/aviv-proto/d2/bell.svg" alt=""></span><span class="avatar"><i><img src="images/aviv-proto/d2/avatar.png" alt=""></i></span></div>
+</header>
+
+<!-- ===================== LIST ===================== -->
+<main class="screen" id="list">
+  <div class="page">
+    <section class="ph">
+      <div class="crumbs"><span class="link" aria-current="page">Anzeigen</span></div>
+      <div class="ph-title">
+        <h1>Meine Anzeigen</h1>
+        <div class="ph-actions">
+          <button class="btn primary" data-na><img class="i20" src="images/aviv-proto/plus.svg?v=2" alt="">Anzeige aufgeben</button>
+          <button class="btn outline" data-na><img class="i20" src="images/aviv-proto/download.svg" alt="">Bericht herunterladen</button>
+        </div>
+      </div>
+      <div class="divider"></div>
+    </section>
+
+    <section class="filters">
+      <div class="fbar">
+        <button class="chip-f bold" data-na>Zu verkaufen<img class="i20" src="images/aviv-proto/caret-down.svg" alt=""></button>
+        <label class="search"><img class="i20" src="images/aviv-proto/search.svg" alt=""><input id="q" type="search" placeholder="Adresse oder Referenznummer suchen" aria-label="Adresse oder Referenznummer suchen"></label>
+        <button class="chip-f" id="statusBtn" aria-haspopup="true" aria-expanded="false">Status</button>
+        <button class="chip-f" data-na>Immobilienart</button>
+        <button class="chip-f" data-na>Preis</button>
+        <button class="chip-f bold" data-na><img class="i20" src="images/aviv-proto/filter-sliders.svg" alt="">Weitere Filter</button>
+      </div>
+      <div class="quota" id="quota">
+        <div class="quota-items">
+          <div class="quota-title"><img class="i24" src="images/aviv-proto/power-quota.svg?v=2" alt="">Kontingent</div>
+          <div class="quota-boosts">
+            <div><span class="qicon"><img class="i12" src="images/aviv-proto/double-chevron-up-sm.svg" alt=""></span>Top Immo Ranking <b id="qTir"></b></div>
+            <div><span class="qicon"><img class="i12" src="images/aviv-proto/double-chevron-up-sm.svg" alt=""></span>Immo booster <b>0/2 verfügbar</b></div>
+            <div><span class="qicon"><img class="i12" src="images/aviv-proto/double-chevron-up-sm.svg" alt=""></span>Objektpush <b id="qPush"></b></div>
+          </div>
+        </div>
+        <button class="quota-toggle" id="quotaToggle" aria-expanded="true" aria-label="Kontingent ein- oder ausklappen"><img class="i24" src="images/aviv-proto/chevron-down.svg" alt=""></button>
+      </div>
+    </section>
+
+    <section class="table-wrap">
+      <div class="table" role="table" aria-label="Meine Anzeigen">
+        <div class="thead" role="row">
+          <div class="th c-cb"><label class="cb"><input type="checkbox" id="all" aria-label="Alle auswählen"><i></i></label></div>
+          <div class="th c-prop"><span id="propCount">Objekte&nbsp;&nbsp;(37)</span><img class="i16" src="images/aviv-proto/bars-sort.svg" alt=""></div>
+          <div class="th c-sv sortable" data-sort="sv" role="columnheader" tabindex="0"><span>Suchansichten</span><img class="i16 sorti" src="images/aviv-proto/sort-down.svg" alt=""></div>
+          <div class="th c-au sortable" data-sort="au" role="columnheader" tabindex="0"><span>Aufrufe</span><img class="i16 sorti" src="images/aviv-proto/sort-down.svg" alt=""></div>
+          <div class="th c-req sortable" data-sort="req" role="columnheader" tabindex="0"><span>Anfragen</span><img class="i16 sorti" src="images/aviv-proto/sort-down.svg" alt=""></div>
+        </div>
+        <div id="rows"></div>
+      </div>
+      <div class="tfoot">
+        <span id="showing"></span>
+        <div class="more" id="more" hidden><i aria-hidden="true"></i>Weitere Anzeigen werden geladen</div>
+      </div>
+    </section>
+  </div>
+
+  <div class="mab" id="mab" hidden>
+    <div class="desc"><button class="x" id="mabClose" aria-label="Auswahl aufheben"><img class="i24" src="images/aviv-proto/close-bar.svg" alt=""></button><span><span id="mabCount">2</span>&nbsp;&nbsp;Anzeigen ausgewählt</span></div>
+    <div class="vdiv"></div>
+    <div class="acts">
+      <button data-na><img class="i24" src="images/aviv-proto/eye-slash.svg" alt=""><span>Deaktivieren</span></button>
+      <button data-na><img class="i24" src="images/aviv-proto/download-inverted.svg" alt=""><span>Exposé</span></button>
+      <button data-na><img class="i24" src="images/aviv-proto/trash-inverted.svg" alt=""><span>Löschen</span></button>
+    </div>
+  </div>
+</main>
+
+<!-- ===================== DETAIL ===================== -->
+<main class="screen" id="detail" hidden>
+  <section class="dh">
+    <div class="crumbs"><button data-go="list">Anzeigen</button><img class="i16" src="images/aviv-proto/chevron-right.svg" alt=""><span class="link" id="dCrumb" aria-current="page"></span></div>
+    <div class="dtitle">
+      <h1 id="dTitle"></h1>
+      <div class="cta">
+        <button class="btn primary" id="dBoost"><img class="i24" src="images/aviv-proto/power.svg" alt="">Aufwerten</button>
+        <button class="btn ghost" data-na><img class="i20" src="images/aviv-proto/d2/pen.svg" alt="">Bearbeiten</button>
+        <button class="btn icon" id="dMore" aria-label="Weitere Aktionen"><img class="i24" src="images/aviv-proto/ellipsis-vertical.svg" alt=""></button>
+      </div>
+    </div>
+    <div class="divider"></div>
+  </section>
+
+  <div class="dbody">
+   <div class="dmain">
+    <section class="dinfo">
+      <img class="dthumb" id="dImg" alt="">
+      <div class="dfacts">
+        <div class="info-top">
+          <div class="info-tags" id="dTags"></div>
+          <div class="price" id="dPrice"></div>
+          <div class="feat" id="dFeat"></div>
+          <div class="helper" id="dRef"></div>
+        </div>
+        <div class="boosts" id="dBoosts"></div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="stats-head">
+        <div><h2>Statistiken</h2></div>
+        <div class="stats-acts">
+          <button class="btn ghost" id="dateBtn" aria-haspopup="true"><span id="dateLbl">Letzte 30 Tage</span><img class="i24" src="images/aviv-proto/d2/filter-sliders.svg" alt=""></button>
+          <button class="btn outline" data-na><img class="i24" src="images/aviv-proto/d2/download.svg" alt="">Bericht herunterladen</button>
+        </div>
+      </div>
+      <div class="kpis" id="dKpis"></div>
+    </section>
+
+    <section class="chartc">
+      <div class="ch-head">
+        <div><h3>Leistungsverlauf</h3></div>
+        <button class="period" id="periodBtn" aria-haspopup="true"><span id="periodLbl">Wöchentlich</span><img class="i24" src="images/aviv-proto/d2/chevron-down.svg" alt=""></button>
+      </div>
+      <div class="chips" id="chips" role="tablist">
+        <button class="chip on" data-set="kontakte" role="tab" aria-selected="true"><img class="i20" src="images/aviv-proto/d2/chip-comment.svg?v=2" alt="">Kontakte</button>
+        <button class="chip" data-set="aufrufe" role="tab" aria-selected="false"><img class="i20" src="images/aviv-proto/d2/chip-eye.svg" alt="">Exposéaufrufe</button>
+        <button class="chip" data-set="suche" role="tab" aria-selected="false"><img class="i20" src="images/aviv-proto/d2/chip-search.svg" alt="">Suchanzeigen</button>
+        <button class="chip" data-set="fav" role="tab" aria-selected="false"><img class="i20" src="images/aviv-proto/d2/chip-heart.svg" alt="">Favoriten</button>
+      </div>
+      <div class="chart-wrap">
+        <div class="chart" id="chart"></div>
+        <div class="ctip" id="ctip"></div>
+        <div class="legend" id="legend"></div>
+      </div>
+      <div class="dbanner">
+        <div class="ill"><img src="images/aviv-proto/d2/banner-ill.svg" width="72" alt=""></div>
+        <div>
+          <h4>Die Gesamtzahl der E-Mail-Anfragen ist seit letzter Woche um 5 % gesunken</h4>
+          <p>Hier sind einige praktische Schritte, die Sie unternehmen können, um die Leistung schnell zu verbessern</p>
+          <button class="btn outline" id="toRecs">Empfehlungen entdecken</button>
+        </div>
+      </div>
+    </section>
+   </div>
+
+   <aside class="recs" id="recs" aria-label="Empfehlungen">
+    <div class="recs-body">
+      <div class="rec-head"><p class="age-lab" id="rAgeLab">Alter der Anzeige</p><div class="rec-title"><h3 id="rDay"></h3><span id="rIco"></span><small id="rSince"></small></div><div class="life" id="rLife"></div><p id="rText"></p></div>
+      <div class="recs-sec">
+        <h3>Empfehlungen</h3>
+        <div class="rec-list" id="recList"></div>
+      </div>
+    </div>
+   </aside>
+  </div>
+
+  <section class="del">
+    <p>Brauchen Sie dieses Angebot nicht mehr?</p>
+    <div class="row-btns"><button class="btn outline" data-na>Als verkauft markieren</button><button class="btn outline" data-na><img class="i24" src="images/aviv-proto/trash.svg" alt="">Anzeige löschen</button></div>
+  </section>
+
+  <footer class="foot">
+    <div class="foot-cols">
+      <div><span>Hilfe &amp; Kontakt</span><span>AGB</span><span>Impressum</span></div>
+      <div><span>Über uns</span><span>Presse</span><span>Newsletter</span><span>Jobs</span></div>
+      <div><span>Immobilien-Software</span><span>Werben auf immowelt.de</span><span>Verträge kündigen</span></div>
+    </div>
+    <div class="foot-bottom"><span>Cookie Einstellungen</span><span>Datenschutz</span></div>
+  </footer>
+</main>
+
+<!-- modal -->
+<div class="scrim" id="scrim" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="m-top"><button class="m-close" id="mX" aria-label="Schließen"><img class="i24" src="images/aviv-proto/close.svg" alt=""></button><h2 id="mTitle">Anzeige aufwerten</h2></div>
+    <div class="m-body">
+      <p class="m-sub">Wählen Sie einen Boost aus der Liste, um die Sichtbarkeit Ihres Inserats zu erhöhen.</p>
+      <div class="cards" id="cards"></div>
+    </div>
+  </div>
+</div>
+
+<div class="snack" id="snack" hidden role="status" aria-live="polite"><p id="snackText"></p><button class="undo" id="undo">Rückgängig</button><button class="x" id="snackX" aria-label="Schließen"><img class="i24" src="images/aviv-proto/close-inverted.svg" alt=""></button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="proto">Prototyp · illustrative Daten · Klicken Sie irgendwo, um zu sehen, was klickbar ist<button id="reset">Zurücksetzen</button></div>
+
+<script>
+(()=>{
+const IMG='images/aviv-proto/';
+const seed=()=>[
+ {"id":1,"img":"room-a","status":"aktiv","addr":"Auguststraße 24, 10117 Berlin","type":"Wohnung","price":950000,"size":124,"rooms":4,"ref":"12345789","days":10,"sv":2322,"au":132,"mail":89,"call":23,"tr":{"sv":12,"au":-7,"req":8},"fav":[7,-20],"boosts":["tir","push"],"sel":false,"mailNew":3,"missed":12},
+ {"id":2,"img":"room-b","status":"aktiv","addr":"Kastanienallee 41, 10435 Berlin","type":"Wohnung","price":321000,"size":55,"rooms":2,"ref":"12345774","days":4,"sv":2616,"au":159,"mail":30,"call":20,"tr":{"sv":18,"au":6,"req":-12},"fav":[7,-20],"boosts":[],"sel":false},
+ {"id":3,"img":"room-c","status":"aktiv","addr":"Schönhauser Allee 118, 10437 Berlin","type":"Wohnung","price":363000,"size":72,"rooms":2,"ref":"12345811","days":8,"sv":2638,"au":205,"mail":89,"call":5,"mailNew":5,"tr":{"sv":2,"au":-7,"req":20},"fav":[22,-20],"boosts":[],"sel":false},
+ {"id":4,"hide":true,"img":"room-a","status":"pruefung","addr":"Bergmannstraße 27, 10961 Berlin","type":"Wohnung","price":304000,"size":53,"rooms":2,"ref":"12345848","created":"18/07/2025","sv":null,"au":null,"mail":null,"call":null,"boosts":[],"sel":false},
+ {"id":5,"img":"room-b","status":"inaktiv","addr":"Hufelandstraße 9, 10407 Berlin","type":"Wohnung","price":775000,"size":118,"rooms":4,"ref":"12345885","created":"12/05/2025","sv":51,"au":0,"mail":0,"call":0,"boosts":[],"sel":false},
+ {"id":6,"img":"room-c","status":"aktiv","addr":"Eppendorfer Weg 213, 20253 Hamburg","type":"Haus","price":890000,"size":156,"rooms":6,"ref":"12345922","days":37,"sv":1529,"au":148,"mail":45,"call":23,"mailNew":5,"tr":{"sv":-9,"au":15,"req":8},"fav":[5,25],"boosts":[],"sel":false},
+ {"id":7,"img":"room-a","status":"aktiv","addr":"Mühlenkamp 54, 22303 Hamburg","type":"Wohnung","price":779000,"size":125,"rooms":4,"ref":"12345959","days":3,"sv":3037,"au":173,"mail":73,"call":18,"tr":{"sv":2,"au":3,"req":11},"fav":[18,25],"boosts":[],"sel":false},
+ {"id":8,"img":"room-b","status":"aktiv","addr":"Lehmweg 16, 20251 Hamburg","type":"Wohnung","price":829000,"size":154,"rooms":5,"ref":"12345996","days":18,"sv":2241,"au":252,"mail":5,"call":1,"missed":1,"tr":{"sv":0,"au":6,"req":-14},"fav":[0,0],"boosts":[],"sel":false},
+ {"id":9,"img":"room-c","status":"aktiv","addr":"Klenzestraße 72, 80469 München","type":"Wohnung","price":1118000,"size":128,"rooms":4,"ref":"12346033","days":4,"sv":1193,"au":142,"mail":18,"call":23,"mailNew":4,"tr":{"sv":7,"au":-7,"req":-4},"fav":[14,0],"boosts":["push"],"sel":false},
+ {"id":10,"img":"room-a","status":"aktiv","addr":"Belgradstraße 33, 80796 München","type":"Wohnung","price":1214000,"size":109,"rooms":4,"ref":"12346070","days":56,"sv":2553,"au":191,"mail":55,"call":11,"missed":2,"tr":{"sv":-5,"au":-7,"req":-4},"fav":[4,-10],"boosts":[],"sel":false},
+ {"id":11,"img":"room-b","status":"aktiv","addr":"Wörthstraße 18, 81667 München","type":"Haus","price":1890000,"size":169,"rooms":5,"ref":"12346107","days":12,"sv":1376,"au":103,"mail":20,"call":13,"tr":{"sv":2,"au":-4,"req":20},"fav":[19,10],"boosts":[],"sel":false},
+ {"id":12,"img":"room-c","status":"aktiv","addr":"Brüsseler Straße 85, 50672 Köln","type":"Wohnung","price":294000,"size":51,"rooms":2,"ref":"12346144","days":56,"sv":3087,"au":376,"mail":52,"call":12,"mailNew":1,"missed":4,"tr":{"sv":-14,"au":-2,"req":-6},"fav":[6,0],"boosts":[],"sel":false},
+ {"id":13,"img":"room-a","status":"aktiv","addr":"Lindenthalgürtel, 50935 Köln","type":"Wohnung","price":419000,"size":79,"rooms":2,"ref":"12346181","days":7,"sv":300,"au":30,"mail":70,"call":3,"tr":{"sv":-9,"au":-2,"req":8},"fav":[4,10],"boosts":[],"sel":false},
+ {"id":14,"img":"room-b","status":"aktiv","addr":"Berger Straße 146, 60316 Frankfurt am Main","type":"Wohnung","price":682000,"size":102,"rooms":4,"ref":"12346218","days":31,"sv":803,"au":48,"mail":64,"call":14,"missed":2,"tr":{"sv":-9,"au":3,"req":3},"fav":[15,25],"boosts":[],"sel":false},
+ {"id":15,"img":"room-c","status":"aktiv","addr":"Schweizer Straße 61, 60594 Frankfurt am Main","type":"Wohnung","price":459000,"size":79,"rooms":3,"ref":"12346255","days":19,"sv":1874,"au":163,"mail":41,"call":9,"mailNew":2,"tr":{"sv":4,"au":-3,"req":6},"fav":[11,5],"boosts":[],"sel":false},
+ {"id":16,"img":"room-a","status":"aktiv","addr":"Lindenstraße 23, 40233 Düsseldorf","type":"Wohnung","price":456000,"size":75,"rooms":3,"ref":"12346292","days":49,"sv":2463,"au":189,"mail":84,"call":27,"mailNew":3,"tr":{"sv":-5,"au":3,"req":0},"fav":[17,5],"boosts":[],"sel":false},
+ {"id":17,"img":"room-b","status":"aktiv","addr":"Nordstraße 95, 40477 Düsseldorf","type":"Wohnung","price":675000,"size":122,"rooms":5,"ref":"12346329","days":51,"sv":1099,"au":134,"mail":53,"call":23,"missed":8,"tr":{"sv":2,"au":-12,"req":-12},"fav":[25,-5],"boosts":[],"sel":false},
+ {"id":18,"img":"room-c","status":"aktiv","addr":"Hölderlinstraße 44, 70193 Stuttgart","type":"Haus","price":1432000,"size":230,"rooms":8,"ref":"12346366","days":23,"sv":2131,"au":261,"mail":94,"call":11,"missed":2,"tr":{"sv":-9,"au":-2,"req":11},"fav":[6,-5],"boosts":[],"sel":false},
+ {"id":19,"img":"room-a","status":"aktiv","addr":"Karl-Heine-Straße 77, 04229 Leipzig","type":"Wohnung","price":355000,"size":90,"rooms":3,"ref":"12346403","days":40,"sv":307,"au":28,"mail":85,"call":11,"missed":1,"tr":{"sv":4,"au":-2,"req":11},"fav":[5,0],"boosts":[],"sel":false},
+ {"id":20,"img":"room-b","status":"aktiv","addr":"Gohliser Straße 8, 04155 Leipzig","type":"Wohnung","price":479000,"size":123,"rooms":4,"ref":"12346440","days":47,"sv":1921,"au":176,"mail":12,"call":23,"mailNew":2,"missed":10,"tr":{"sv":7,"au":-4,"req":11},"fav":[21,-5],"boosts":[],"sel":false},
+ {"id":21,"img":"room-c","status":"aktiv","addr":"Alaunstraße, 01099 Dresden","type":"Wohnung","price":221000,"size":77,"rooms":3,"ref":"12346477","days":1,"sv":2961,"au":175,"mail":19,"call":13,"missed":2,"tr":{"sv":-14,"au":1,"req":0},"fav":[9,5],"boosts":[],"sel":false},
+ {"id":22,"img":"room-a","status":"inaktiv","addr":"Lister Meile 31, 30161 Hannover","type":"Wohnung","price":344000,"size":99,"rooms":4,"ref":"12346514","created":"18/07/2025","sv":36,"au":0,"mail":0,"call":0,"boosts":[],"sel":false},
+ {"id":23,"img":"room-b","status":"aktiv","addr":"Rüttenscheider Straße 160, 45131 Essen","type":"Wohnung","price":150000,"size":53,"rooms":2,"ref":"12346551","days":30,"sv":3013,"au":308,"mail":68,"call":13,"tr":{"sv":-5,"au":15,"req":-4},"fav":[16,5],"boosts":[],"sel":false},
+ {"id":24,"img":"room-c","status":"aktiv","addr":"Ostertorsteinweg 19, 28203 Bremen","type":"Wohnung","price":155000,"size":42,"rooms":2,"ref":"12346588","days":39,"sv":316,"au":37,"mail":21,"call":5,"mailNew":5,"tr":{"sv":12,"au":-12,"req":5},"fav":[21,5],"boosts":[],"sel":false},
+ {"id":25,"img":"room-a","status":"aktiv","addr":"Gostenhofer Hauptstraße 47, 90443 Nürnberg","type":"Wohnung","price":628000,"size":161,"rooms":6,"ref":"12346625","days":36,"sv":532,"au":38,"mail":37,"call":1,"tr":{"sv":12,"au":-12,"req":-6},"fav":[14,-5],"boosts":[],"sel":false},
+ {"id":26,"img":"room-b","status":"aktiv","addr":"Kreuzstraße 6, 44139 Dortmund","type":"Wohnung","price":251000,"size":89,"rooms":3,"ref":"12346662","days":35,"sv":2258,"au":216,"mail":33,"call":22,"tr":{"sv":0,"au":15,"req":0},"fav":[14,-10],"boosts":[],"sel":false},
+ {"id":27,"img":"room-c","status":"aktiv","addr":"Haardtring 211, 64295 Darmstadt","type":"Haus","price":1042000,"size":216,"rooms":7,"ref":"12346699","days":5,"sv":3049,"au":218,"mail":11,"call":6,"tr":{"sv":-5,"au":3,"req":-4},"fav":[8,-10],"boosts":[],"sel":false},
+ {"id":28,"img":"room-a","status":"aktiv","addr":"Holtenauer Straße 102, 24105 Kiel","type":"Wohnung","price":650000,"size":157,"rooms":5,"ref":"12346736","days":26,"sv":2410,"au":198,"mail":58,"call":14,"missed":3,"tr":{"sv":-6,"au":2,"req":-2},"fav":[9,-5],"boosts":[],"sel":false},
+ {"id":29,"img":"room-b","status":"aktiv","addr":"Wilhelmstraße 14, 79098 Freiburg im Breisgau","type":"Wohnung","price":541000,"size":79,"rooms":3,"ref":"12346773","days":11,"sv":3193,"au":283,"mail":67,"call":12,"mailNew":2,"missed":1,"tr":{"sv":2,"au":-12,"req":5},"fav":[17,0],"boosts":[],"sel":false},
+ {"id":30,"img":"room-c","status":"aktiv","addr":"Bahnhofstraße 3, 69115 Heidelberg","type":"Haus","price":1202000,"size":222,"rooms":8,"ref":"12346810","days":34,"sv":2855,"au":218,"mail":3,"call":1,"tr":{"sv":-9,"au":-7,"req":-25},"fav":[8,-20],"boosts":[],"sel":false},
+ {"id":31,"img":"room-a","status":"aktiv","addr":"Rheinallee 57, 55118 Mainz","type":"Wohnung","price":369000,"size":84,"rooms":3,"ref":"12346847","days":28,"sv":3068,"au":379,"mail":35,"call":12,"mailNew":5,"tr":{"sv":2,"au":-7,"req":3},"fav":[1,25],"boosts":[],"sel":false},
+ {"id":32,"img":"room-b","status":"aktiv","addr":"Kaiserstraße 88, 76133 Karlsruhe","type":"Haus","price":614000,"size":156,"rooms":5,"ref":"12346884","days":2,"sv":2898,"au":167,"mail":35,"call":2,"missed":1,"tr":{"sv":-9,"au":9,"req":-12},"fav":[10,5],"boosts":[],"sel":false},
+ {"id":33,"img":"room-c","status":"aktiv","addr":"Aegidiistraße, 48143 Münster","type":"Wohnung","price":693000,"size":144,"rooms":6,"ref":"12346921","days":9,"sv":476,"au":46,"mail":32,"call":30,"mailNew":2,"missed":3,"tr":{"sv":-3,"au":1,"req":3},"fav":[16,25],"boosts":[],"sel":false},
+ {"id":34,"img":"room-a","status":"aktiv","addr":"Rosenthaler Straße 66, 10119 Berlin","type":"Wohnung","price":517000,"size":90,"rooms":3,"ref":"12346958","days":12,"sv":1408,"au":114,"mail":4,"call":8,"mailNew":1,"tr":{"sv":12,"au":-2,"req":20},"fav":[15,-10],"boosts":[],"sel":false},
+ {"id":35,"img":"room-b","status":"aktiv","addr":"Grindelallee 140, 20146 Hamburg","type":"Wohnung","price":1054000,"size":152,"rooms":5,"ref":"12346995","days":28,"sv":2989,"au":282,"mail":52,"call":16,"mailNew":2,"tr":{"sv":2,"au":-2,"req":-4},"fav":[12,-5],"boosts":[],"sel":false},
+ {"id":36,"img":"room-c","status":"aktiv","addr":"Leopoldstraße 199, 80804 München","type":"Wohnung","price":427000,"size":51,"rooms":2,"ref":"12347032","days":41,"sv":1346,"au":119,"mail":6,"call":2,"missed":1,"tr":{"sv":18,"au":-2,"req":3},"fav":[1,0],"boosts":[],"sel":false},
+ {"id":37,"img":"room-a","status":"aktiv","addr":"Venloer Straße 301, 50823 Köln","type":"Wohnung","price":428000,"size":85,"rooms":3,"ref":"12347069","days":17,"sv":1791,"au":244,"mail":72,"call":10,"mailNew":3,"missed":2,"tr":{"sv":-14,"au":3,"req":8},"fav":[2,0],"boosts":[],"sel":false}];
+let S;
+function init(){S={rows:seed(),tirMax:2,pushLeft:5,pushMax:7,q:'',status:new Set(),sort:null,dir:-1,current:null,page:1,set:'kontakte',hide:new Set(),period:'w'}}
+init();
+
+const $=s=>document.querySelector(s);
+const tirUsed=()=>S.rows.filter(r=>r.boosts.includes('tir')).length;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dash=v=>v==null?'–':v;
+const boostName=b=>b==='tir'?'Top Immo Ranking':'Objektpush';
+/* one boost running: show its name; two or more: N Boosts aktiv */
+const boostLabel=r=>r.boosts.length>1?`${r.boosts.length} Boosts aktiv`:boostName(r.boosts[0]);
+const runInner=r=>`<span class="st"><i class="gdot"></i>${boostLabel(r)}</span>`;
+const runLabel=r=>`Boosts verwalten: ${r.boosts.map(boostName).join(', ')} aktiv`;
+const boostTag=b=>`<span class="tag ok"><img class="i16" src="${IMG}power-green.svg" alt="">${b==='tir'?'Top Immo Ranking':'Objektpush'}</span>`;
+const statusTag=r=>r.status==='aktiv'?'<span class="tag ok-strong">Aktiv</span>':r.status==='inaktiv'?'<span class="tag inactive">Inaktiv</span>':`<span class="tag err"><svg class="i16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M8 4.5v4.2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="11.3" r=".95" fill="#fff"/></svg>In Prüfung</span>`;
+const req=r=>r.mail==null?0:r.mail+r.call;
+const eur=n=>n.toLocaleString('de-DE')+' €';
+/* a 7-day comparison needs two full weeks: no trends before day 14 */
+const trOf=r=>r.status==='aktiv'&&r.days>=14?r.tr:null;
+/* at risk (her rule): live for 14 days or more and fewer than 10 Anfragen */
+const riskOf=r=>r.status==='aktiv'&&r.days>=14&&r.mail!=null?(req(r)<10?'warn':'ok'):null;
+/* badge only when at risk (her rule, 2026-12-11): on-track listings show nothing */
+const riskTag=r=>riskOf(r)==='warn'?'<span class="risk warn">Gefährdet</span>':'';
+const ageTxt=r=>r.days?`${r.days} ${r.days===1?'Tag':'Tage'} aktiv`:`Erstellt am ${r.created}`;
+const PER=20;
+const ARR={up:'<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10V2.5M2.5 6 6 2.5 9.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ down:'<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2v7.5M2.5 6 6 9.5 9.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
+const trend=v=>{if(v==null)return'';
+  if(v===0)return'<span class="trend flat" title="Unverändert gegenüber den 7 Tagen davor">± 0 %</span>';
+  const up=v>0;return `<span class="trend ${up?'up':'down'}" title="Letzte 7 Tage gegenüber den 7 Tagen davor" aria-label="${up?'plus':'minus'} ${Math.abs(v)} Prozent in den letzten 7 Tagen">${ARR[up?'up':'down']}${Math.abs(v)} %</span>`};
+
+function rowHTML(r){
+  const live=r.status==='aktiv';
+  const nb=r.boosts.length,cta=nb?boostLabel(r):'Aufwerten';
+  return `<div class="row${r.sel?' sel':''}" role="row" data-id="${r.id}">
+  <div class="row-main">
+    <div class="td-cb"><label class="cb"><input type="checkbox" data-sel="${r.id}" ${r.sel?'checked':''} aria-label="Anzeige auswählen"><i></i></label></div>
+    <div class="td-thumb"><img class="thumb${r.status==='inaktiv'?' bw':''}" data-open="${r.id}" src="${IMG}${r.img}.jpg" alt=""></div>
+    <div class="td-info">
+      <div class="info-top">
+        <div class="info-tags">${statusTag(r)}<span class="tag plain">${ageTxt(r)}</span>${riskTag(r)}</div>
+        <button class="addr" data-open="${r.id}">${esc(r.addr)}</button>
+        <div class="feat"><span>${r.type}</span><span>·</span><span>${eur(r.price)}</span><span>·</span><span>${r.size}m²</span></div>
+        <div class="helper">Ref ${r.ref} · Online-ID ${r.ref}</div>
+      </div>
+      ${r.status==='pruefung'?`<div class="row-err"><svg class="i16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M8 4.5v4.2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="11.3" r=".95" fill="#fff"/></svg>Betrugsverdacht: Bitte prüfen Sie die Angaben.</div>`:''}
+      <div class="boosts">${r.boosts.map(boostTag).join('')}</div>
+    </div>
+    <div class="td-num td-sv">${dash(r.sv)}${trOf(r)?trend(r.tr.sv):''}</div>
+    <div class="td-num td-au">${dash(r.au)}${trOf(r)?trend(r.tr.au):''}</div>
+    <div class="td-req">${r.mail==null?'–':`<button class="req-btn" data-req="${r.id}" aria-haspopup="true" aria-label="${req(r)} Anfragen, Details anzeigen${r.missed?`, ${r.missed} verpasste Anrufe`:''}"><b>${req(r)}</b>${trOf(r)?trend(r.tr.req):''}${r.missed?`<span class="missed" title="${r.missed} verpasste Anrufe"><img src="${IMG}phone-missed-red.svg" alt="">${r.missed}</span>`:''}<img class="i16 chev" src="${IMG}chevron-down.svg" alt=""></button>`}
+    </div>
+  </div>
+  <div class="td-cta"><div class="cta-wrap">
+    ${r.status==='pruefung'?`<button class="btn row-b err" data-na>Jetzt prüfen</button>`:(nb&&live?`<button class="btn row-b on run" data-boost="${r.id}" title="Boosts verwalten" aria-label="${runLabel(r)}">${runInner(r)}</button>`
+      :`<button class="btn row-b" data-boost="${r.id}" ${live?'':'disabled'}><img class="i16" src="${IMG}power.svg" alt="">Aufwerten</button>`)}
+    <button class="btn icon" data-na ${r.mail==null?'disabled':''} title="Anfragen in Leads ansehen" aria-label="Anfragen in Leads ansehen"><img class="i20" src="${IMG}envelope.svg" alt=""></button>
+    <button class="btn icon" data-menu="${r.id}" aria-label="Weitere Aktionen"><img class="i20" src="${IMG}ellipsis.svg" alt=""></button>
+  </div></div>
+</div>`;
+}
+
+function visibleRows(){
+  let rs=S.rows.filter(r=>!r.hide&&(!S.q||(r.addr+' '+r.ref).toLowerCase().includes(S.q))&&(!S.status.size||S.status.has(r.status)));
+  if(S.sort){const k=S.sort,f=r=>k==='req'?req(r):(r[k]??-1);rs=[...rs].sort((a,b)=>(f(a)-f(b))*S.dir)}
+  else{const rank={pruefung:0,aktiv:1,inaktiv:2},age=r=>r.days??(()=>{const [d,m,y]=r.created.split('/');return -Date.UTC(y,m-1,d)/864e5})();
+    rs=[...rs].sort((a,b)=>rank[a.status]-rank[b.status]||age(a)-age(b))}
+  return rs;
+}
+/* load as you go: a short pause so the loading line is visible, then the next 20 rows */
+let moreIO=null,moreT=null;
+function watchMore(has){const el=$('#more');el.hidden=!has;
+  if(!moreIO)moreIO=new IntersectionObserver(es=>{if(!es[0].isIntersecting||moreT||$('#more').hidden)return;
+    moreT=setTimeout(()=>{moreT=null;S.page++;renderList()},450)},{rootMargin:'0px 0px 200px 0px'});
+  moreIO.unobserve(el);if(has)moreIO.observe(el)}
+function renderList(){
+  const all=visibleRows(),pages=Math.max(1,Math.ceil(all.length/PER));S.page=Math.min(S.page,pages);
+  const rs=all.slice(0,S.page*PER);
+  $('#propCount').innerHTML=`Objekte&nbsp;&nbsp;(${all.length})`;
+  $('#showing').textContent=rs.length<all.length?`${rs.length} von ${all.length} Anzeigen`:`Alle ${all.length} Anzeigen geladen`;
+  watchMore(rs.length<all.length);
+  $('#rows').innerHTML=rs.length?rs.map(rowHTML).join(''):'<div style="padding:40px;text-align:center;color:var(--ink-sub)">Keine Anzeigen für diese Filter.</div>';
+  $('#qTir').textContent=`${S.tirMax-tirUsed()}/${S.tirMax} verfügbar`;
+  $('#qPush').textContent=`${S.pushLeft}/${S.pushMax} diesen Monat übrig`;
+  const n=S.rows.filter(r=>r.sel).length;
+  $('#mabCount').textContent=n;$('#mab').hidden=!n;
+  const ab=$('#all');ab.checked=rs.length&&rs.every(r=>r.sel);ab.indeterminate=!ab.checked&&rs.some(r=>r.sel);
+  document.querySelectorAll('.th.sortable').forEach(th=>{th.classList.toggle('active',th.dataset.sort===S.sort);th.classList.toggle('asc',th.dataset.sort===S.sort&&S.dir===1)});
+  const sb=$('#statusBtn');sb.classList.toggle('on',S.status.size>0);sb.innerHTML='Status'+(S.status.size?` <span class="count">${S.status.size}</span>`:'');
+}
+
+/* ---------- boost modal ---------- */
+const BOOSTS=[
+ {k:'tir',title:'Top Immo Ranking',icon:'double-chevron-up.svg',size:16,desc:'Erhöhen Sie die Sichtbarkeit Ihres Inserats in den Suchergebnissen.'},
+ {k:'booster',title:'Immo booster',icon:'arrow-maximise.svg',size:16,desc:'Präsentieren Sie Ihr Inserat in einem größeren Kartenformat mit Ihrem Logo und Ihren Markenfarben.'},
+ {k:'push',title:'Objektpush',icon:'plus-push.svg',size:24,desc:'Senden Sie Ihr Inserat als Benachrichtigung an Suchende mit passenden Suchalarmen. Ihr Inserat wird 7 Tage lang gepusht.'}];
+function cardsHTML(r){
+  return BOOSTS.map(b=>{
+    const on=r.boosts.includes(b.k);
+    let quota,qClass='info',btn;
+    if(b.k==='tir'){const left=S.tirMax-tirUsed();quota=`${left}/${S.tirMax} Kontingent verfügbar`;if(!left&&!on)qClass='grey'}
+    if(b.k==='booster'){quota='0/2 Kontingent verfügbar';qClass='grey'}
+    if(b.k==='push'){quota=`${S.pushLeft}/${S.pushMax} Pushes diesen Monat verfügbar`;if(!S.pushLeft&&!on)qClass='grey'}
+    const can=b.k==='tir'?S.tirMax-tirUsed()>0:b.k==='push'?S.pushLeft>0:false;
+    if(on)btn=`<div class="bc-right"><button class="btn outline" data-stop="${b.k}"><img src="${IMG}ban.svg" alt="">Stoppen</button><span class="bc-note">${b.k==='push'?'Wird 7 Tage lang gepusht':'Aktiv, bis die Aktivität gestoppt wird'}</span></div>`;
+    else btn=`<div class="bc-right"><button class="btn ${can?'primary':'grey'}" data-start="${b.k}" ${can?'':'disabled'}><img src="${IMG}${can?'power-btn.svg':'power-disabled.svg'}" alt="">Einschalten</button></div>`;
+    const px=Math.min(b.size,20);
+    return `<div class="bcard${on?' active':''}">
+      <div class="bc-text"><div class="bc-title"><span class="bc-icon"><img src="${IMG}${b.icon}" width="${px}" height="${px}" alt=""></span>${b.title}${on?`<span class="tag ok"><img class="i16" src="${IMG}power-green.svg" alt="">Aktiv</span>`:''}</div>
+        <div class="bc-desc">${b.desc}</div>
+        <div class="bc-quota"><span class="tag ${qClass}" style="${qClass==='grey'?'color:var(--ink)':''}">${quota}</span></div></div>
+      ${btn}</div>`;
+  }).join('');
+}
+let lastFocus=null;
+function openModal(id){
+  S.current=+id;lastFocus=document.activeElement;
+  const sc=$('#scrim');sc.hidden=false;$('#cards').innerHTML=cardsHTML(row());
+  void sc.offsetWidth;sc.classList.add('open');$('#mX').focus();
+}
+function closeModal(){const sc=$('#scrim');sc.classList.remove('open');setTimeout(()=>sc.hidden=true,200);lastFocus&&lastFocus.focus()}
+const row=()=>S.rows.find(r=>r.id===S.current);
+let undoFn=null,snackT;
+function snack(html,undo){$('#snackText').innerHTML=html;undoFn=undo;$('#snack').hidden=false;clearTimeout(snackT);snackT=setTimeout(()=>$('#snack').hidden=true,6000)}
+function setBoost(k,on,silent){
+  const r=row();
+  if(on){r.boosts.push(k);if(k==='push')S.pushLeft--}
+  else{r.boosts=r.boosts.filter(x=>x!==k);if(k==='push')S.pushLeft++}
+  refresh();
+  if(!silent)snack(`${boostName(k)} wurde für <b>${esc(r.addr)}</b> ${on?'aktiviert':'gestoppt'}.`,()=>{S.current=r.id;setBoost(k,!on,true)});
+}
+function refresh(){renderList();if(!$('#scrim').hidden&&row())$('#cards').innerHTML=cardsHTML(row());if(!$('#detail').hidden)renderDetail()}
+
+/* ---------- fit: 1512 layout, scaled down below 1512, centred above ---------- */
+function fit(){const z=Math.min(1,innerWidth/1512);document.documentElement.style.zoom=z<1?z:''}
+fit();addEventListener('load',()=>{document.documentElement.style.zoom='';fit()});addEventListener('resize',()=>{document.documentElement.style.zoom='';fit();if(typeof closeMenu==='function')closeMenu();document.querySelectorAll('.hot').forEach(h=>h.remove())});
+/* ratio between on-screen px and layout px, 1 when not scaled */
+const zk=()=>document.body.getBoundingClientRect().width/document.body.offsetWidth||1;
+
+/* ---------- menus ---------- */
+let menuEl=null;
+function closeMenu(){if(menuEl){menuEl.remove();menuEl=null;document.querySelectorAll('[aria-expanded="true"]').forEach(b=>{if(b.id!=='quotaToggle')b.setAttribute('aria-expanded','false')})}}
+/* minW is set before measuring, so a right-aligned menu ends exactly at the anchor's right edge */
+function openMenu(anchor,html,alignRight,minW){
+  closeMenu();menuEl=document.createElement('div');menuEl.className='menu';menuEl.innerHTML=html;if(minW)menuEl.style.minWidth=minW+'px';document.body.appendChild(menuEl);
+  const a=anchor.getBoundingClientRect(),o=document.documentElement.getBoundingClientRect(),z=zk();menuEl.style.top=((a.bottom-o.top)/z+8)+'px';
+  menuEl.style.left=((alignRight?a.right:a.left)-o.left)/z-(alignRight?menuEl.offsetWidth:0)+'px';anchor.setAttribute('aria-expanded','true');
+}
+function reqMenu(r){
+  const tot=req(r)||1,pc=Math.round(r.call/tot*100),live=r.status==='aktiv';
+  return `<div class="reqpop" role="dialog" aria-label="Anfragen im Detail">
+    <p class="rp-h"><b>${req(r)} Anfragen</b>${trOf(r)?trend(r.tr.req):''}</p>
+    <div class="rp-bar" aria-hidden="true"><i style="width:${pc}%;background:var(--series-2)"></i><i style="width:${100-pc}%;background:var(--series-1)"></i></div>
+    <div class="rp-row"><span class="dot" style="background:var(--series-2)"></span><span>Anrufe</span><b>${r.call}</b>${r.missed?`<small class="miss">${r.missed} verpasst, zuerst zurückrufen</small>`:'<small>Keine verpassten Anrufe</small>'}</div>
+    <div class="rp-row"><span class="dot" style="background:var(--series-1)"></span><span>Nachrichten</span><b>${r.mail}</b><small>${r.mailNew?`${r.mailNew} ungelesen`:'Alle gelesen'}</small></div>
+  </div><div class="sep"></div><button data-na><img class="i24" src="${IMG}envelope.svg" alt="">Alle Anfragen in Leads ansehen</button>`}
+const actionMenu=(id,detail)=>`
+ <button data-na><img class="i24" src="${IMG}eye-slash-dark.svg" alt="">Deaktivieren</button>
+ ${detail?'':`<button data-na><img class="i24" src="${IMG}pen.svg" alt="">Bearbeiten</button>`}
+ <button data-na><img class="i24" src="${IMG}external-link.svg" alt="">Vorschau</button>
+ <button data-na><img class="i24" src="${IMG}download.svg" alt="">Exposé herunterladen</button>
+ <button data-na><img class="i24" src="${IMG}trash.svg" alt="">Löschen</button>`;
+function statusMenu(){
+  const o=[['aktiv','Aktiv'],['pruefung','In Prüfung'],['inaktiv','Inaktiv']];
+  return o.map(([k,l])=>`<label><span class="cb"><input type="checkbox" data-st="${k}" ${S.status.has(k)?'checked':''}><i></i></span>${l}</label>`).join('')+(S.status.size?'<div class="sep"></div><button data-st-clear style="font-weight:700">Filter zurücksetzen</button>':'');
+}
+
+/* ---------- hotspots ---------- */
+let hotT;
+function hotspots(){
+  document.querySelectorAll('.hot').forEach(h=>h.remove());clearTimeout(hotT);
+  const scope=$('#scrim').hidden?document.querySelector('.screen:not([hidden])'):$('#scrim');
+  const sel='button:not([disabled]):not([data-na]):not(.addr),.row,label.cb,.th.sortable,.search,.tip,.crumbs button';
+  const vw=innerWidth,vh=innerHeight;
+  [...scope.querySelectorAll(sel)].concat(menuEl?[...menuEl.querySelectorAll('button:not([data-na]),label')]:[]).forEach(el=>{
+    const r=el.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>vh||r.right<0||r.left>vw)return;
+    const h=document.createElement('div');h.className='hot';
+    const o=document.documentElement.getBoundingClientRect(),z=zk();Object.assign(h.style,{left:(r.left-o.left)/z+'px',top:(r.top-o.top)/z+'px',width:r.width/z+'px',height:r.height/z+'px'});
+    if(el.classList.contains('row'))h.style.borderRadius='0';
+    document.body.appendChild(h);
+  });
+  hotT=setTimeout(()=>document.querySelectorAll('.hot').forEach(h=>h.remove()),1000);
+}
+
+/* ---------- toast for things outside the prototype ---------- */
+let toastT;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),1800)}
+
+/* ---------- detail ---------- */
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.hidden=s.id!==id);closeMenu();window.scrollTo(0,0);if(id==='detail')renderDetail();/* sandboxed previews (about:srcdoc) refuse URL changes: keep going without the hash there */
+  try{history.replaceState(null,'',id==='detail'?'#detail-'+S.current:'#')}catch(e){}}
+const D2='images/aviv-proto/d2/';
+function kcard(ico,label,tipTxt,val,tr){
+  return `<div class="kcard"><div class="lab"><img class="i20" src="${D2}${ico}" alt="">${label}</div><div class="val"><span class="num">${dash(val)}</span>${trend(tr)}</div></div>`;
+}
+function renderDetail(){
+  const r=row();if(!r)return;
+  $('#dTitle').textContent=r.addr;
+  $('#dCrumb').textContent=`${r.type} zum Verkauf - ${r.addr}`;
+  $('#dImg').src=IMG+r.img+'.jpg';$('#dImg').classList.toggle('bw',r.status==='inaktiv');
+  $('#dTags').innerHTML=statusTag(r)+`<span class="tag plain">${ageTxt(r)}</span>`;
+  $('#dPrice').innerHTML=`<b>${eur(r.price)}</b><span>${Math.round(r.price/r.size).toLocaleString('de-DE')} €/m²</span>`;
+  $('#dFeat').innerHTML=`<span>${r.type}</span><span>·</span><span>${r.rooms} Zimmer</span><span>·</span><span>${r.size}m²</span>`;
+  $('#dRef').textContent=`Ref ${r.ref} · Online-ID ${r.ref}`+(r.created?` · Erstellt am ${r.created}`:'');
+  $('#dBoosts').innerHTML=r.boosts.map(boostTag).join('');
+  {const b=$('#dBoost'),live=r.status==='aktiv',nb=live?r.boosts.length:0;b.disabled=!live;b.className='btn '+(nb?'running run':'primary');
+   b.innerHTML=nb?runInner(r):`<img class="i20" src="${IMG}power.svg" alt="">Aufwerten`;b.title=nb?'Boosts verwalten':'';b.setAttribute('aria-label',nb?runLabel(r):'Aufwerten')}
+  const tr=trOf(r),fv=r.fav||[0,null];
+  $('#dKpis').innerHTML=
+    kcard('comment.svg','Anfragen','Alle Anfragen per E-Mail und Telefon im gewählten Zeitraum.',r.mail==null?null:req(r),tr&&tr.req,true)+
+    kcard('eye.svg','Aufrufe','Wie oft das Exposé geöffnet wurde.',r.au,tr&&tr.au)+
+    kcard('magnifying-glass.svg','In Suchen erschienen','Wie oft die Anzeige in Suchergebnissen angezeigt wurde.',r.sv,tr&&tr.sv)+
+    kcard('heart.svg','Favoriten','Wie oft die Anzeige gemerkt wurde.',r.mail==null?null:fv[0],tr&&fv[1]);
+  const day=r.days;
+  if(tr){const up=tr.au>=0,k=riskOf(r);
+    $('#rIco').className=k==='warn'?'risk warn':'';$('#rIco').textContent=k==='warn'?'Gefährdet':'';
+    $('#rDay').innerHTML=`<b>${day}</b>${day===1?'Tag':'Tage'}`;$('#rAgeLab').hidden=false;
+    $('#rText').textContent=k==='warn'?`Nach ${day} Tagen erst ${req(r)} ${req(r)===1?'Anfrage':'Anfragen'}. Ansichten sind in den letzten 7 Tagen um ${Math.abs(tr.au)} % ${up?'gestiegen':'gesunken'}.`:`Ansichten sind in den letzten 7 Tagen um ${Math.abs(tr.au)} % ${up?'gestiegen':'gesunken'}.`;
+  }else{$('#rIco').className='';$('#rIco').textContent='';$('#rAgeLab').hidden=r.status!=='aktiv';$('#rDay').innerHTML=r.status==='aktiv'?`<b>${day}</b>${day===1?'Tag':'Tage'}`:r.status==='inaktiv'?'Inaktiv':'In Prüfung';$('#rText').textContent=r.status==='aktiv'?'Trends gibt es ab Tag 14, wenn zwei volle Wochen zum Vergleich da sind.':'Für diese Anzeige gibt es noch keine Trends.'}
+  renderLife(r);
+  renderRecs(r);
+  drawChart();
+}
+
+/* recommendations: only the ones that apply to this listing, open ones first, done ones last.
+   Completeness and photo counts are illustrative per listing; listing 1 keeps Figma's 25 % and 7 photos. */
+const R='images/aviv-proto/recs/';
+const pos=(f,i)=>`<img src="${R}${f}.svg" alt="" style="inset:${i}">`;
+const rot=(f,box,w,h)=>`<span class="rot" style="inset:${box}"><img src="${R}${f}.svg" alt="" style="width:${w};height:${h}"></span>`;
+const ILL={
+ tir:[['tir-g','26.14% 39.96% 25.53% 0'],['tir-v0','29.07% 62.87% 70.63% 36.84%'],['tir-v1','20.2% 43.22% 69.68% 46.79%'],['tir-v2','20.03% 43.04% 69.53% 46.66%'],['tir-v3','19.7% 42.73% 69.19% 46.31%'],['tir-v4','19.96% 0.61% 20.8% 40.98%'],['tir-v5','19.81% 0.44% 20.65% 40.82%'],['tir-v6','46.08% 0.64% 20.85% 54.8%'],['tir-v7','19.44% 0.17% 20.35% 40.51%'],['tir-v8','46.02% 0.16% 20.35% 54.43%'],['tir-v9','53.62% 4.29% 23.02% 61.94%'],['tir-v10','51.01% 0.51% 20.41% 58.17%'],['tir-v11','50.81% 0.34% 20.36% 58.01%'],['tir-v12','54.77% 5.73% 24.13% 63.36%'],['tir-v13','50.93% 0 19.86% 57.79%'],['tir-v14','54.45% 5.39% 23.81% 63.07%'],['tir-v15','30.56% 43.09% 35.01% 44.27%'],['tir-v16','65.85% 42.49% 33.26% 56.95%'],['tir-v17','62.91% 9.83% 25.4% 77.31%'],['tir-v18','62.63% 9.53% 25.06% 76.91%'],['tir-v19','64.94% 13.11% 26.47% 78.35%']].map(x=>pos(...x)).join(''),
+ push:[pos('push-g1','15.28% 65.04% 57.26% -1.39%'),pos('push-g2','15.28% 65.04% 57.26% -1.39%'),pos('push-g3','18.49% 67.24% 70.63% 2.03%'),
+  rot('push-g4','-3.53% 40.21% 73.76% 23.14%','hypot(93.1423cqw,10.8661cqh)','hypot(-6.85772cqw,89.1339cqh)'),
+  rot('push-g5','-4.17% 39.43% 72.95% 22.22%','hypot(93.1224cqw,10.8359cqh)','hypot(-6.87764cqw,89.1641cqh)'),
+  rot('push-g6','-1.55% 42.79% 86.91% 25.58%','hypot(96.4782cqw,19.7357cqh)','hypot(-3.52176cqw,80.2643cqh)'),
+  ...[['push-g7','55.32% 38.87% 18.03% 26.84%'],['push-g8','54.76% 38.14% 17.28% 25.99%'],['push-g9','57.19% 41.29% 31.01% 28.07%'],['push-g10','4.34% 15.95% 68.57% 49.13%'],['push-g11','4.17% 15.47% 67.79% 48.61%'],['push-g12','6.63% 18.61% 81.5% 50.72%'],['push-g13','42.96% -24.29% 53.44% 121.81%'],['push-g14','44.35% -20.67% 54.29% 119.46%'],['push-g15','45.48% -17.75% 51.89% 116.38%'],['push-g16','46.4% -14.4% 52.23% 113.37%'],['push-g17','47.18% -12.33% 49.57% 110.57%'],['push-g18','48.1% -8.85% 50.44% 107.82%'],['push-g19','89.9% 19.29% 8.9% 78.92%'],['push-g4','26.95% 48.19% 46.4% 17.52%'],['push-g5','26.39% 47.47% 45.65% 16.67%'],['push-g6','28.82% 50.61% 59.37% 18.74%'],['push-g20','43.06% 65.52% 28.98% -1.39%'],['push-g21','43.38% 65.52% 28.66% -1.39%'],['push-g22','45.84% 68.67% 42.35% 0.69%'],['push-g53','19.44% 0 19.86% 36.84%']].map(x=>pos(...x))].join(''),
+ pdf:pos('pdf-g','4.17% 0 4.01% 0')+pos('watermark','0'),
+ photos:pos('photos-g','8.33% 0 7.98% 0')+pos('watermark','0')};
+const ill=k=>`<span class="ill" aria-hidden="true">${ILL[k]}</span>`;
+/* completeness: 8 equal parts. Price, property type, m², address, energy certificate, title, description,
+   and photos (3 per room; partial credit). Which parts are missing is illustrative per listing. */
+const FIELDS=[['price','Preis'],['type','Objektart'],['size','Wohnfläche'],['addr','vollständige Adresse'],['energy','Energieausweis'],['title','Titel'],['desc','Beschreibung']];
+const MISSING=[[],['energy'],['energy','desc'],['energy','title','desc'],['desc']];
+/* listings that also miss a basic: no house number in the address, so they stay under 50 % */
+const LOW={13:{miss:['addr','energy','title','desc'],ph:0},21:{miss:['addr','energy','title','desc'],ph:2},33:{miss:['addr','energy','title','desc'],ph:4}};
+function quality(r){
+  const low=LOW[r.id],missing=low?low.miss:r.id===1?['energy']:MISSING[r.id%5],need=r.rooms*3;
+  const photos=low?low.ph:r.id===1?7:Math.round(need*[1,.5,.25,.75,1.2,0][r.id%6]);
+  const done=FIELDS.length-missing.length+Math.min(photos/need,1);
+  return{missing:FIELDS.filter(f=>missing.includes(f[0])).map(f=>f[1]),photos,need,pct:Math.round(done/8*100)}}
+function recsFor(r){
+  const out=[],q=quality(r),fields=!q.missing.length;
+  /* photos come first, but only once the listing is at least half complete: photos do not help an unfinished listing */
+  if(q.photos<q.need&&q.pct>=50)out.push({t:'Alle Räume zeigen um maximale Aufmerksamkeit zu erzielen',
+    body:`${ill('photos')}<p><b>Ihr Inserat enthält zurzeit ${q.photos} von ${q.need} Bildern.</b> Empfohlen sind 3 Bilder pro Raum, bei ${r.rooms} Zimmern also ${q.need}. Inserate mit vollständiger Galerie erhalten mehr Klicks.</p><button class="btn outline" data-na><img src="${R}plus.svg" alt="">Bilder hinzufügen</button>`});
+  if(!fields)out.push({t:'Vollständige Inserate erzielen höheres Ranking in der Suchergebnisliste',
+    body:`<div class="score-ill"><img class="blob" src="${D2}blob.svg" alt=""><div class="pct"><b>${q.pct}%</b><span>ausgefüllt</span></div><div class="bar"><i style="width:${q.pct}%"></i></div></div><p><b>Es fehlt noch: ${q.missing.join(', ')}.</b> Füllen Sie alle Angaben aus, damit Ihre Anzeige in den Suchergebnissen weiter oben erscheint.</p><button class="btn outline" data-na><img src="${D2}pen.svg" alt="">Anzeige vervollständigen</button>`});
+  const missing=['tir','push'].filter(k=>!r.boosts.includes(k));
+  if(r.status==='aktiv'&&r.days>=14&&missing.length)out.push({t:'Nach 14 Tagen Anzeige hervorheben, und die Sichtbarkeit wiederherstellen',
+    body:`<p>Streben Sie eine Vollständigkeit von 85 % an, um eine optimale Boost Wirkung zu erzielen. Ihre Anzeige ist zu ${q.pct} % ausgefüllt.</p>`+missing.map(k=>k==='tir'
+      ?`<div class="boost-card">${ill('tir')}<h4>Top Immo Ranking</h4><p>Höhere Sichtbarkeit, prominente Anzeigen und XL Bilder Ihrer Anzeige</p><div class="act"><button class="btn outline" data-boost="${r.id}">1 Kontingent aktivieren</button><span><b>${S.tirMax-tirUsed()}</b> von ${S.tirMax} Kontingenten frei</span></div></div>`
+      :`<div class="boost-card">${ill('push')}<h4>Objekt-Push</h4><p>Mehr Interessenten durch E-Mails und Push-Benachrichtigungen erreichen</p><div class="act"><button class="btn outline" data-boost="${r.id}">1 Kontingent aktivieren</button><span><b>${S.pushLeft}</b> Pushes diesen Monat übrig</span></div></div>`).join('')});
+  if(fields)out.push({done:true,t:'Vollständige Inserate erzielen höheres Ranking in der Suchergebnisliste',
+    body:`<p>Preis, Objektart, Wohnfläche, vollständige Adresse, Energieausweis, Titel und Beschreibung sind ausgefüllt.${q.photos<q.need?' Es fehlen nur noch Bilder.':''}</p>`});
+  return out}
+function renderRecs(r){
+  const list=recsFor(r);let n=0;
+  $('#recList').innerHTML=(list.some(x=>!x.done)?'':'<p class="rec-none">Für diese Anzeige gibt es gerade keine offenen Empfehlungen.</p>')+
+   list.map((x,i)=>{const open=i===0&&!x.done;
+    const mark=x.done?`<img class="done" src="${R}check.svg" alt="Erledigt">`:`<img src="${D2}num-circle.svg" alt="">${++n}`;
+    return `<div class="acc${open?' open':''}"><button class="acc-top" data-acc aria-expanded="${open}"><span class="acc-n">${mark}</span><b>${x.t}</b><img class="chev" src="${D2}acc-chevron.svg" alt=""></button><div class="acc-body">${x.body}</div></div>`}).join('')}
+
+/* chart: illustrative series built per listing from its live days; totals match the listing's numbers.
+   "Today" is 07/07/2025, the last date on the Figma axis. */
+const PERIODS={d:'Täglich',w:'Wöchentlich',m:'Monatlich'};
+/* listing life bar: from day 0 to the day similar properties sell on average (illustrative, per listing),
+   with a mark at day 14, where trends, the risk badge and the boost recommendation start */
+const avgSold=r=>{const base=r.type==='Haus'?130:100,v=base+Math.round(r.price/1e6*15)+(r.id*7)%25;return Math.min(180,Math.max(75,v))};
+function renderLife(r){const el=$('#rLife');if(r.status!=='aktiv'||!r.days){el.hidden=true;el.innerHTML='';$('#rSince').textContent='';return}
+  el.hidden=false;const d=r.days,avg=avgSold(r),end=Math.max(avg,Math.ceil((d+7)/7)*7),pc=v=>(v/end*100).toFixed(2)+'%',k=riskOf(r);
+  const st=new Date(TODAY);st.setDate(TODAY.getDate()-d+1);const f=x=>String(x).padStart(2,'0'),since=`${f(st.getDate())}/${f(st.getMonth()+1)}/${st.getFullYear()}`;
+  $('#rSince').textContent='Online seit '+since;
+  el.innerHTML=`<div class="life-track" role="img" aria-label="Tag ${d} von durchschnittlich ${avg} Tagen bis zum Verkauf ähnlicher Objekte"><i class="${k||''}" style="width:${pc(d)}"></i><s style="left:${pc(14)}"></s><b style="left:${pc(avg)}"></b><u class="${k||''}" style="left:${pc(d)}" title="Heute, Tag ${d}"></u></div><div class="life-lab"><span class="m" style="left:${pc(14)}">Tag 14</span><span class="m end">Ähnliche Objekte im Schnitt verkauft: Tag ${avg}</span></div>`}
+const TODAY=new Date(2025,6,7),MON=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'],
+  MONL=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const p2=n=>String(n).padStart(2,'0'),dm=d=>p2(d.getDate())+'/'+p2(d.getMonth()+1);
+const rng=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+function spread(total,n,seed){ /* split a total over n days: busier at the start, with noise; integers that add up */
+  const R=rng(seed),w=[...Array(n)].map((_,i)=>(1+.8*Math.exp(-i/6))*(.55+R()*.9)),sw=w.reduce((a,b)=>a+b,0);
+  const raw=w.map(v=>v/sw*total),out=raw.map(Math.floor);let left=total-out.reduce((a,b)=>a+b,0);
+  raw.map((v,i)=>[v-out[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,left).forEach(([,i])=>out[i]++);return out}
+function buckets(r){ /* days since publishing, grouped by period */
+  const n=r.days,start=new Date(TODAY);start.setDate(TODAY.getDate()-n+1);
+  const day=i=>{const d=new Date(start);d.setDate(start.getDate()+i);return d};
+  let g=[];
+  if(S.period==='d')g=[...Array(n)].map((_,i)=>({from:i,to:i,lab:dm(day(i)),tip:dm(day(i))+'/'+day(i).getFullYear()}));
+  else if(S.period==='w')for(let i=0;i<n;i+=7){const j=Math.min(i+6,n-1);g.push({from:i,to:j,lab:dm(day(i)),tip:i===j?dm(day(i)):`${dm(day(i))} bis ${dm(day(j))}`})}
+  else for(let i=0;i<n;i++){const d=day(i),k=d.getFullYear()*12+d.getMonth(),l=g[g.length-1];
+    if(l&&l.k===k)l.to=i;else g.push({k,from:i,to:i,lab:MON[d.getMonth()],tip:MONL[d.getMonth()]+' '+d.getFullYear()})}
+  g.year=[...new Set([start.getFullYear(),TODAY.getFullYear()])].join(' bis ');return g}
+const SETDEF={kontakte:[['E-Mails','mail'],['Anrufabsichten','call']],aufrufe:[['Exposéaufrufe','au']],suche:[['Suchanzeigen','sv']],fav:[['Favoriten','fav']]};
+function chartData(r){
+  const g=buckets(r),cols=['var(--series-1)','var(--series-2)'];
+  const series=SETDEF[S.set].map(([name,key],si)=>{const tot=key==='fav'?(r.fav?r.fav[0]:0):(r[key]||0),d=spread(tot,r.days,r.id*97+si*13+key.length);
+    return{name,tip:name,c:cols[si],v:g.map(b=>d.slice(b.from,b.to+1).reduce((a,c)=>a+c,0))}});
+  const m=Math.max(1,...series.filter(s=>!S.hide.has(s.name)).flatMap(s=>s.v));
+  const st=[1,2,2.5,5,10,20,25,50,100,200,250,500,1000,2000,2500,5000].find(v=>v*5>=m)||Math.ceil(m/5);
+  return{g,series,max:st*5}}
+function drawChart(){
+  const r=row(),W=$('#chart').clientWidth||800,H=280,L=38,top=8,ph=228,pw=W-L,tip=$('#ctip');tip.classList.remove('on');
+  if(!r||!r.days){$('#chart').innerHTML=`<p class="chart-empty">Noch keine Daten. Der Verlauf erscheint, sobald die Anzeige online ist.</p>`;$('#legend').innerHTML='';return}
+  const set=chartData(r),X=set.g,n=X.length,step=pw/n,every=Math.ceil(n/12);
+  const x=i=>L+step*(i+.5),y=v=>top+ph*(1-v/set.max);
+  let g='';
+  for(let i=0;i<=5;i++){const yy=top+ph*i/5;g+=`<line x1="${L}" x2="${W}" y1="${yy}" y2="${yy}" stroke="${i===5?'#959595':'#e0e0e0'}" stroke-width="${i===5?1:.5}"/>`;
+    g+=`<text x="30" y="${yy-top+12}" text-anchor="end" font-size="12" fill="#646464">${+(set.max*(5-i)/5).toFixed(1)}</text>`}
+  X.forEach((d,i)=>{if(i%every)return;g+=`<line x1="${x(i)}" x2="${x(i)}" y1="${top}" y2="${top+ph+8}" stroke="#e0e0e0" stroke-width=".5"/><text x="${x(i)}" y="${top+ph+20}" text-anchor="middle" font-size="12" fill="#646464">${d.lab}</text>`});
+  g+=`<text x="${L+pw/2}" y="${top+ph+40}" text-anchor="middle" font-size="12" fill="#646464">${X.year}</text>`;
+  const always=n<3?1:0;
+  set.series.forEach(s=>{if(S.hide.has(s.name))return;g+=`<polyline fill="none" stroke="${s.c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${s.v.map((v,i)=>x(i)+','+y(v)).join(' ')}"/>`;
+    s.v.forEach((v,i)=>g+=`<circle class="pt pt${i}" data-k="${always}" cx="${x(i)}" cy="${y(v)}" r="4" fill="#fff" stroke="${s.c}" stroke-width="2" opacity="${always}"/>`)});
+  g+=`<line id="guide" y1="${top}" y2="${top+ph}" stroke="#323232" stroke-width="1" stroke-dasharray="3 3" opacity="0"/>`;
+  $('#chart').innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Leistungsverlauf">${g}<rect id="hit" x="${L}" y="0" width="${pw}" height="${top+ph}" fill="transparent"/></svg>`;
+  $('#legend').innerHTML=set.series.map(s=>`<label><span class="cb"><input type="checkbox" data-leg="${s.name}" ${S.hide.has(s.name)?'':'checked'}><i></i></span><span class="dot" style="background:${s.c}"></span>${s.name}</label>`).join('');
+  const svg=$('#chart svg');
+  const hover=i=>{
+    svg.querySelectorAll('.pt').forEach(p=>p.setAttribute('opacity',p.classList.contains('pt'+i)?1:p.dataset.k));
+    const gd=svg.querySelector('#guide');gd.setAttribute('x1',x(i));gd.setAttribute('x2',x(i));gd.setAttribute('opacity',.4);
+    const vis=set.series.filter(s=>!S.hide.has(s.name));if(!vis.length)return;
+    tip.innerHTML=`<div class="d">${X[i].tip}</div>`+vis.map(s=>`<div class="v"><i style="background:${s.c}"></i>${s.v[i]} ${s.tip}</div>`).join('');
+    const ty=Math.min(...vis.map(s=>y(s.v[i])));
+    tip.style.left=(24+Math.min(Math.max(x(i)-92,0),W-184))+'px';tip.style.top=(24+Math.max(ty-tip.offsetHeight-14,0))+'px';tip.classList.add('on');
+  };
+  $('#hit').addEventListener('mousemove',e=>{const b=svg.getBoundingClientRect();hover(Math.max(0,Math.min(n-1,Math.floor(((e.clientX-b.left)/zk()-L)/step))))});
+  $('#hit').addEventListener('mouseleave',()=>{tip.classList.remove('on');svg.querySelectorAll('.pt').forEach(p=>p.setAttribute('opacity',p.dataset.k));svg.querySelector('#guide').setAttribute('opacity',0)});
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,[data-open],input,label');
+  if(menuEl&&!e.target.closest('.menu')&&!(t&&(t.dataset.menu||t.dataset.req||t.id==='statusBtn'||t.id==='dMore'||t.id==='dateBtn'||t.id==='periodBtn'))){closeMenu()}
+  if(!t){const rw=e.target.closest('.row');if(rw&&!e.target.closest('.td-cb,.td-cta')){S.current=+rw.dataset.id;show('detail')}else if(e.target.id!=='scrim'&&!e.target.closest('.menu,.tip,#hit'))hotspots();return}
+  if(t.matches('[data-na]')){toast('Nicht Teil dieses Prototyps');closeMenu();return}
+  if(t.dataset.open){S.current=+t.dataset.open;show('detail');return}
+  if(t.dataset.go){show(t.dataset.go);return}
+  if(t.dataset.req){if(menuEl&&t.getAttribute('aria-expanded')==='true'){closeMenu();return}openMenu(t,reqMenu(S.rows.find(x=>x.id===+t.dataset.req)));return}
+  if(t.dataset.boost){openModal(t.dataset.boost);return}
+  if(t.dataset.menu){menuEl&&t.getAttribute('aria-expanded')==='true'?closeMenu():openMenu(t,actionMenu(t.dataset.menu),true);return}
+  if(t.id==='statusBtn'){menuEl&&t.getAttribute('aria-expanded')==='true'?closeMenu():openMenu(t,statusMenu());return}
+  if(t.dataset.stClear!==undefined){S.status.clear();S.page=1;renderList();openMenu($('#statusBtn'),statusMenu());return}
+  if(t.id==='dMore'){menuEl&&t.getAttribute('aria-expanded')==='true'?closeMenu():openMenu(t,actionMenu(S.current,true),true);return}
+  if(t.id==='dateBtn'){if(menuEl&&t.getAttribute('aria-expanded')==='true'){closeMenu();return}
+    openMenu(t,['Letzte 7 Tage','Letzte 30 Tage','Letzte 90 Tage'].map(l=>`<button data-date="${l}">${l}</button>`).join(''),true,200);return}
+  if(t.id==='periodBtn'){if(menuEl&&t.getAttribute('aria-expanded')==='true'){closeMenu();return}
+    openMenu(t,Object.entries(PERIODS).map(([k,l])=>`<button data-period="${k}"${k===S.period?' aria-current="true"':''}>${l}</button>`).join(''),true,t.offsetWidth);return}
+  if(t.hasAttribute('data-period')){S.period=t.dataset.period;$('#periodLbl').textContent=PERIODS[S.period];closeMenu();drawChart();return}
+  if(t.hasAttribute('data-acc')){const a=t.closest('.acc'),o=!a.classList.contains('open');a.classList.toggle('open',o);t.setAttribute('aria-expanded',o);return}
+  if(t.id==='toRecs'){const rc=$('#recs');const a1=$('#recList .acc');if(a1){a1.classList.add('open');a1.querySelector('.acc-top').setAttribute('aria-expanded','true')}rc.scrollIntoView({behavior:'smooth',block:'start'});rc.classList.add('flash');setTimeout(()=>rc.classList.remove('flash'),1200);return}
+  if(t.dataset.date){$('#dateLbl').textContent=t.dataset.date;closeMenu();toast('Illustrative Daten: Der Zeitraum ändert die Zahlen nicht');return}
+  if(t.id==='dBoost'){openModal(S.current);return}
+  if(t.id==='mX'){closeModal();return}
+  if(t.dataset.start){setBoost(t.dataset.start,true);return}
+  if(t.dataset.stop){setBoost(t.dataset.stop,false);return}
+  if(t.id==='undo'){undoFn&&undoFn();$('#snack').hidden=true;return}
+  if(t.id==='snackX'){$('#snack').hidden=true;return}
+  if(t.id==='mabClose'){S.rows.forEach(r=>r.sel=false);renderList();return}
+  if(t.id==='quotaToggle'){const q=$('#quota');q.classList.toggle('collapsed');t.setAttribute('aria-expanded',!q.classList.contains('collapsed'));return}
+  if(t.closest('#chips')&&t.dataset.set){S.set=t.dataset.set;S.hide.clear();document.querySelectorAll('#chips .chip').forEach(c=>{c.classList.toggle('on',c===t);c.setAttribute('aria-selected',c===t)});drawChart();return}
+  if(t.id==='reset'){init();$('#q').value='';$('#quota').classList.remove('collapsed');$('#snack').hidden=true;if(!$('#scrim').hidden)closeModal();document.querySelectorAll('#chips .chip').forEach((c,i)=>c.classList.toggle('on',i===0));$('#dateLbl').textContent='Letzte 30 Tage';$('#periodLbl').textContent='Wöchentlich';show('list');renderList();return}
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset.sel){const r=S.rows.find(r=>r.id===+t.dataset.sel);r.sel=t.checked;renderList()}
+  else if(t.id==='all'){const vis=visibleRows().slice(0,S.page*PER);vis.forEach(r=>r.sel=t.checked);renderList()}
+  else if(t.dataset.st){t.checked?S.status.add(t.dataset.st):S.status.delete(t.dataset.st);S.page=1;renderList();const keep=menuEl;if(keep){keep.innerHTML=statusMenu()}}
+  else if(t.dataset.leg){t.checked?S.hide.delete(t.dataset.leg):S.hide.add(t.dataset.leg);drawChart()}
+});
+document.querySelectorAll('.th.sortable').forEach(th=>{
+  const go=()=>{const k=th.dataset.sort;if(S.sort===k){if(S.dir===-1)S.dir=1;else{S.sort=null;S.dir=-1}}else{S.sort=k;S.dir=-1}renderList()};
+  th.addEventListener('click',go);th.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
+});
+$('#q').addEventListener('input',e=>{S.q=e.target.value.trim().toLowerCase();S.page=1;renderList()});
+$('#scrim').addEventListener('click',e=>{if(e.target.id==='scrim')closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(menuEl)closeMenu();else if(!$('#scrim').hidden)closeModal()}
+  if(e.key==='Tab'&&!$('#scrim').hidden){const f=[...document.querySelectorAll('#scrim button:not([disabled])')];const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+window.addEventListener('resize',()=>{if(!$('#detail').hidden)drawChart()});
+
+renderList();
+const m=location.hash.match(/^#detail-(\d)$/);if(m){S.current=+m[1];show('detail')}
+})();
+</script>
+</body>
+</html>
