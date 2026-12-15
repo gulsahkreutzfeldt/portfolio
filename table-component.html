@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Table · Component documentation · Gülşah Kreutzfeldt</title>
+    <link rel="stylesheet" href="css/fonts.css" />
+    <link rel="stylesheet" href="css/table-component.css" />
+    <script src="js/table-component.js" defer></script>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <a class="mark" href="index.html"><b></b>Gülşah Kreutzfeldt</a>
+      </header>
+      <div class="layout">
+        <nav class="toc" aria-label="On this page">
+          <p>Table</p>
+          <a href="#overview">Overview</a>
+          <a href="#playground">Playground</a>
+          <a href="#cells">Cell types</a>
+          <a href="#states">Row states</a>
+          <a href="#usage">Usage</a>
+          <a href="#specs">Specs</a>
+          <a href="#a11y">Accessibility</a>
+        </nav>
+        <main>
+          <!-- Overview -->
+          <section class="doc" id="overview">
+            <p class="eyebrow">Component · Data display</p>
+            <h1>Table</h1>
+            <p class="lede">
+              Tables organise many items with the same attributes, so people can compare them, scan them and
+              act on them. A table is built from rows and cells. Each column uses one cell type.
+            </p>
+            <div class="meta">
+              <span>11 cell types</span>
+              <span>2 densities</span>
+              <span>6 row states</span>
+              <span>Sorting and bulk selection</span>
+            </div>
+          </section>
+
+          <!-- Playground: each data-prop and data-switch is a setting in table-component.js -->
+          <section class="doc" id="playground">
+            <h2 class="sec">Playground</h2>
+            <p class="sub">
+              Build a table from cell types, set its properties, and use it. The configuration below the
+              preview updates as you go.
+            </p>
+            <div class="play">
+              <div class="canvas">
+                <div class="scroller"><div class="cmp" id="cmp"></div></div>
+                <pre class="code" id="code"></pre>
+                <p class="codenote">Illustrative configuration, not a published package.</p>
+              </div>
+              <div class="side" aria-label="Controls">
+                <div>
+                  <h3>Columns <button type="button" id="reset">Reset</button></h3>
+                  <div id="colbuilder"></div>
+                  <button class="add" type="button" id="addcol"></button>
+                </div>
+                <div>
+                  <h3>Table</h3>
+                  <div class="prop">
+                    <span>Selectable rows</span>
+                    <button
+                      class="sw"
+                      role="switch"
+                      data-switch="selectable"
+                      aria-label="Selectable rows"
+                    ></button>
+                  </div>
+                  <div class="prop">
+                    <span>Action menu</span>
+                    <button class="sw" role="switch" data-switch="menu" aria-label="Action menu"></button>
+                  </div>
+                  <div class="prop">
+                    <span>Sortable headers</span>
+                    <button
+                      class="sw"
+                      role="switch"
+                      data-switch="sortable"
+                      aria-label="Sortable headers"
+                    ></button>
+                  </div>
+                  <div class="prop">
+                    <span>Density</span>
+                    <div class="seg" data-prop="density">
+                      <button data-value="comfortable">Comfortable</button>
+                      <button data-value="compact">Compact</button>
+                    </div>
+                  </div>
+                  <div class="prop">
+                    <span>Rows</span>
+                    <div class="seg" data-prop="rows">
+                      <button data-value="3">3</button>
+                      <button data-value="5">5</button>
+                      <button data-value="8">8</button>
+                    </div>
+                  </div>
+                  <div class="prop">
+                    <span>Table state</span>
+                    <div class="seg" data-prop="load">
+                      <button data-value="ready">Loaded</button>
+                      <button data-value="loading">Loading</button>
+                      <button data-value="empty">Empty</button>
+                    </div>
+                  </div>
+                  <div class="prop">
+                    <span>First row</span>
+                    <div class="seg" data-prop="state">
+                      <button data-value="default">Default</button>
+                      <button data-value="hover">Hover</button>
+                      <button data-value="selected">Selected</button>
+                      <button data-value="disabled">Disabled</button>
+                      <button data-value="updating">Updating</button>
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <h3>Content</h3>
+                  <div class="prop">
+                    <span>Media</span>
+                    <div class="seg" data-prop="media">
+                      <button data-value="image">Image 4:3</button>
+                      <button data-value="square">Image 1:1</button>
+                      <button data-value="avatar">Avatar</button>
+                      <button data-value="icon">Icon</button>
+                    </div>
+                  </div>
+                  <div class="prop">
+                    <span>Trend</span>
+                    <div class="seg" data-prop="trend">
+                      <button data-value="up">Up</button> <button data-value="down">Down</button>
+                    </div>
+                  </div>
+                  <div class="prop">
+                    <span>Long text in row 1</span>
+                    <button
+                      class="sw"
+                      role="switch"
+                      data-switch="long"
+                      aria-label="Long text in row 1"
+                    ></button>
+                  </div>
+                </div>
+                <div>
+                  <h3>Rejected options</h3>
+                  <div class="prop">
+                    <span>Zebra striping</span>
+                    <button class="sw" role="switch" data-switch="zebra" aria-label="Zebra striping"></button>
+                  </div>
+                  <p class="why" data-reason="zebra">
+                    Hover a row now. Stripes compete with hover and selected states, and several greys make
+                    the active row hard to find.
+                  </p>
+                  <div class="prop">
+                    <span>16px body text</span>
+                    <button class="sw" role="switch" data-switch="big" aria-label="16px body text"></button>
+                  </div>
+                  <p class="why" data-reason="big">
+                    Fewer rows fit and numbers get harder to scan. The table uses 14px and 12px and builds
+                    hierarchy with weight.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Cell types, rendered by table-component.js -->
+          <section class="doc" id="cells">
+            <h2 class="sec">Cell types</h2>
+            <p class="sub">
+              Every column uses one cell type. The dashed outline shows the cell's padding: 16px top and
+              bottom, 12px left and right.
+            </p>
+            <div class="gal" id="gal"></div>
+          </section>
+
+          <!-- Row states, rendered by table-component.js -->
+          <section class="doc" id="states">
+            <h2 class="sec">Row states</h2>
+            <p class="sub">Only rows are interactive. Header cells have no hover or selected state.</p>
+            <div class="statelist" id="statelist"></div>
+          </section>
+
+          <!-- Usage -->
+          <section class="doc" id="usage">
+            <h2 class="sec">Usage</h2>
+            <p class="sub">
+              The table works when people compare many items on the same attributes and act on some of them.
+            </p>
+            <div class="dd">
+              <div class="do">
+                <h3>Do</h3>
+                <ul>
+                  <li>
+                    Put what identifies the item on the left, the values in the middle and the actions on the
+                    right.
+                  </li>
+                  <li>
+                    Give each row one primary action. Show at most two icon actions, and put the rest in the
+                    action menu.
+                  </li>
+                  <li>
+                    Use 4:3 for landscape photographs. Use 1:1 for square images such as product shots or
+                    logos, and for avatars and icons.
+                  </li>
+                  <li>Centre media for one to three lines of text. Top-align it for four lines or more.</li>
+                  <li>Use weight for hierarchy: 14px for primary text, 12px for secondary.</li>
+                  <li>Sort by what the column holds: alphabetical for text, numerical for numbers.</li>
+                  <li>Show trends with an arrow and a sign as well as colour.</li>
+                </ul>
+              </div>
+              <div class="dont">
+                <h3>Don't</h3>
+                <ul>
+                  <li>Don't use zebra striping. It competes with hover, selected and focus states.</li>
+                  <li>Don't make header cells interactive beyond sorting.</li>
+                  <li>Don't put more than one primary button in a row.</li>
+                  <li>Don't use colour as the only signal for status or trend.</li>
+                  <li>Don't mix cell types within one column.</li>
+                  <li>Don't use a table for one or two items. Use cards or a detail view.</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- Specs -->
+          <section class="doc" id="specs">
+            <h2 class="sec">Specs</h2>
+            <p class="sub">Measurements and tokens.</p>
+            <table class="specs">
+              <thead>
+                <tr>
+                  <th>Element</th>
+                  <th>Comfortable</th>
+                  <th>Compact</th>
+                  <th>Token</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Cell padding</td>
+                  <td>16px × 12px</td>
+                  <td>8px × 12px</td>
+                  <td><code>space.table.cell</code></td>
+                </tr>
+                <tr>
+                  <td>Header cell</td>
+                  <td colspan="2">40px high, 10px × 12px padding, 14/20 semibold</td>
+                  <td>
+                    <code>color.table.header</code>
+                    <span class="sw-c" style="background: #f8f8f8"></span>#f8f8f8
+                  </td>
+                </tr>
+                <tr>
+                  <td>Body text</td>
+                  <td colspan="2">Primary 14/20, secondary 12/16, tabular figures</td>
+                  <td>
+                    <code>color.text</code> <span class="sw-c" style="background: #1d1d1f"></span>#1d1d1f
+                  </td>
+                </tr>
+                <tr>
+                  <td>Image 4:3</td>
+                  <td>96 × 72, radius 8</td>
+                  <td>64 × 48, radius 8</td>
+                  <td>Landscape</td>
+                </tr>
+                <tr>
+                  <td>Image 1:1</td>
+                  <td>72 × 72, radius 8</td>
+                  <td>48 × 48, radius 8</td>
+                  <td>Square</td>
+                </tr>
+                <tr>
+                  <td>Media to text</td>
+                  <td colspan="2">16px gap</td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>Avatar and icon</td>
+                  <td>40 × 40</td>
+                  <td>32 × 32</td>
+                  <td>1:1</td>
+                </tr>
+                <tr>
+                  <td>Checkbox column</td>
+                  <td colspan="2">48px, checkbox 18px, top aligned</td>
+                  <td>
+                    <code>color.accent</code> <span class="sw-c" style="background: #4e1b47"></span>#4e1b47
+                  </td>
+                </tr>
+                <tr>
+                  <td>Action menu column</td>
+                  <td colspan="2">64px, icon button 40px hit area</td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>Buttons</td>
+                  <td colspan="2">32px high, pill radius, 16px between neighbouring buttons</td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>Divider</td>
+                  <td colspan="2">1px between rows, table radius 10</td>
+                  <td>
+                    <code>color.border</code> <span class="sw-c" style="background: #e6e6e6"></span>#e6e6e6
+                  </td>
+                </tr>
+                <tr>
+                  <td>Hover</td>
+                  <td colspan="2">Row background</td>
+                  <td>
+                    <code>color.row.hover</code> <span class="sw-c" style="background: #f7f7f7"></span>#f7f7f7
+                  </td>
+                </tr>
+                <tr>
+                  <td>Selected</td>
+                  <td colspan="2">Row background, checkbox checked</td>
+                  <td>
+                    <code>color.row.selected</code>
+                    <span class="sw-c" style="background: #f1ebf0"></span>#f1ebf0
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <!-- Accessibility -->
+          <section class="doc" id="a11y">
+            <h2 class="sec">Accessibility</h2>
+            <p class="sub">What the component does, and what teams using it need to keep.</p>
+            <ul class="a11y">
+              <li>
+                Exposed as a table with column headers, so screen readers announce the column for each cell.
+              </li>
+              <li>
+                Sortable headers are buttons with <code>aria-sort</code>, reachable with Tab and triggered
+                with Enter or Space.
+              </li>
+              <li>Every checkbox, switch and icon button has a label that names the row it belongs to.</li>
+              <li>The select-all checkbox shows a mixed state when only some rows are selected.</li>
+              <li>The action menu closes with Escape and returns focus to its button.</li>
+              <li>
+                Trends use an arrow and a sign, chips use a text label, so nothing depends on colour alone.
+              </li>
+              <li>
+                Loading sets <code>aria-busy</code>. Updating rows keep their place, so focus does not jump.
+              </li>
+              <li>Motion is reduced to static states when the system asks for reduced motion.</li>
+            </ul>
+          </section>
+        </main>
+      </div>
+      <footer>Designed by Gülşah Kreutzfeldt. <a href="index.html">Back to the homepage</a></footer>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
