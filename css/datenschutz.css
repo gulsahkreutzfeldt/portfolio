@@ -1,0 +1,152 @@
+/*
+ * Privacy policy
+ *
+ *   1. Design tokens
+ *   2. Base elements
+ *   3. Header and footer
+ */
+
+/* ---------- 1. Design tokens ---------- */
+
+:root {
+  --surface: #ffffff;
+  --ink: #11100f;
+  --ink-muted: #56504f;
+  --line: #dcd6da;
+  --accent: #4e1b47;
+  --accent-2: #8f5a85;
+  --on-accent: #f2ede4;
+  --t: 1;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-theme='dark'] {
+  --surface: #11100f;
+  --ink: #f2ede4;
+  --ink-muted: #b5aba3;
+  --line: #3a3431;
+  --accent: #9a788e;
+  --accent-2: #c8b99f;
+  --on-accent: #11100f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --t: 0;
+  }
+}
+
+/* ---------- 2. Base elements ---------- */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font-family:
+    'Instrument Sans',
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 48px);
+}
+
+h1,
+h2 {
+  font-family:
+    'Instrument Sans',
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.1;
+  margin: clamp(40px, 8vw, 80px) 0 28px;
+}
+
+h2 {
+  font-size: 1.25rem;
+  margin: 32px 0 8px;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+a {
+  color: var(--ink);
+  text-decoration: none;
+  background-image: linear-gradient(var(--accent-2), var(--accent-2));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 2px;
+  transition: background-size calc(240ms * var(--t)) var(--ease);
+}
+
+a:active {
+  background-size: 100% 100%;
+}
+
+/* ---------- 3. Header and footer ---------- */
+
+header {
+  padding: 22px 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mark {
+  font-family:
+    'Instrument Sans',
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  font-weight: 600;
+  font-size: 1.15rem;
+  background: none;
+}
+
+.foot {
+  margin-top: clamp(56px, 9vw, 110px);
+  padding: 24px 0 40px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-muted);
+  font-size: 0.92rem;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
