@@ -1301,6 +1301,11 @@ p.sub {
 
 /* ---------- 14. Specs and accessibility ---------- */
 
+/* On phones the table scrolls sideways inside this box, so the page itself does not. */
+.specs-scroll {
+  overflow-x: auto;
+}
+
 .specs {
   width: 100%;
   border-collapse: collapse;
@@ -1434,7 +1439,7 @@ footer a {
 
 @media (max-width: 960px) {
   .layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .toc {
@@ -1444,11 +1449,11 @@ footer a {
   .gal,
   .dd,
   .a11y {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .state {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 8px;
   }
 }
