@@ -1,0 +1,1949 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>How do you design for a decision your users make outside your product? AVIV case study</title>
+    <meta
+      name="description"
+      content="How I led product design for portfolio management at AVIV Group in France and Germany: portfolio triage, quality-first recommendations, and a table pattern for portfolio and lead management."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://gulsahkreutzfeldt.com/aviv-case-study.html" />
+    <meta
+      property="og:title"
+      content="How do you design for a decision your users make outside your product? AVIV case study"
+    />
+    <meta
+      property="og:description"
+      content="How I led product design for portfolio management at AVIV Group in France and Germany: portfolio triage, quality-first recommendations, and a table pattern for portfolio and lead management."
+    />
+    <meta property="og:image" content="https://gulsahkreutzfeldt.com/images/og-aviv.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="675" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="claude:search"
+      content="A product design case study about portfolio management for real estate agents: how a planned migration became the overview where agents see which listings need attention. Readers scroll through chapters on research, strategy, craft and scale, with annotated screenshots, a before and after slider and an interactive table component. Editorial layout with a side navigation."
+    />
+    <script src="js/theme.js"></script>
+    <link rel="stylesheet" href="css/fonts.css" />
+    <link rel="stylesheet" href="css/case-study.css" />
+    <script src="js/case-study.js" defer></script>
+  </head>
+  <body>
+    <!-- Reading progress -->
+    <div class="rprog" aria-hidden="true">
+      <i></i>
+    </div>
+    <div class="shell">
+      <!-- Side navigation -->
+      <aside class="snav" aria-label="Case study sections">
+        <span class="lbl">AVIV case study</span>
+        <ol>
+          <li>
+            <a href="#intro">Intro</a>
+          </li>
+          <li>
+            <a href="#company">Context</a>
+          </li>
+          <li>
+            <a href="#problem">Problem</a>
+          </li>
+          <li>
+            <a href="#steps">Approach</a>
+          </li>
+          <li class="snsub">
+            <a href="#c1"> <span class="sn">Step 1</span>Find where the decision actually happens </a>
+          </li>
+          <li class="snsub">
+            <a href="#c2"> <span class="sn">Step 2</span>Map what feeds the decision </a>
+          </li>
+          <li class="snsub">
+            <a href="#c3">
+              <span class="sn">Step 3</span>Bring the evidence into the product at the moment of deciding
+            </a>
+          </li>
+          <li class="snsub">
+            <a href="#report"> <span class="sn">Step 4</span>Give users something to take back outside </a>
+          </li>
+          <li>
+            <a href="#c8">Reflection</a>
+          </li>
+        </ol>
+      </aside>
+      <div class="page">
+        <div class="band has-show" id="intro">
+          <div class="wrap">
+            <header class="nav">
+              <a class="mark" href="https://gulsahkreutzfeldt.com">
+                <b></b>
+                Gülşah Kreutzfeldt
+              </a>
+              <a class="back" href="https://gulsahkreutzfeldt.com">Back to work</a>
+            </header>
+
+            <!-- Landing -->
+            <section class="hero g">
+              <div class="c7">
+                <p class="now">
+                  <span class="now-dot"></span>
+                  B2B case study, AVIV Group
+                </p>
+                <h1>
+                  How do you design for a decision your users make
+                  <span class="accent">outside your product</span>?
+                </h1>
+                <dl class="byline hero-by">
+                  <div>
+                    <dt>Company</dt>
+                    <dd>AVIV Group: Immowelt (Germany), SeLoger Pro (France)</dd>
+                  </div>
+                  <div>
+                    <dt>Scope</dt>
+                    <dd>The end-to-end B2B portfolio management experience</dd>
+                  </div>
+                </dl>
+                <p class="role">2024 to 2025</p>
+                <div class="hero-sub hero-facts">
+                  <p>
+                    <b>The complexity:</b> one white-label product for real estate agents, shared by two
+                    property marketplaces in Germany and France, where agents pay to list homes and judge the
+                    platform by the leads they get back.
+                  </p>
+                  <p>
+                    <b>My role:</b> I led product design for portfolio management activities in two markets.
+                  </p>
+                  <p>
+                    <b>The impact:</b> a new product track built on portfolio triage, quality-first
+                    recommendations, and a table pattern for portfolio and lead management.
+                  </p>
+                </div>
+                <p class="hero-proto">
+                  <a href="aviv-prototype.html" target="_blank" rel="noopener">
+                    See the clickable prototype<svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M5 12h13M13 6l6 6-6 6"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </a>
+                </p>
+              </div>
+            </section>
+
+            <!-- Impact in numbers -->
+            <section class="wins-wrap" aria-label="Impact">
+              <div class="wins">
+                <div class="win">
+                  <p class="num">3.1 <span class="to">to</span> 3.8</p>
+                  <p class="what">how sure agents were of their next step</p>
+                  <p class="src">Unmoderated Maze test, Germany, Oct 2025</p>
+                </div>
+                <div class="win">
+                  <p class="num">3.7 <span class="to">to</span> 4.3</p>
+                  <p class="what">ease of understanding, before and after</p>
+                  <p class="src">Unmoderated Maze test, Germany, Oct 2025</p>
+                </div>
+                <div class="win">
+                  <p class="num">1 <span class="to">pattern,</span> 2 <span class="to">markets</span></p>
+                  <p class="what">
+                    one listings table, used from portfolio management to lead management in Germany and
+                    France.
+                  </p>
+                  <p class="src">Design system. <a class="link" href="#c6">See how it scaled</a></p>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- The three final screens -->
+        <section class="showcase" aria-label="The final screens">
+          <div class="show-stage">
+            <figure class="show-win l">
+              <div class="clay-bar" aria-hidden="true">
+                <i></i>
+                <i></i>
+                <i></i>
+                <span class="clay-url">Statistics report</span>
+              </div>
+              <img
+                src="images/aviv-stats-viewport.jpg"
+                alt="The statistics report: listings performance across the whole portfolio"
+                width="1512"
+                height="982"
+              />
+            </figure>
+            <figure class="show-win mid">
+              <div class="clay-bar" aria-hidden="true">
+                <i></i>
+                <i></i>
+                <i></i>
+                <span class="clay-url" lang="de">Meine Anzeigen</span>
+              </div>
+              <img
+                src="images/aviv-portfolio-viewport.jpg"
+                alt="The portfolio overview: the listings table with status, listing age, search views, views and enquiries with trends, and actions in every row"
+                width="1512"
+                height="982"
+              />
+            </figure>
+            <figure class="show-win r">
+              <div class="clay-bar" aria-hidden="true">
+                <i></i>
+                <i></i>
+                <i></i>
+                <span class="clay-url">Listing detail</span>
+              </div>
+              <img
+                src="images/aviv-detail-v2.jpg"
+                alt="The listing detail page: performance numbers, listing age and recommendations side by side"
+                width="1512"
+                height="1208"
+              />
+            </figure>
+          </div>
+          <ul class="show-legend">
+            <li>
+              <b>Read</b>
+              Statistics report
+            </li>
+            <li>
+              <b>Triage</b>
+              Portfolio overview
+            </li>
+            <li>
+              <b>Decide</b>
+              Listing detail
+            </li>
+          </ul>
+        </section>
+
+        <main class="wrap">
+          <!-- Context and problem -->
+          <section class="block g" id="company">
+            <p class="label c12">Context</p>
+            <h2 class="ptitle">
+              Agents decided whether to keep paying in their own spreadsheets, not on the platform
+            </h2>
+            <div class="body">
+              <p>
+                AVIV Group operates real estate marketplaces in Europe. Real estate agents are its paying B2B
+                customers: they pay to publish listings and to boost their visibility. What they get back is
+                leads: the calls and emails a listing gets from home seekers. Renewal depends on return on
+                investment (ROI): agents keep paying when they can see that their spend brings leads.
+              </p>
+              <p>
+                I worked on two of the group's portals: SeLoger, the market leader in France, and Immowelt,
+                number two in Germany. The marketplace has three sides: real estate agents, the paying B2B
+                customers; private owners, who list on their own; and home seekers, whose calls and emails
+                become the agents' leads.
+              </p>
+              <p class="cx-logos" aria-label="Portals of AVIV Group">
+                <img
+                  src="images/logos/immowelt.png"
+                  alt="Immowelt"
+                  width="795"
+                  height="123"
+                  style="--h: 15px"
+                />
+                <img
+                  src="images/logos/seloger.png"
+                  alt="SeLoger"
+                  width="771"
+                  height="192"
+                  style="--h: 22px"
+                />
+              </p>
+            </div>
+
+            <figure class="cxm">
+              <span class="cx-k">A marketplace with three sides</span>
+              <svg
+                class="cxm-map"
+                viewBox="0 0 380 240"
+                role="img"
+                aria-label="Real estate agents and private owners list properties for home seekers. Home seekers call and email, and those calls and emails come back to the agents as leads."
+              >
+                <defs>
+                  <marker
+                    id="cxmA"
+                    viewBox="0 0 10 10"
+                    refX="9"
+                    refY="5"
+                    markerWidth="7"
+                    markerHeight="7"
+                    orient="auto-start-reverse"
+                  >
+                    <path d="M0 0L10 5L0 10z" fill="currentColor" />
+                  </marker>
+                </defs>
+                <path
+                  class="cxm-l"
+                  d="M85 66V94Q85 104 95 104H190M295 66V94Q295 104 285 104H190M190 104V146"
+                  marker-end="url(#cxmA)"
+                />
+                <text class="cxm-t" x="200" y="132">list</text>
+                <path class="cxm-l back" d="M105 174H20Q10 174 10 164V72" marker-end="url(#cxmA)" />
+                <text class="cxm-t" x="20" y="222">calls and emails become leads</text>
+                <rect class="cxm-n mine" x="1" y="14" width="168" height="52" rx="10" />
+                <text class="cxm-h" x="15" y="36">Real estate agents</text>
+                <text class="cxm-s" x="15" y="54">Supply, paying B2B</text>
+                <rect class="cxm-n" x="211" y="14" width="168" height="52" rx="10" />
+                <text class="cxm-h" x="225" y="36">Private owners</text>
+                <text class="cxm-s" x="225" y="54">Supply, list on their own</text>
+                <rect class="cxm-n" x="105" y="148" width="170" height="52" rx="10" />
+                <text class="cxm-h" x="119" y="170">Home seekers</text>
+                <text class="cxm-s" x="119" y="188">Demand, buy or rent</text>
+              </svg>
+            </figure>
+
+            <h3 class="sub cx-h">Stakeholders</h3>
+            <ul class="stk">
+              <li>
+                <span class="cx-k">Markets</span>
+                <b>One product, two markets</b>
+                <p>Immowelt in Germany and My SeLoger Pro in France run on one white-label product.</p>
+              </li>
+              <li>
+                <span class="cx-k">Leadership</span>
+                <b>Product directors</b>
+                <p>
+                  They set the roadmap priorities and the commercial goals, boost revenue included, and
+                  decided what got built and when. My job was to bring them evidence that made the
+                  portfolio-first direction easy to say yes to.
+                </p>
+              </li>
+              <li>
+                <span class="cx-k">Engineering</span>
+                <b>Migration and data</b>
+                <p>
+                  I built the portfolio view with the engineers already working on the new performance
+                  database, facilitated the data and UI priorities with them and set the consistency
+                  guidelines.
+                </p>
+              </li>
+              <li>
+                <span class="cx-k">Voice of the customer</span>
+                <b>Customer support</b>
+                <p>
+                  They owned the day-to-day relationship with agents. What agents asked them, and the
+                  workarounds support kept building, showed me where the product fell short.
+                </p>
+              </li>
+              <li>
+                <span class="cx-k">Research</span>
+                <b>Five studies, one question</b>
+                <p>
+                  Between 2024 and October 2025 I ran five studies, from interviews to unmoderated tests and
+                  an unmoderated Maze test, in Germany and France.
+                </p>
+              </li>
+              <li>
+                <span class="cx-k">Design system</span>
+                <b>A B2B layer for a B2C system</b>
+                <p>
+                  AVIV's design system was built for B2C: seekers browsing one listing at a time. I defined
+                  the table rules and row states that filled that gap.
+                </p>
+              </li>
+            </ul>
+
+            <h3 class="sub cx-h" id="problem">The problem: agents stopped trusting the numbers</h3>
+            <div class="body">
+              <p>
+                Real estate agents did not trust the performance data AVIV showed them, so they had no way to
+                tell what they were getting for their money. They made their own evidence instead: a listing's
+                views on the portal next to competing portals, dropped into a pie chart and sent to customer
+                support as proof that the portal was not delivering.
+                <mark class="hlt"
+                  >The renewal decision was happening in those charts, not on the platform.</mark
+                >
+              </p>
+            </div>
+            <figure class="sk-fig" aria-labelledby="skCap">
+              <svg
+                class="sk-pie"
+                viewBox="0 0 302 132"
+                role="img"
+                aria-label="Sketch of the pie chart agents sent: leads for the same listing on three portals, ImmoScout24 58%, Kleinanzeigen 26%, Immowelt 16%"
+              >
+                <defs>
+                  <filter id="skRough" x="-10%" y="-10%" width="120%" height="120%">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="4" />
+                    <feDisplacementMap in="SourceGraphic" scale="3" />
+                  </filter>
+                  <pattern
+                    id="skH1"
+                    width="7"
+                    height="7"
+                    patternUnits="userSpaceOnUse"
+                    patternTransform="rotate(45)"
+                  >
+                    <line x1="0" y1="0" x2="0" y2="7" stroke="currentColor" stroke-width="1.1" />
+                  </pattern>
+                  <pattern
+                    id="skH2"
+                    width="4"
+                    height="4"
+                    patternUnits="userSpaceOnUse"
+                    patternTransform="rotate(-45)"
+                  >
+                    <line x1="0" y1="0" x2="0" y2="4" stroke="currentColor" stroke-width="1" />
+                  </pattern>
+                </defs>
+                <g filter="url(#skRough)">
+                  <path class="sk-h1" d="M64 66L64.0 10.0A56 56 0 1 1 37.0 115.1Z" />
+                  <path class="sk-h2" d="M64 66L37.0 115.1A56 56 0 0 1 16.7 36.0Z" />
+                  <path class="sk-ours" d="M64 66L16.7 36.0A56 56 0 0 1 64.0 10.0Z" />
+                  <rect class="sk-h1" x="140" y="34" width="16" height="12" rx="1" />
+                  <rect class="sk-h2" x="140" y="60" width="16" height="12" rx="1" />
+                  <rect class="sk-ours" x="140" y="86" width="16" height="12" rx="1" />
+                </g>
+                <text class="sk-t" x="164" y="44">ImmoScout24</text>
+                <text class="sk-t" x="300" y="44" text-anchor="end">58%</text>
+                <text class="sk-t" x="164" y="70">Kleinanzeigen</text>
+                <text class="sk-t" x="300" y="70" text-anchor="end">26%</text>
+                <text class="sk-t sk-me" x="164" y="96">Immowelt</text>
+                <text class="sk-t sk-me" x="300" y="96" text-anchor="end">16%</text>
+              </svg>
+              <figcaption id="skCap">
+                Sketch of the kind of chart agents sent to support. Illustrative numbers.
+              </figcaption>
+            </figure>
+            <div class="pdata">
+              <div class="pcard">
+                <span class="cx-k">France</span>
+                <span class="prow">
+                  <span class="pnum">45%</span>
+                  <span class="ptrend">
+                    <svg viewBox="0 0 16 16" aria-hidden="true">
+                      <path
+                        d="M8 3v9M4 8.5 8 12.5l4-4"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      /></svg
+                    >2 points from 47% in 2023
+                  </span>
+                </span>
+                <span class="pnote">of agents satisfied with the agent tools in 2024</span>
+              </div>
+              <div class="pcard">
+                <span class="cx-k">Germany</span>
+                <span class="prow">
+                  <span class="pnum">65%</span>
+                  <span class="ptrend">
+                    <svg viewBox="0 0 16 16" aria-hidden="true">
+                      <path
+                        d="M8 3v9M4 8.5 8 12.5l4-4"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      /></svg
+                    >3 points from 68% in 2023
+                  </span>
+                </span>
+                <span class="pnote">of agents satisfied with the agent tools in 2024</span>
+              </div>
+            </div>
+            <p class="cx-src">
+              AVIV customer satisfaction survey, report of February 2025 (2024 wave: 156 agents in France, 310
+              in Germany). Share of agents satisfied, 4 or 5 out of 5.
+            </p>
+          </section>
+
+          <!-- Question -->
+          <section class="hmw g" aria-labelledby="hmw">
+            <h2 class="label c12" id="hmw">The question</h2>
+            <p class="question">
+              How might we give agents evidence they trust, inside the product, at the moment they decide?
+            </p>
+          </section>
+
+          <!-- Approach: four steps -->
+          <section class="block g steps" id="steps" aria-labelledby="steps-h">
+            <p class="label c12" id="steps-h">My approach, in four steps</p>
+            <ol class="method">
+              <li>
+                <b>Find where the decision actually happens</b>
+                <p>Agents decided in their own spreadsheets and in the charts they sent to support.</p>
+                <p class="skills" aria-label="Skills">
+                  <span>Systems thinking</span>
+                  <span>User research</span>
+                </p>
+              </li>
+              <li>
+                <b>Map what feeds the decision</b>
+                <p>
+                  Distrust fed itself in a loop, and the owner, the market and time all shaped the decision.
+                </p>
+                <p class="skills" aria-label="Skills">
+                  <span>Systems thinking</span>
+                </p>
+              </li>
+              <li>
+                <b>Bring the evidence into the product at the moment of deciding</b>
+                <p>
+                  Triage moved into the list, with listing age and the first 14 days as the window to act.
+                </p>
+                <p class="skills" aria-label="Skills">
+                  <span>UX strategy</span>
+                  <span>Craft</span>
+                  <span>Design system scaling</span>
+                </p>
+              </li>
+              <li>
+                <b>Give users something to take back outside</b>
+                <p>
+                  The detail page becomes a report for the owner meeting, so the evidence leaves the product
+                  with the agent.
+                </p>
+                <p class="skills" aria-label="Skills">
+                  <span>Craft</span>
+                  <span>User testing</span>
+                </p>
+              </li>
+            </ol>
+          </section>
+
+          <!-- Step 1: distrust loop -->
+          <section class="ch g" id="c1">
+            <p class="ph">
+              <span class="stage">Find where the decision actually happens</span>
+              <span class="step">Step 1 of 4</span>
+            </p>
+            <h2>Making the distrust visible showed why every quick fix fed it</h2>
+            <div class="body">
+              <p>
+                The decline was not a list of usability problems that could be fixed one by one.
+                <mark class="hlt">The problems caused each other</mark>: the less agents trusted the numbers,
+                the more they compared portals on their own, and every answer the company gave to those
+                comparisons made them trust the numbers even less.
+              </p>
+            </div>
+            <div class="loopbox cyc" id="loop">
+              <div class="lev-note" aria-live="polite">
+                <h3 id="loopT">How distrust fed itself</h3>
+                <p id="loopP">Each part feeds the next, and the loop runs again.</p>
+                <p class="ihint">
+                  <span class="ih-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <path
+                        d="M6 3.5l12.5 6.6-5.6 1.7-2.4 5.4z"
+                        fill="currentColor"
+                        stroke="currentColor"
+                        stroke-width="1.4"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </span>
+                  Click a part of the loop to read what it means.
+                </p>
+              </div>
+              <ul class="steps" data-loop="a" hidden>
+                <li>
+                  <b>Distrust</b>
+                  Agents did not trust the performance numbers AVIV showed them.
+                </li>
+                <li>
+                  <b>Own charts</b>
+                  So they built their own: charts, spreadsheets, external CRMs, calls to support.
+                </li>
+                <li>
+                  <b>More boosts</b>
+                  Those comparisons showed fewer views, so the company answered with visibility: boosts.
+                </li>
+                <li>
+                  <b>Feels salesy</b>
+                  Agents read boost advice as too commercial, a sales pitch instead of help.
+                </li>
+                <li>
+                  <b>Trust falls</b>
+                  Trust fell further, and the loop ran again.
+                </li>
+              </ul>
+              <p class="lev-ctl">
+                <button
+                  type="button"
+                  class="lev-btn"
+                  id="levBtn"
+                  aria-pressed="true"
+                  aria-controls="loopA levDef"
+                >
+                  Show where to break it
+                </button>
+              </p>
+              <figure class="loop-fig" id="loopA"></figure>
+              <p class="loop-key" id="levDef" hidden>
+                <b>Leverage point.</b> In systems thinking, a leverage point is a place in a system where a
+                small change shifts the behaviour of the whole. The dark mark is where to break it: between
+                distrust and agents building their own charts. Give agents the numbers they need when they
+                decide, and they have no reason to build their own.
+              </p>
+              <p class="loop-key">
+                <b>Reinforcing loop.</b> In systems thinking, a feedback loop in which a change feeds back on
+                itself and pushes further in the same direction with every round, a vicious or a virtuous
+                circle. Fixing any single part, a better chart or a clearer boost offer, fed the loop instead
+                of breaking it.
+              </p>
+            </div>
+          </section>
+
+          <!-- Step 2: system map -->
+          <section class="ch g" id="c2">
+            <p class="ph">
+              <span class="stage">Map what feeds the decision</span>
+              <span class="step">Step 2 of 4</span>
+            </p>
+            <h2>Widening the boundary to the whole portfolio showed that agents triage first</h2>
+            <div class="body">
+              <p>
+                The roadmap drew the boundary around a single listing and its statistics. The research showed
+                the agent's decision sits in a much larger system, and that
+                <mark class="hlt">agents triage the whole portfolio first</mark>, a problem the company had
+                never defined.
+              </p>
+            </div>
+
+            <div class="sysmap">
+              <div class="sys-bar">
+                <div class="seg" role="group" aria-label="Which view">
+                  <button type="button" id="viewRoad" aria-pressed="false">The roadmap's view</button>
+                  <button type="button" id="viewSys" aria-pressed="true">The agent's system</button>
+                </div>
+                <p class="sys-src">
+                  <span class="sys-badge">Research results</span>
+                </p>
+              </div>
+              <p class="ihint sys-hint">
+                <span class="ih-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M6 3.5l12.5 6.6-5.6 1.7-2.4 5.4z"
+                      fill="currentColor"
+                      stroke="currentColor"
+                      stroke-width="1.4"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+                Switch between the two views, then click a part of the map to read it.
+              </p>
+              <div class="sys-body">
+                <div class="sys-fig">
+                  <svg
+                    id="sysSvg"
+                    viewBox="0 0 760 500"
+                    role="img"
+                    aria-label="System map: the listing at the centre, with the agent, the agent's portfolio, the owner, support, seekers, the market and time around it. A dashed line marks the roadmap's original boundary around the listing alone."
+                  ></svg>
+                </div>
+                <div class="sys-panel" aria-live="polite">
+                  <span class="lbl" id="sysKicker">Force on the decision</span>
+                  <h3 id="sysTitle">The owner</h3>
+                  <p id="sysText"></p>
+                </div>
+              </div>
+              <p class="sys-cap">
+                Solid lines are the relationships agents described; the dashed circle is where the roadmap
+                drew the line.
+              </p>
+              <aside class="refs sys-refs" aria-labelledby="refs2">
+                <h3 id="refs2">The research behind this map</h3>
+                <ol>
+                  <li>
+                    <span class="rt">Interviews.</span> 2024. How agents manage a portfolio. Defined the
+                    must-haves for the MVP.
+                  </li>
+                  <li>
+                    <span class="rt">Unmoderated MVP test.</span> June 2024. Checked the core tasks worked
+                    before launch.
+                  </li>
+                  <li>
+                    <span class="rt">Moderated interviews, 10 agents in France and Germany.</span> March 2025.
+                    What triggers action and what does not. I ran Germany and co-ran France with a senior user
+                    researcher.
+                  </li>
+                  <li>
+                    <span class="rt">Unmoderated test of the global statistics page, 17 agents.</span> July
+                    2025. Which cards agents want and in what order.
+                  </li>
+                  <li>
+                    <span class="rt">Support's voice-of-customer channel.</span> The charts agents sent in.
+                  </li>
+                </ol>
+              </aside>
+            </div>
+          </section>
+
+          <!-- Step 3: strategy and the bet -->
+          <section class="ch g" id="c3">
+            <p class="ph">
+              <span class="stage">Bring the evidence into the product at the moment of deciding</span>
+              <span class="step">Step 3 of 4</span>
+            </p>
+            <h2>
+              Bringing evidence of what worked moved the strategy from selling visibility to showing which
+              listings need attention
+            </h2>
+            <div class="body">
+              <p>
+                The loop could not be broken by selling harder or by polishing one chart. It could be broken
+                where it starts:
+                <mark class="hlt">what an agent knows at the moment of deciding</mark> whether a listing, and
+                a platform, is working.
+              </p>
+            </div>
+            <div class="bet" id="bet">
+              <div class="bet-text">
+                <span class="lbl">The bet</span>
+                <p class="bet-q">
+                  Tell agents early which listings need attention and why, instead of selling them a boost.
+                </p>
+                <dl class="bet-dl">
+                  <div>
+                    <dt>Opportunity</dt>
+                    <dd>
+                      "I only find out a listing is struggling weeks later, when my own tools flag it."
+                      <span class="bet-cite">
+                        Moderated interviews, 10 agents, France and Germany, March 2025. Agents act when a
+                        listing draws no calls or emails within 10 to 15 days; one agent's CRM flagged it only
+                        after 60 days.
+                      </span>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Assumption</dt>
+                    <dd>
+                      Agents trust an early signal about a listing's quality more than boost advice, and act
+                      on it.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Test</dt>
+                    <dd>
+                      After the recommendations, agents were surer of their next step: 3.1 to 3.8 out of 5. 10
+                      of 13 completed the recommendations task, and 9 of 19 chose a quality fix over boosting
+                      the listing.
+                      <span class="bet-cite">Unmoderated Maze test, 19 agents, Germany, Oct 2025.</span>
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+              <figure class="bet-fig">
+                <span class="lbl mail-k">What agents sent to customer support</span>
+                <div class="mail">
+                  <div class="mail-head" aria-hidden="true">
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                    <span>New message</span>
+                  </div>
+                  <dl class="mail-meta">
+                    <div>
+                      <dt>To</dt>
+                      <dd>Customer support</dd>
+                    </div>
+                    <div>
+                      <dt>Subject</dt>
+                      <dd>Same listing, fewer leads</dd>
+                    </div>
+                  </dl>
+                  <p class="mail-body">Same listing, fewer leads on your portal. You are not performing.</p>
+                  <div class="mail-att">
+                    <span class="mail-file" aria-hidden="true">leads_per_portal.png</span>
+                    <div class="donut-wrap">
+                      <svg
+                        viewBox="0 0 200 200"
+                        id="donut"
+                        role="img"
+                        aria-label="Donut chart of leads by portal: ImmoScout24, Kleinanzeigen and Immowelt"
+                      ></svg>
+                      <div class="donut-mid">
+                        <b id="dVal">16%</b>
+                        <span id="dLbl">of leads on Immowelt</span>
+                      </div>
+                    </div>
+                    <ul class="d-legend" id="dLegend"></ul>
+                  </div>
+                </div>
+                <figcaption>
+                  Recreation of the kind of message and chart agents sent to support: the same listing on
+                  three portals, with Immowelt bringing the fewest leads. Illustrative numbers.
+                </figcaption>
+              </figure>
+            </div>
+
+            <h2 class="flow-h">
+              Splitting performance into two levels lets agents read their market and triage each listing
+            </h2>
+            <ol class="flowbar" aria-label="Where this part sits in the agent's flow: read, triage, decide">
+              <li class="on" aria-current="step">
+                <b>Read</b>
+                <span>Statistics report</span>
+              </li>
+              <li>
+                <b>Triage</b>
+                <span>Portfolio overview</span>
+              </li>
+              <li>
+                <b>Decide</b>
+                <span>Listing detail</span>
+              </li>
+            </ol>
+            <div class="body">
+              <p>
+                The roadmap planned a migration that showed return on investment one listing at a time. I
+                split performance into two levels instead: the statistics report for the overall picture and
+                the market, and the portfolio for each listing's performance in the list. I tested both with
+                agents, and with a working page and evidence, the product directors gave it its own track at
+                the front of the product.
+              </p>
+            </div>
+            <figure class="shot-a callouts ba">
+              <div class="zwrap">
+                <div class="zside l" aria-hidden="true">
+                  <div class="cnote" data-x="36.4" data-y="42.5">
+                    <b>Leads per listing</b>
+                    Prospects per listing, one of the three cards the 17 agents converged on.
+                  </div>
+                  <div class="cnote" data-x="18.7" data-y="55.6">
+                    <b>Search interaction</b>
+                    Search engagement: average views and clicks in search results per listing.
+                  </div>
+                </div>
+                <div class="clay">
+                  <div class="clay-bar" aria-hidden="true">
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                    <span class="clay-url">Statistics report</span>
+                  </div>
+                  <div class="shot-img">
+                    <img
+                      src="images/aviv-stats-viewport.jpg"
+                      data-full="images/aviv-stats-full.jpg"
+                      alt="The immowelt statistics report: filters for transaction type, property type and period, then Listings performance with active listings, leads per listing, listing quality and time on market, a chart of search interaction and a chart of engagement over time"
+                      width="1512"
+                      height="982"
+                      loading="lazy"
+                    />
+                  </div>
+                </div>
+                <div class="zside r" aria-hidden="true">
+                  <div class="cnote" data-x="59.4" data-y="55.6">
+                    <b>Engagement over time</b>
+                    Prospect engagement: calls, e-mails and favorites for the active listings.
+                  </div>
+                </div>
+                <svg class="zlinks clinks" aria-hidden="true"></svg>
+              </div>
+              <figcaption>
+                The statistics report, Germany. Open the image to see the whole page. Numbers are
+                placeholders.
+              </figcaption>
+            </figure>
+            <ol class="clegend">
+              <li>
+                <strong>Leads per listing</strong> Prospects per listing, one of the three cards the 17 agents
+                converged on.
+              </li>
+              <li>
+                <strong>Search interaction</strong> Search engagement: average views and clicks in search
+                results per listing.
+              </li>
+              <li>
+                <strong>Engagement over time</strong> Prospect engagement: calls, e-mails and favorites for
+                the active listings.
+              </li>
+            </ol>
+          </section>
+
+          <!-- Step 3: portfolio list -->
+          <section class="ch g" id="c4">
+            <h2>Designing for high density put more metrics in every row without widening the table</h2>
+            <ol class="flowbar" aria-label="Where this part sits in the agent's flow: read, triage, decide">
+              <li>
+                <b>Read</b>
+                <span>Statistics report</span>
+              </li>
+              <li class="on" aria-current="step">
+                <b>Triage</b>
+                <span>Portfolio overview</span>
+              </li>
+              <li>
+                <b>Decide</b>
+                <span>Listing detail</span>
+              </li>
+            </ol>
+            <div class="body">
+              <p>
+                The portfolio overview sits between reading the portfolio and deciding on one listing. It
+                tells agents where to look; the decision happens on the detail page.
+              </p>
+              <p>
+                Every metric someone wanted on the listings table, from a product goal or from agents, pushed
+                it wider. The usual answer in enterprise tables is horizontal scrolling with actions pinned on
+                the right. I ruled that out early:
+                <mark class="hlt"
+                  >agents triage by scanning down a list, and a table they have to scroll sideways hides the
+                  signal they came for.</mark
+                >
+              </p>
+            </div>
+            <h3 class="sub">
+              Comparing cards with a wide table led to rows that read like a card and scan like a table
+            </h3>
+            <ol class="explore">
+              <li class="out">
+                <span class="ex-k">Explored</span>
+                <b>Cards</b>
+                <div class="ex-wire ex-cards" aria-hidden="true">
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                </div>
+                <p>Each listing as its own card, with its photo and its numbers.</p>
+                <p class="ex-why">
+                  Too little density. Cards could not be filtered by performance, and with 15 to 20 listings
+                  per agent on average, the ones not performing did not stand out.
+                </p>
+              </li>
+              <li class="out">
+                <span class="ex-k">Rejected</span>
+                <b>A wide table with sticky actions</b>
+                <div class="ex-wire ex-wide" aria-hidden="true">
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                  <em></em>
+                </div>
+                <p>
+                  Every metric in its own column, actions pinned on the right, scrolling sideways for the
+                  rest.
+                </p>
+                <p class="ex-why">
+                  Agents did not need that much at once. Showing less first and more on demand mattered more
+                  than fitting every metric in.
+                </p>
+              </li>
+              <li class="pick">
+                <span class="ex-k">Chosen</span>
+                <b>Three zones per row</b>
+                <div class="ex-wire ex-zones" aria-hidden="true">
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                </div>
+                <p>
+                  Identifier, performance and action in one row: easy to recognise, as on a card, and easy to
+                  compare down the list, as in a table.
+                </p>
+                <p class="ex-why">
+                  The smaller details, such as zebra stripes, 16px text and square images, can be switched on
+                  in the table playground in Scale.
+                </p>
+              </li>
+            </ol>
+            <h3 class="sub">Each row reads left to right: which listing, how it is doing, what to do next</h3>
+            <p class="ihint ih-desk">
+              <span class="ih-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M6 3.5l12.5 6.6-5.6 1.7-2.4 5.4z"
+                    fill="currentColor"
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                    stroke-linejoin="round"
+                  />
+                </svg> </span
+              >Hover or click a zone or a marked decision on the screenshot to read it.
+            </p>
+            <figure class="shot-a zones callouts zd ba">
+              <div class="zwrap">
+                <div class="zside l" aria-hidden="true">
+                  <div class="znote" data-set="zones" data-z="0" data-x="5.6" data-y="66.8">
+                    <b>Identifier</b>
+                    Which listing this is: photo, status, listing age, address, price and reference.
+                  </div>
+                </div>
+                <div class="clay">
+                  <div class="clay-bar" aria-hidden="true">
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                    <span class="clay-url" lang="de">Meine Anzeigen</span>
+                  </div>
+                  <div class="shot-img">
+                    <img
+                      src="images/aviv-portfolio-viewport.jpg"
+                      alt="The immowelt listings table in Meine Anzeigen: each row shows the listing with status and age on the left, its search views, views and enquiries with 7-day trends in the middle, and boost, enquiries and menu buttons on the right"
+                      width="1512"
+                      height="982"
+                      loading="lazy"
+                    />
+                    <div class="zone" data-z="0" style="left: 5.6%; width: 41%"><span>Identifier</span></div>
+                    <div class="zone" data-z="1" style="left: 47.2%; width: 29.8%">
+                      <span>Performance</span>
+                    </div>
+                    <div class="zone" data-z="2" style="left: 79.6%; width: 14.2%"><span>Action</span></div>
+                  </div>
+                </div>
+                <div class="zside r" aria-hidden="true">
+                  <div class="znote" data-set="zones" data-z="2" data-x="93.8" data-y="66.8">
+                    <b>Action</b>
+                    What to do now: boost, open the enquiries or the menu, right in the row.
+                  </div>
+                  <div
+                    class="znote"
+                    data-set="zones"
+                    data-z="1"
+                    data-x="62.1"
+                    data-y="99.2"
+                    data-route="below"
+                  >
+                    <b>Performance</b>
+                    How it is doing: search views, views and enquiries, each with its 7-day trend, and missed
+                    calls flagged.
+                  </div>
+                </div>
+                <svg class="zlinks clinks" aria-hidden="true"></svg>
+              </div>
+              <figcaption>
+                The listings table in the portfolio, Germany. Addresses and numbers are placeholders. The row
+                states, from hover to loading, are in the playground in Scale.
+              </figcaption>
+            </figure>
+            <ol class="zlegend" data-set="zones">
+              <li data-z="0">
+                <b>Identifier</b>
+                <p>Which listing this is: photo, status, listing age, address, price and reference.</p>
+              </li>
+              <li data-z="1">
+                <b>Performance</b>
+                <p>
+                  How it is doing: search views, views and enquiries, each with its 7-day trend, and missed
+                  calls flagged.
+                </p>
+              </li>
+              <li data-z="2">
+                <b>Action</b>
+                <p>What to do now: boost, open the enquiries or the menu, right in the row.</p>
+              </li>
+            </ol>
+            <h3 class="sub">Four changes brought performance into the row without adding width</h3>
+            <div class="body">
+              <p>
+                The first draft of the table put performance in each row's menu, next to edit, boost and
+                delete. Four changes turned it into the final version.
+              </p>
+            </div>
+            <p class="ihint">
+              <span class="ih-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M6 3.5l12.5 6.6-5.6 1.7-2.4 5.4z"
+                    fill="currentColor"
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+              Drag the line on the screenshot to compare the first draft with the final version.
+            </p>
+            <figure class="ba">
+              <div class="clay">
+                <div class="clay-bar" aria-hidden="true">
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                  <span class="clay-url">Listings portfolio</span>
+                </div>
+                <div class="ba-frame" style="--p: 50%">
+                  <div class="ba-scroll">
+                    <div class="ba-stack">
+                      <img
+                        class="ba-after"
+                        src="images/aviv-ba-after.jpg"
+                        alt="Final version: the Meine Anzeigen page, each row with the listing, its status and age, search views, views and enquiries with trends, and boost, enquiries and menu buttons"
+                        width="1512"
+                        height="982"
+                        loading="lazy"
+                      />
+                      <div class="ba-before">
+                        <img
+                          src="images/aviv-ba-before.jpg"
+                          alt="First draft: the white-label table with properties, price, a status toggle, and every action, performance included, hidden in a menu: edit, boost, live listing, performance, download PDF, delete"
+                          width="1512"
+                          height="982"
+                          loading="lazy"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                  <span class="ba-tag l">First draft</span><span class="ba-tag r">Final version</span>
+                  <div class="ba-line" aria-hidden="true" title="Drag to compare"><i></i></div>
+                  <input
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="50"
+                    aria-label="Compare the first draft of the table with its final version"
+                  />
+                </div>
+              </div>
+              <div class="moved" aria-label="The four changes from first draft to final version">
+                <div class="mv-head" aria-hidden="true">
+                  <span>What changed</span><span>Impact for agents</span>
+                </div>
+                <ul>
+                  <li>
+                    <div class="mv-chg">
+                      <span class="mv-n">01</span>
+                      <div>
+                        <b>Search views, views and enquiries in every row</b>
+                        <span class="mv-was">Was: Performance, inside the menu</span>
+                      </div>
+                    </div>
+                    <div class="mv-imp">
+                      <p class="mv-gain">They spot the weaker and older listings without opening each one.</p>
+                      <p class="mv-why">
+                        Research showed agents triage the whole portfolio before they open a listing, so the
+                        signal has to sit in the list.
+                      </p>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="mv-chg">
+                      <span class="mv-n">02</span>
+                      <div>
+                        <b>Price under the address, with type and size</b>
+                        <span class="mv-was">Was: Price in its own column</span>
+                      </div>
+                    </div>
+                    <div class="mv-imp">
+                      <p class="mv-gain">
+                        They recognise a listing in one look: address, price, type and size together.
+                      </p>
+                      <p class="mv-why">Agents did not sort or filter by price.</p>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="mv-chg">
+                      <span class="mv-n">03</span>
+                      <div>
+                        <b>A status chip next to the listing</b>
+                        <span class="mv-was">Was: Status as an on and off toggle</span>
+                      </div>
+                    </div>
+                    <div class="mv-imp">
+                      <p class="mv-gain">They see what is online right now.</p>
+                      <p class="mv-why">
+                        On the legacy platform, agents flipped the toggle off and on to make a listing look
+                        new.
+                      </p>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="mv-chg">
+                      <span class="mv-n">04</span>
+                      <div>
+                        <b>Boost as a quiet button in every row</b>
+                        <span class="mv-was">Was: Boost, hidden in the menu</span>
+                      </div>
+                    </div>
+                    <div class="mv-imp">
+                      <p class="mv-gain">They add a boost in one click, right in the row.</p>
+                      <p class="mv-why">
+                        Agents asked for it in many interviews, and directors wanted it as the filled primary
+                        button. In testing, agents read a primary boost as too commercial, so it stays a quiet
+                        button behind the performance signals. A running boost shows in green.
+                      </p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </figure>
+          </section>
+
+          <!-- Step 3: listing detail -->
+          <section class="ch g" id="c5">
+            <h2>Leading with listing age puts quality fixes before boosts</h2>
+            <ol class="flowbar" aria-label="Where this part sits in the agent's flow: read, triage, decide">
+              <li>
+                <b>Read</b>
+                <span>Statistics report</span>
+              </li>
+              <li>
+                <b>Triage</b>
+                <span>Portfolio overview</span>
+              </li>
+              <li class="on" aria-current="step">
+                <b>Decide</b>
+                <span>Listing detail</span>
+              </li>
+            </ol>
+            <div class="body">
+              <p>
+                To design listing age, I mapped the journey of a listing, not only of the agent.
+                <mark class="hlt">The first two weeks after publishing decide most of what follows.</mark>
+              </p>
+            </div>
+            <h3 class="sub">The first 14 days decide most of a listing's life</h3>
+            <div
+              class="journey"
+              role="img"
+              aria-label="A listing's lifecycle on one timeline. Before it goes live: offline, created, published. Live on the platform: the first 14 days, then 6 to 12 months until it is sold, rented or withdrawn. While live it is downloaded as a PDF, edited, boosted and checked in statistics, again and again."
+            >
+              <div class="jbody">
+                <div class="jphase">
+                  <span class="ph-pre">Before it goes live</span
+                  ><span class="ph-live">
+                    <i class="live-dot"></i>
+                    Live on the platform
+                  </span>
+                </div>
+                <div class="jacts">
+                  <span class="jacts-l">Again and again while live</span>
+                  <span class="has-anno">
+                    Downloaded as a PDF<span class="anno" aria-hidden="true">
+                      <img src="images/lifecycle-arrow.svg" width="21" height="16" alt="" /><em lang="de"
+                        >expose</em
+                      >
+                    </span>
+                  </span>
+                  <span>Edited</span>
+                  <span>Boosted</span>
+                  <span>Checked in statistics</span>
+                </div>
+                <div class="jline">
+                  <i class="seg-pre"></i><i class="seg-first"></i><i class="seg-rest"></i>
+                  <span class="jfirst">First 14 days</span>
+                  <span class="jstop pre start" style="--x: 0">
+                    <b>Offline</b>
+                  </span>
+                  <span class="jstop pre" style="--x: 13">
+                    <b>Created</b>
+                  </span>
+                  <span class="jstop day0" style="--x: 26">
+                    <b>Published</b>
+                    <small>Day 0</small>
+                  </span>
+                  <span class="jstop end" style="--x: 100">
+                    <b>Sold, rented or withdrawn</b>
+                    <small>After 6 to 12 months</small>
+                  </span>
+                </div>
+              </div>
+              <figcaption>
+                Sketch of a listing's lifecycle. The live part is roughly to time scale.
+              </figcaption>
+            </div>
+
+            <h3 class="sub">
+              Testing levels of detail reshaped the detail page around the numbers agents preferred
+            </h3>
+            <ol class="iter">
+              <li>
+                <span class="ex-k">Tested</span>
+                <p>
+                  Progressive disclosure test with 15 agents, March 2025: how much detail they want, and
+                  where. A modal with the numbers only, or the full detail page.
+                </p>
+              </li>
+              <li>
+                <span class="ex-k">Found</span>
+                <p>
+                  Agents preferred the modal with the numbers, and did not want to go on to the detail page.
+                </p>
+              </li>
+              <li class="pick">
+                <span class="ex-k">Changed</span>
+                <p>
+                  We expanded the modal's content into the detail page: the numbers first, then the
+                  recommendations written out.
+                </p>
+              </li>
+            </ol>
+
+            <h3 class="sub">The detail page answers "what now?"</h3>
+            <figure class="shot-a callouts ba">
+              <div class="zwrap">
+                <div class="zside l" aria-hidden="true">
+                  <div class="cnote" data-x="9.3" data-y="42.1">
+                    <b>Week on week</b>
+                    Every number is compared with the previous week, the comparison agents asked for.
+                  </div>
+                  <div class="cnote" data-x="10.9" data-y="84.3">
+                    <b>Emails and calls apart</b>
+                    The chart splits emails and calls, the proof of interest each market trusts.
+                  </div>
+                </div>
+                <div class="clay">
+                  <div class="clay-bar" aria-hidden="true">
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                    <span class="clay-url">Listing details</span>
+                  </div>
+                  <div class="shot-img">
+                    <img
+                      src="images/aviv-detail-v2.jpg"
+                      alt="The final immowelt listing detail page: listing facts with its age, four KPI cards with weekly trends, a performance chart for emails and calls, and the listing age and recommendations panel on the right"
+                      width="1512"
+                      height="1208"
+                    />
+                  </div>
+                </div>
+                <div class="zside r" aria-hidden="true">
+                  <div class="cnote" data-x="73.3" data-y="24.8">
+                    <b>Listing age first</b>
+                    Opens the recommendations panel, with the at-risk badge, so agents read how old a listing
+                    is before anything else.
+                  </div>
+                  <div class="cnote" data-x="56.9" data-y="33.9">
+                    <b>For the owner meeting</b>
+                    "<span lang="de">Bericht herunterladen</span>" turns the page into material for the owner
+                    conversation.
+                  </div>
+                  <div class="cnote" data-x="84.0" data-y="43.7">
+                    <b>Quality before boost</b>
+                    The recommendations ask agents to improve the listing first. Boost appears only where it
+                    fits the listing's stage, here after 14 days.
+                  </div>
+                  <div class="cnote" data-x="87.2" data-y="69.7">
+                    <b>A number, not a label</b>
+                    I insisted on a numeric 1 to 100 completion score instead of labels, against pushback. I
+                    settled it with a quick tablet prototype shown around the office: once people held the
+                    score in their hands, it stayed.
+                    <span
+                      class="cs-ill"
+                      role="img"
+                      aria-label="Completion score as agents see it: 82 percent filled in, with a progress bar"
+                    >
+                      <img class="blob" src="images/aviv-proto/d2/blob.svg" alt="" />
+                      <span class="pct" lang="de">
+                        <b>82%</b>
+                        <span>ausgefüllt</span>
+                      </span>
+                      <span class="bar">
+                        <i style="width: 82%"></i>
+                      </span>
+                    </span>
+                    <small class="cs-cap">How the score looks in the panel. Illustrative value.</small>
+                  </div>
+                </div>
+                <svg class="zlinks clinks" aria-hidden="true"></svg>
+              </div>
+              <figcaption>Final detail page, Germany. Addresses and numbers are placeholders.</figcaption>
+            </figure>
+            <ol class="clegend">
+              <li>
+                <strong>Listing age first</strong> Opens the recommendations panel, with the at-risk badge, so
+                agents read how old a listing is before anything else.
+              </li>
+              <li>
+                <strong>Week on week</strong> Every number is compared with the previous week, the comparison
+                agents asked for.
+              </li>
+              <li>
+                <strong>Emails and calls apart</strong> The chart splits emails and calls, the proof of
+                interest each market trusts.
+              </li>
+              <li>
+                <strong>For the owner meeting</strong> "<span lang="de">Bericht herunterladen</span>" turns
+                the page into material for the owner conversation.
+              </li>
+              <li>
+                <strong>Quality before boost</strong> The recommendations ask agents to improve the listing
+                first. Boost appears only where it fits the listing's stage, here after 14 days.
+              </li>
+              <li>
+                <strong>A number, not a label</strong> I insisted on a numeric 1 to 100 completion score
+                instead of labels, against pushback. I settled it with a quick tablet prototype shown around
+                the office: once people held the score in their hands, it stayed.
+                <span
+                  class="cs-ill"
+                  role="img"
+                  aria-label="Completion score as agents see it: 82 percent filled in, with a progress bar"
+                >
+                  <img class="blob" src="images/aviv-proto/d2/blob.svg" alt="" />
+                  <span class="pct" lang="de">
+                    <b>82%</b>
+                    <span>ausgefüllt</span>
+                  </span>
+                  <span class="bar">
+                    <i style="width: 82%"></i>
+                  </span>
+                </span>
+                <small class="cs-cap">How the score looks in the panel. Illustrative value.</small>
+              </li>
+            </ol>
+          </section>
+
+          <!-- Step 3: scaling the table pattern -->
+          <section class="ch g" id="c6">
+            <h2>
+              Turning one table into a unified pattern aligned portfolio and lead management across two
+              markets
+            </h2>
+            <div class="body">
+              <p>
+                An agent's listings and an agent's incoming leads belonged to different streams and teams.
+                Underneath, they share one structure: a list of records someone has to scan, compare and act
+                on.
+              </p>
+              <p>
+                So I designed the table as <mark class="hlt">a set of rules, not one screen</mark>: three
+                zones per row, no sideways scrolling, new metrics grouped into existing cells, and a defined
+                state for every situation a table can be in. I brought the teams that needed a table together
+                around those rules and handed the design system team a complete specification.
+              </p>
+            </div>
+            <div class="spread">
+              <div class="rules">
+                <span class="lbl">One set of rules</span>
+                <ul>
+                  <li>Three zones per row</li>
+                  <li>No sideways scrolling</li>
+                  <li>New metrics grouped into existing cells</li>
+                  <li>A defined state for every situation</li>
+                </ul>
+              </div>
+              <svg class="fan" viewBox="0 0 64 300" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 150 C32 150 32 75 64 75 M0 150 C32 150 32 225 64 225" />
+              </svg>
+              <ol class="uses">
+                <li>
+                  <span class="tag">B2B</span>
+                  <b>Professional portfolio management</b>
+                  <p>Agents' listings. Where the table started.</p>
+                </li>
+                <li>
+                  <span class="tag">B2B</span>
+                  <b>Lead management</b>
+                  <p>
+                    A separate stream. It uses the table for agents' incoming leads: messages, calls, viewing
+                    requests and saved searches, one of the main bottlenecks the interviews uncovered.
+                  </p>
+                </li>
+              </ol>
+              <p class="markets">Both run in Germany and France.</p>
+            </div>
+
+            <h3 class="sub">The same rules, applied to incoming leads</h3>
+            <figure class="shot-a callouts ba">
+              <div class="zwrap">
+                <div class="zside l" aria-hidden="true">
+                  <div class="cnote" data-x="8.1" data-y="49.8">
+                    <b>Selection first</b>
+                    A checkbox in the first column, as in the listings table, so agents act on several leads
+                    at once.
+                  </div>
+                </div>
+                <div class="clay">
+                  <div class="clay-bar" aria-hidden="true">
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                    <span class="clay-url">Contacts</span>
+                  </div>
+                  <div class="shot-img">
+                    <img
+                      src="images/aviv-leads-fr.jpg"
+                      alt="Contacts in My SeLoger Pro: one table of an agent's incoming leads with date, contact, detail, listing reference and a status chip for missed calls, requests, viewing requests, saved searches and answered calls"
+                      width="1280"
+                      height="868"
+                      loading="lazy"
+                    />
+                  </div>
+                </div>
+                <div class="zside r" aria-hidden="true">
+                  <div class="cnote" data-x="73.8" data-y="49.8">
+                    <b>Status as a chip</b>
+                    A missed call shows in red, the same signal agents see next to the enquiries on their
+                    listings.
+                  </div>
+                  <div class="cnote" data-x="91.9" data-y="49.8">
+                    <b>The action closes the row</b>
+                    The row action sits at the end, where the listings table puts its actions.
+                  </div>
+                </div>
+                <svg class="zlinks clinks" aria-hidden="true"></svg>
+              </div>
+              <figcaption>
+                Contacts in My SeLoger Pro, France: the agent's incoming leads in the same table. Names,
+                numbers and messages are placeholders.
+              </figcaption>
+            </figure>
+            <ol class="clegend">
+              <li>
+                <strong>Selection first</strong> A checkbox in the first column, as in the listings table, so
+                agents act on several leads at once.
+              </li>
+              <li>
+                <strong>Status as a chip</strong> A missed call shows in red, the same signal agents see next
+                to the enquiries on their listings.
+              </li>
+              <li>
+                <strong>The action closes the row</strong> The row action sits at the end, where the listings
+                table puts its actions.
+              </li>
+            </ol>
+
+            <aside class="trymsg" id="playground" aria-labelledby="try-h">
+              <svg class="trymsg-ill" viewBox="0 0 112 76" aria-hidden="true">
+                <rect x="8" y="8" width="96" height="6" rx="3" fill="var(--line)" />
+                <g>
+                  <rect x="8" y="20" width="14" height="10" rx="2" fill="var(--line)" />
+                  <rect x="26" y="21" width="38" height="4" rx="2" fill="var(--ink-muted)" opacity=".5" />
+                  <rect x="26" y="27" width="24" height="3" rx="1.5" fill="var(--line)" />
+                  <rect x="74" y="22" width="12" height="4" rx="2" fill="var(--line)" />
+                  <rect x="92" y="22" width="12" height="4" rx="2" fill="var(--line)" />
+                </g>
+                <rect x="4" y="34" width="104" height="16" rx="4" fill="var(--accent-wash)" />
+                <g>
+                  <rect x="8" y="37" width="14" height="10" rx="2" fill="var(--accent)" opacity=".35" />
+                  <rect x="26" y="38" width="38" height="4" rx="2" fill="var(--accent)" opacity=".7" />
+                  <rect x="26" y="44" width="24" height="3" rx="1.5" fill="var(--accent)" opacity=".3" />
+                  <rect x="74" y="39" width="12" height="4" rx="2" fill="var(--accent)" opacity=".45" />
+                  <rect x="92" y="39" width="12" height="4" rx="2" fill="var(--accent)" opacity=".45" />
+                </g>
+                <g>
+                  <rect x="8" y="54" width="14" height="10" rx="2" fill="var(--line)" />
+                  <rect x="26" y="55" width="38" height="4" rx="2" fill="var(--ink-muted)" opacity=".5" />
+                  <rect x="26" y="61" width="24" height="3" rx="1.5" fill="var(--line)" />
+                  <rect x="74" y="56" width="12" height="4" rx="2" fill="var(--line)" />
+                  <rect x="92" y="56" width="12" height="4" rx="2" fill="var(--line)" />
+                </g>
+              </svg>
+              <div class="trymsg-t">
+                <h3 id="try-h">The table component in the design system</h3>
+                <p>
+                  Switch row states, columns and actions, and turn on the options I rejected to see why they
+                  lost. Illustrative data.
+                </p>
+              </div>
+              <a class="kbtn" href="aviv-table.html" target="_blank" rel="noopener">
+                Open the table playground
+              </a>
+            </aside>
+          </section>
+
+          <!-- Step 4: owner report -->
+          <section class="ch g" id="report">
+            <p class="ph">
+              <span class="stage">Give users something to take back outside</span>
+              <span class="step">Step 4 of 4</span>
+            </p>
+            <h2>A results section turns the downloaded PDF into evidence for the owner meeting</h2>
+            <div class="body">
+              <p>
+                Agents download a listing as a PDF again and again while it is live, and take it into the
+                conversation with the owner. That PDF showed the listing, its prices, the location, the agent
+                and the photos, but <mark class="hlt">not one number about how the listing was doing</mark>. I
+                designed a results section for it from the detail page: search views, views, contacts and
+                favourites since publishing, each with one line on what it counts, and a weekly chart for
+                each, with emails and tracked calls apart. When I showed it to agents in testing, they liked
+                it, and so did product leadership.
+              </p>
+            </div>
+            <figure class="ba rep">
+              <div class="rep-in">
+                <div class="rep-p out">
+                  <span class="ex-k">Before: the PDF agents downloaded</span>
+                  <div class="clay">
+                    <div class="clay-bar" aria-hidden="true">
+                      <i></i>
+                      <i></i>
+                      <i></i>
+                      <span class="clay-url">Listing PDF</span>
+                    </div>
+                    <div class="shot-img">
+                      <img
+                        src="images/aviv-report/report-old.webp"
+                        width="1462"
+                        height="1346"
+                        loading="lazy"
+                        alt="The listing PDF before: six pages with the listing, prices, location, details, the agent and photos, and no statistics."
+                      />
+                    </div>
+                  </div>
+                  <p>Six pages about the listing. No statistics.</p>
+                </div>
+                <div class="rep-p pick">
+                  <span class="ex-k">Designed: a results section</span>
+                  <div class="clay">
+                    <div class="clay-bar" aria-hidden="true">
+                      <i></i>
+                      <i></i>
+                      <i></i>
+                      <span class="clay-url">Listing PDF, results</span>
+                    </div>
+                    <div class="shot-img">
+                      <img
+                        src="images/aviv-report/report-results.webp"
+                        data-full="images/aviv-report/report-new.webp"
+                        width="1190"
+                        height="1600"
+                        loading="lazy"
+                        alt="The results section of the new listing PDF: search views, views, contacts and favourites since publishing, each with a short explanation, then a weekly chart of search views."
+                      />
+                    </div>
+                  </div>
+                  <p>Four numbers with a line each on what they count, then a weekly chart per number.</p>
+                </div>
+              </div>
+              <figcaption>
+                Report design, Germany. Address and numbers are placeholders. Open the right image to see the
+                whole page.
+              </figcaption>
+            </figure>
+          </section>
+
+          <!-- Impact and prototype -->
+          <section class="ch g" id="c7">
+            <h2>
+              Agents became more confident about their next step, and most chose to fix quality before
+              boosting
+            </h2>
+            <p class="ch-sub">
+              For AVIV: a new product track, one table standard across teams, and a design built to protect
+              renewal.
+            </p>
+            <dl class="wstats" aria-label="The research behind the results">
+              <div>
+                <dt>What triggers action</dt>
+                <dd>
+                  <b>10</b>
+                  agents interviewed, France and Germany
+                </dd>
+              </div>
+              <div>
+                <dt>Preferred level of detail</dt>
+                <dd>
+                  <b>15</b>
+                  agents chose between a numbers-only modal and the full detail page
+                </dd>
+              </div>
+              <div>
+                <dt>Card priority</dt>
+                <dd>
+                  <b>17</b>
+                  agents ranked which report cards they want, and in what order
+                </dd>
+              </div>
+              <div>
+                <dt>Confidence, quality choice</dt>
+                <dd>
+                  <b>19</b>
+                  agents in an unmoderated Maze test: how sure they were of the next step, and quality fix or
+                  boost
+                </dd>
+              </div>
+            </dl>
+            <div class="levels">
+              <div class="lv">
+                <p class="lv-k"><span class="lv-n">01</span>For agents</p>
+                <div class="lv-b">
+                  <h3>Surer of their next step, and quality before boost</h3>
+                  <p>
+                    The unmoderated Maze test with 19 agents, behind <a class="link" href="#bet">the bet</a>,
+                    carried the result: agents were surer of their next step after the recommendations, and
+                    <mark class="hlt">9 of 19 chose a quality fix over highlighting the listing</mark>, the
+                    order the recommendations were designed for. The answer to "is my listing performing?" was
+                    designed to start in the product, not in the pie charts agents built and sent to support.
+                  </p>
+                </div>
+              </div>
+              <div class="lv">
+                <p class="lv-k"><span class="lv-n">02</span>For how AVIV builds</p>
+                <div class="lv-b">
+                  <h3>Statistics got their own place on the roadmap, and tables got a shared pattern</h3>
+                  <ul>
+                    <li>
+                      The product is now built around triaging the whole portfolio, a problem nobody had named
+                      before.
+                    </li>
+                    <li>
+                      The statistics page stopped being a migration task. It became where portfolio management
+                      starts, with its own track on the roadmap.
+                    </li>
+                    <li>
+                      The design system now has a table pattern with defined states, used in both markets.
+                      Every table in the company uses those states.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <div class="lv">
+                <p class="lv-k"><span class="lv-n">03</span>For the business</p>
+                <div class="lv-b">
+                  <h3>What I would measure to know it works</h3>
+                  <ul>
+                    <li>
+                      <strong>Listing quality.</strong> The change in a listing's completion score within
+                      seven days of a recommendation, against about 14 days of no activity before.
+                    </li>
+                    <li>
+                      <strong>Support load.</strong> Fewer calls and charts sent to support about listing
+                      performance, the channel where the distrust first showed. An early sign: calls about
+                      single listing performance dropped from about three a week to about one (observed, not
+                      formally tracked).
+                    </li>
+                    <li>
+                      <strong>Renewal.</strong> Contract renewal of agents who use the recommendations against
+                      those who do not. Agents pay to list, so renewal is the business.
+                    </li>
+                    <li>
+                      <strong>Boost that fits.</strong> Boosts booked after a listing's quality is fixed,
+                      rather than as the first answer to a weak listing.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <span id="prototype"></span>
+            <p class="ihint ih-desk">
+              <span class="ih-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M6 3.5l12.5 6.6-5.6 1.7-2.4 5.4z"
+                    fill="currentColor"
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                    stroke-linejoin="round"
+                  />
+                </svg> </span
+              >Click through the prototype in the frame: rows, filters, the boost modal and the detail page
+              all respond.
+            </p>
+            <figure class="ba play proto">
+              <div class="clay">
+                <div class="clay-bar" aria-hidden="true">
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                  <span class="clay-url">Meine Anzeigen</span>
+                  <span class="ai-chip">AI-generated prototype</span>
+                </div>
+                <iframe
+                  class="proto-frame"
+                  scrolling="no"
+                  src="aviv-prototype.html"
+                  title="Clickable prototype of the AVIV portfolio, generated with Claude Code from Figma designs"
+                  loading="lazy"
+                ></iframe>
+              </div>
+              <figcaption class="proto-cap">
+                <span class="ai-chip">Made with Claude Code and Figma MCP</span>
+                <button type="button" class="setup-btn" aria-expanded="false" aria-controls="setup">
+                  See the setup<svg viewBox="0 0 16 16" aria-hidden="true">
+                    <path
+                      d="M4 6l4 4 4-4"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+                <a href="aviv-prototype.html" target="_blank" rel="noopener">Open it in its own tab</a>
+              </figcaption>
+              <div class="setup" id="setup">
+                <div class="setup-in">
+                  <p class="setup-k">How the prototype was made</p>
+                  <ol class="setup-flow">
+                    <li>
+                      <b>Figma</b>
+                      <span>My final designs: frames, components and tokens, in one file.</span>
+                    </li>
+                    <li>
+                      <b>Figma MCP</b>
+                      <span>
+                        Connects the file to Claude Code, so it reads frames, specs and assets directly
+                        instead of from screenshots.
+                      </span>
+                    </li>
+                    <li>
+                      <b>Claude Code</b>
+                      <span>
+                        Builds the screens as one self-contained HTML file, with the interactions and
+                        generated listing data.
+                      </span>
+                    </li>
+                    <li>
+                      <b>My review</b>
+                      <span>
+                        I click through every screen, then set the next rule or fix in plain language. The
+                        loop repeats until it behaves like the product.
+                      </span>
+                    </li>
+                  </ol>
+                  <div
+                    class="setup-split"
+                    role="img"
+                    aria-label="7 parts came from Figma frames, 11 were added in Claude Code"
+                  >
+                    <i style="flex: 7"></i>
+                    <i style="flex: 11"></i>
+                  </div>
+                  <div class="setup-cols">
+                    <div>
+                      <p class="setup-n"><b>7</b> frames from Figma, read through MCP</p>
+                      <ul>
+                        <li>Portfolio list</li>
+                        <li>Action menu</li>
+                        <li>Boost modal</li>
+                        <li>Snackbar with Undo</li>
+                        <li>Listing detail</li>
+                        <li>Navigation</li>
+                        <li>Recommendations panel</li>
+                      </ul>
+                    </div>
+                    <div>
+                      <p class="setup-n">
+                        <b>11</b> states and interactions added in Claude Code, not in the Figma file
+                      </p>
+                      <ul>
+                        <li>Leads breakdown per listing, with missed calls first</li>
+                        <li>At-risk badge after 14 days with fewer than 10 leads</li>
+                        <li>Listing life bar up to the average day of sale</li>
+                        <li>7-day trends, shown from day 14</li>
+                        <li>Daily, weekly and monthly chart views</li>
+                        <li>Status and date menus</li>
+                        <li>37 listings that load as you scroll</li>
+                        <li>Running boost button that opens the boost settings</li>
+                        <li>Leads shortcut in every row</li>
+                        <li>German copy on every screen</li>
+                        <li>Reset button to start the flow again</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </figure>
+          </section>
+
+          <!-- Reflection -->
+          <section class="ch g" id="c8">
+            <p class="ph">
+              <span class="stage">Reflection</span>
+            </p>
+            <h2>Where the leverage sat, and two lessons for next time</h2>
+            <div class="body">
+              <article class="letter" aria-label="A letter to myself" style="margin-top: 0">
+                <p class="l-to">Dear me,</p>
+                <p>
+                  Remember the pie charts in the support inbox. Agents put the same listing on several
+                  portals, counted the leads each one brought, and sent the chart to support as proof that the
+                  portal was not delivering. You could have polished every pixel of the listing page, and the
+                  next chart would still have arrived a week later.
+                </p>
+                <p>
+                  Here is what I want you to keep: the value can sit in the details, but the leverage usually
+                  sits higher up. When you look at the whole system first and then funnel down to the detail,
+                  you start to see why people behave the way they do, and what would change it.
+                </p>
+                <p>A few things for next time:</p>
+                <ul>
+                  <li>
+                    Bring the prototype in earlier. The tablet prototype settled the completion score faster
+                    than the research had. Being correct is not the same as being effective.
+                  </li>
+                  <li>
+                    Test the hierarchy of the global statistics page sooner. In July 2025, 35% of agents were
+                    not sure where to look first, late enough that the fix became the next step instead of
+                    part of the launch.
+                  </li>
+                </ul>
+                <p class="l-from">Gülşah</p>
+              </article>
+            </div>
+          </section>
+
+          <!-- Closing block -->
+          <section class="next g" aria-labelledby="next-h">
+            <h2 class="ptitle" id="next-h">Try the prototype yourself, or ask me about it</h2>
+            <div class="body">
+              <p>
+                I built it with Claude Code from my Figma designs. If you want the reasoning behind a
+                decision, I am happy to walk you through it.
+              </p>
+            </div>
+            <div class="next-row">
+              <a class="kbtn pri" href="aviv-prototype.html" target="_blank" rel="noopener">
+                Open the prototype
+              </a>
+              <a class="kbtn" href="mailto:ggulsahkoc@gmail.com">Send an email</a>
+              <a
+                class="kbtn"
+                href="https://www.linkedin.com/in/gulsahkreutzfeldt/"
+                target="_blank"
+                rel="noopener"
+              >
+                LinkedIn
+              </a>
+            </div>
+          </section>
+
+          <footer>
+            <span>Gülşah Kreutzfeldt, product designer. Case study: AVIV Group.</span>
+            <a class="link" href="https://gulsahkreutzfeldt.com">Back to work</a>
+          </footer>
+        </main>
+
+        <!-- Cursor that clicks the key phrases, moved by case-study.js -->
+        <div class="rcur" id="rcur" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M5 3l14 8.5-6.2 1.4-3.4 5.6z"
+              fill="#141414"
+              stroke="#fff"
+              stroke-width="1.5"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Image viewer -->
+    <dialog class="lb" id="lb" aria-label="Enlarged image">
+      <button class="lb-x" type="button" aria-label="Close image">
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+      <img alt="" />
+    </dialog>
+  </body>
+</html>

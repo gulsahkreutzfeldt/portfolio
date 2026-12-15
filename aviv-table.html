@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Listings table playground · Gülşah Kreutzfeldt</title>
+    <link rel="stylesheet" href="css/fonts.css" />
+    <link rel="stylesheet" href="css/table.css" />
+    <script src="js/table.js" defer></script>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <a class="mark" href="index.html">
+          <b></b>
+          Gülşah Kreutzfeldt
+        </a>
+      </header>
+
+      <main>
+        <!-- Introduction -->
+        <section class="intro">
+          <p class="eyebrow">Component playground · AVIV Group</p>
+          <h1>The listings table, <em>yours to try</em></h1>
+          <p class="lede">
+            Agents manage their portfolio in this table: who is looking, who got in touch, what needs doing
+            next. Change its states and options in the panel, or use it directly. Select rows, sort a column,
+            switch a listing off.
+          </p>
+          <p class="note">
+            Illustrative data. Inter stands in for the proprietary immo Sans. The tablet and phone layouts
+            live in Figma and are not part of this page.
+          </p>
+        </section>
+
+        <!-- Controls: each data-k is a prop in table.js -->
+        <section class="panel" aria-label="Controls">
+          <button class="reset" id="reset" type="button">Reset</button>
+          <div>
+            <h2>States</h2>
+            <div class="ctl">
+              <span class="ctl-label" id="l-state">First listing</span>
+              <div class="seg" role="group" aria-labelledby="l-state" data-k="state">
+                <button data-v="default">Default</button>
+                <button data-v="hover">Hover</button>
+                <button data-v="selected">Selected</button>
+                <button data-v="updating">Updating</button>
+              </div>
+            </div>
+            <div class="ctl">
+              <span class="ctl-label" id="l-load">Table</span>
+              <div class="seg" role="group" aria-labelledby="l-load" data-k="load">
+                <button data-v="ready">Loaded</button>
+                <button data-v="skeleton">Loading</button>
+              </div>
+            </div>
+            <div class="ctl">
+              <span class="ctl-label" id="l-rows">Rows</span>
+              <div class="seg" role="group" aria-labelledby="l-rows" data-k="rows">
+                <button data-v="3">3</button>
+                <button data-v="5">5</button>
+                <button data-v="8">8</button>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h2>Content</h2>
+            <div class="ctl">
+              <span class="ctl-label" id="l-addr">Address</span>
+              <div class="seg" role="group" aria-labelledby="l-addr" data-k="addr">
+                <button data-v="short">One line</button>
+                <button data-v="long">Two lines</button>
+              </div>
+            </div>
+            <div class="ctl">
+              <span class="ctl-label" id="l-trend">Trend on metrics</span>
+              <div class="seg" role="group" aria-labelledby="l-trend" data-k="trend">
+                <button data-v="up">Up</button>
+                <button data-v="down">Down</button>
+                <button data-v="none">None</button>
+              </div>
+            </div>
+            <div class="ctl">
+              <label class="chk"> <input type="checkbox" data-k="sqm" /> Price per m² </label>
+              <label class="chk">
+                <input type="checkbox" data-k="created" /> Created date in helper line
+              </label>
+            </div>
+          </div>
+          <div>
+            <h2>Columns and actions</h2>
+            <div class="ctl">
+              <label class="chk"> <input type="checkbox" data-k="colDays" /> Days live </label>
+              <label class="chk"> <input type="checkbox" data-k="colLeads" /> Leads </label>
+              <label class="chk"> <input type="checkbox" data-k="colViews" /> Views </label>
+              <label class="chk"> <input type="checkbox" data-k="colStatus" /> Published </label>
+            </div>
+            <div class="ctl">
+              <span class="ctl-label" id="l-icons">Icon actions in the row</span>
+              <div class="seg" role="group" aria-labelledby="l-icons" data-k="icons">
+                <button data-v="0">0</button>
+                <button data-v="1">1</button>
+                <button data-v="2">2</button>
+              </div>
+            </div>
+          </div>
+          <div class="rejected">
+            <h2>Options we rejected</h2>
+            <div class="ctl">
+              <label class="chk"> <input type="checkbox" data-k="zebra" /> Zebra striping </label>
+              <p class="why" data-why="zebra">
+                Now hover a row. Stripes compete with the hover and selected states, and several greys make it
+                hard to tell which row is active.
+              </p>
+            </div>
+            <div class="ctl">
+              <label class="chk">
+                <input type="checkbox" data-k="big" /> 16px text, the system default
+              </label>
+              <p class="why" data-why="big">
+                Fewer listings fit on screen and the metrics get harder to scan. The table overrides it with
+                14px and 12px and uses weight for hierarchy.
+              </p>
+            </div>
+            <div class="ctl">
+              <label class="chk"> <input type="checkbox" data-k="square" /> Square images </label>
+              <p class="why" data-why="square">
+                1:1 is for app icons. Most property photos on marketplaces are landscape, so 4:3 keeps them
+                uncropped across platforms.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Table, rendered by table.js -->
+        <section class="stage" aria-label="Table preview">
+          <div class="stage-bar">
+            <span class="hint">
+              <i></i>
+              Live component. Everything in the table responds.
+            </span>
+            <span id="propsline"></span>
+          </div>
+          <div class="scroller">
+            <div class="cmp" id="cmp"></div>
+          </div>
+        </section>
+        <div class="selbar" id="selbar" role="status">
+          <span id="selcount"></span>
+          <button type="button" data-na>Deactivate</button>
+          <button type="button" id="selclear">Clear selection</button>
+        </div>
+
+        <!-- Documentation -->
+        <section class="docs" id="decisions">
+          <h2>Why it works this way</h2>
+          <p>The decisions behind the component, as written in the design file.</p>
+          <div class="grid">
+            <div class="card">
+              <h3>Structure</h3>
+              <ul>
+                <li>
+                  Left side identifies the listing, the middle shows performance, the right side holds the
+                  actions.
+                </li>
+                <li>
+                  Balances information density with usability, so agents can act fast without losing clarity
+                  in the data.
+                </li>
+                <li>Consistent alignment on the left.</li>
+                <li>Bulk selection with checkboxes for batch actions.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>Images</h3>
+              <ul>
+                <li>
+                  4:3 for photographs, the landscape ratio most property images on marketplaces follow. 1:1 is
+                  kept for app icons.
+                </li>
+                <li>
+                  Image centred for one to three lines of text, top aligned for four or more, so rows stay
+                  consistent.
+                </li>
+              </ul>
+              <p class="try">
+                Try it: <button type="button" data-set="addr:long,sqm:1,created:1">two-line address</button>
+              </p>
+            </div>
+            <div class="card">
+              <h3>Type</h3>
+              <ul>
+                <li>14px for primary text, 12px for secondary information.</li>
+                <li>Weight creates the hierarchy, not size.</li>
+                <li>The system default is 16px. The table overrides it for data density and scanability.</li>
+              </ul>
+              <p class="try">Try it: <button type="button" data-set="big:1">16px instead</button></p>
+            </div>
+            <div class="card">
+              <h3>Actions</h3>
+              <ul>
+                <li>
+                  The primary action is a secondary button from the design system: clear and lightweight.
+                </li>
+                <li>Secondary actions use icons for faster recognition, at most two in the row.</li>
+                <li>
+                  The rest sit in the action menu, which prevents clutter in a dense table and lets agents
+                  scan the key metrics first.
+                </li>
+              </ul>
+              <p class="try">
+                Try it: <button type="button" data-set="icons:0">no icon actions</button>, then open the menu
+              </p>
+            </div>
+            <div class="card">
+              <h3>Row states</h3>
+              <ul>
+                <li>Hover follows the design system's hover styles, to align with the branding.</li>
+                <li>Selected is a subtle background change with the checkbox checked.</li>
+                <li>
+                  Updating keeps the row in place and tells the agent the change is on its way. No need to
+                  refresh.
+                </li>
+                <li>Only rows are interactive. The header has no hover or selected state.</li>
+              </ul>
+              <p class="try">Try it: <button type="button" data-set="state:updating">updating row</button></p>
+            </div>
+            <div class="card">
+              <h3>Header, sorting, layout</h3>
+              <ul>
+                <li>Clear, left-aligned column titles, with sort indicators where sorting applies.</li>
+                <li>Sorting follows the column: recency for dates, numerical order for metrics.</li>
+                <li>Pagination, margins and the grid follow the design system.</li>
+                <li class="no">No zebra striping: it adds visual noise and complicates focus states.</li>
+              </ul>
+              <p class="try">Try it: <button type="button" data-set="zebra:1">zebra striping</button></p>
+            </div>
+          </div>
+          <div class="card anat">
+            <h3>Anatomy of a row</h3>
+            <ol>
+              <li>
+                <div>Checkbox <span>48px cell</span></div>
+              </li>
+              <li>
+                <div>Image <span>96 × 72, radius 8</span></div>
+              </li>
+              <li>
+                <div>Property information <span>address, features, helper line</span></div>
+              </li>
+              <li>
+                <div>Days live <span>text cell, 140px</span></div>
+              </li>
+              <li>
+                <div>Leads <span>performance with trend, 140px</span></div>
+              </li>
+              <li>
+                <div>Views <span>performance with trend, 140px</span></div>
+              </li>
+              <li>
+                <div>Published <span>toggle with status, 120px</span></div>
+              </li>
+              <li>
+                <div>Primary action <span>outline button, 32px high</span></div>
+              </li>
+              <li>
+                <div>Icon buttons <span>secondary actions, max two</span></div>
+              </li>
+              <li>
+                <div>Action menu <span>the remaining actions</span></div>
+              </li>
+            </ol>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        Designed at AVIV Group for the agent portfolio. Rebuilt here from the Figma component for my
+        portfolio. <a href="aviv-case-study.html#c6">Back to the case study</a>
+      </footer>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

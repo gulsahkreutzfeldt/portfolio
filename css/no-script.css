@@ -1,0 +1,39 @@
+/* Homepage without JavaScript: everything is visible and nothing waits for an animation. */
+
+.unfold {
+  grid-template-rows: 1fr;
+}
+
+.unfold-inner {
+  visibility: visible;
+  opacity: 1;
+}
+
+.stop-panel[hidden] {
+  display: grid;
+  margin-bottom: 24px;
+}
+
+[data-reveal] {
+  opacity: 1;
+  transform: none;
+}
+
+.block h2::before {
+  transform: none;
+}
+
+.habits::before,
+.habit::after {
+  transform: none;
+}
+
+.journey.pre .track-line,
+.journey.pre .stop .dot {
+  transform: none;
+}
+
+.kw {
+  background-size: 100% 100%;
+  color: var(--on-accent);
+}

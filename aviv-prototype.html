@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1512" />
+    <meta name="robots" content="noindex" />
+    <title>Prototyp: Meine Anzeigen (illustrativ)</title>
+    <link rel="stylesheet" href="css/fonts.css" />
+    <link rel="stylesheet" href="css/prototype.css" />
+    <script src="js/prototype-data.js" defer></script>
+    <script src="js/prototype.js" defer></script>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <header class="nav">
+      <img src="images/aviv-proto/d2/nav-logo.svg" width="134" height="30" alt="immowelt" />
+      <nav class="nav-entries" aria-label="Hauptnavigation">
+        <span>Startseite</span>
+        <span class="on">Anzeigen</span>
+        <span>
+          Leads
+          <b class="nav-badge" aria-label="3 neue">3</b>
+        </span>
+        <span>Einblicke</span>
+        <span>Meine Agentur</span>
+        <span>Meine Produkte</span>
+      </nav>
+      <div class="nav-right">
+        <span>
+          <img class="i24" src="images/aviv-proto/d2/comment-dots.svg" alt="" />
+        </span>
+        <span>
+          <img class="i24" src="images/aviv-proto/d2/bell.svg" alt="" />
+        </span>
+        <span class="avatar">
+          <i>
+            <img src="images/aviv-proto/d2/avatar.webp" width="32" height="32" alt="" />
+          </i>
+        </span>
+      </div>
+    </header>
+
+    <!-- Portfolio list -->
+    <main class="screen" id="list">
+      <div class="page">
+        <section class="ph">
+          <div class="crumbs">
+            <span class="link" aria-current="page">Anzeigen</span>
+          </div>
+          <div class="ph-title">
+            <h1>Meine Anzeigen</h1>
+            <div class="ph-actions">
+              <button class="btn primary" data-na>
+                <img class="i20" src="images/aviv-proto/plus.svg?v=2" alt="" />
+                Anzeige aufgeben
+              </button>
+              <button class="btn outline" data-na>
+                <img class="i20" src="images/aviv-proto/download.svg" alt="" />
+                Bericht herunterladen
+              </button>
+            </div>
+          </div>
+          <div class="divider"></div>
+        </section>
+
+        <section class="filters">
+          <div class="fbar">
+            <button class="chip-f bold" data-na>
+              Zu verkaufen
+              <img class="i20" src="images/aviv-proto/caret-down.svg" alt="" />
+            </button>
+            <label class="search">
+              <img class="i20" src="images/aviv-proto/search.svg" alt="" />
+              <input
+                id="q"
+                type="search"
+                placeholder="Adresse oder Referenznummer suchen"
+                aria-label="Adresse oder Referenznummer suchen"
+              />
+            </label>
+            <button class="chip-f" id="statusBtn" aria-haspopup="true" aria-expanded="false">Status</button>
+            <button class="chip-f" data-na>Immobilienart</button>
+            <button class="chip-f" data-na>Preis</button>
+            <button class="chip-f bold" data-na>
+              <img class="i20" src="images/aviv-proto/filter-sliders.svg" alt="" />
+              Weitere Filter
+            </button>
+          </div>
+          <div class="quota" id="quota">
+            <div class="quota-items">
+              <div class="quota-title">
+                <img class="i24" src="images/aviv-proto/power-quota.svg?v=2" alt="" />
+                Kontingent
+              </div>
+              <div class="quota-boosts">
+                <div>
+                  <span class="qicon">
+                    <img class="i12" src="images/aviv-proto/double-chevron-up-sm.svg" alt="" />
+                  </span>
+                  Top Immo Ranking <b id="qTir"></b>
+                </div>
+                <div>
+                  <span class="qicon">
+                    <img class="i12" src="images/aviv-proto/double-chevron-up-sm.svg" alt="" />
+                  </span>
+                  Immo booster <b>0/2 verfügbar</b>
+                </div>
+                <div>
+                  <span class="qicon">
+                    <img class="i12" src="images/aviv-proto/double-chevron-up-sm.svg" alt="" />
+                  </span>
+                  Objektpush <b id="qPush"></b>
+                </div>
+              </div>
+            </div>
+            <button
+              class="quota-toggle"
+              id="quotaToggle"
+              aria-expanded="true"
+              aria-label="Kontingent ein- oder ausklappen"
+            >
+              <img class="i24" src="images/aviv-proto/chevron-down.svg" alt="" />
+            </button>
+          </div>
+        </section>
+
+        <section class="table-wrap">
+          <div class="table" role="table" aria-label="Meine Anzeigen">
+            <div class="thead" role="row">
+              <div class="th c-cb">
+                <label class="cb"
+                  ><input type="checkbox" id="all" aria-label="Alle auswählen" /><i></i
+                ></label>
+              </div>
+              <div class="th c-prop">
+                <span id="propCount">Objekte&nbsp;&nbsp;(37)</span>
+                <img class="i16" src="images/aviv-proto/bars-sort.svg" alt="" />
+              </div>
+              <div class="th c-sv sortable" data-sort="searchViews" role="columnheader" tabindex="0">
+                <span>Suchansichten</span>
+                <img class="i16 sorti" src="images/aviv-proto/sort-down.svg" alt="" />
+              </div>
+              <div class="th c-au sortable" data-sort="views" role="columnheader" tabindex="0">
+                <span>Aufrufe</span>
+                <img class="i16 sorti" src="images/aviv-proto/sort-down.svg" alt="" />
+              </div>
+              <div class="th c-req sortable" data-sort="enquiries" role="columnheader" tabindex="0">
+                <span>Anfragen</span>
+                <img class="i16 sorti" src="images/aviv-proto/sort-down.svg" alt="" />
+              </div>
+            </div>
+            <div id="rows"></div>
+          </div>
+          <div class="tfoot">
+            <span id="showing"></span>
+            <div class="more" id="more" hidden><i aria-hidden="true"></i>Weitere Anzeigen werden geladen</div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Action bar for selected listings -->
+      <div class="mab" id="mab" hidden>
+        <div class="desc">
+          <button class="x" id="mabClose" aria-label="Auswahl aufheben">
+            <img class="i24" src="images/aviv-proto/close-bar.svg" alt="" />
+          </button>
+          <span> <span id="mabCount">2</span>&nbsp;&nbsp;Anzeigen ausgewählt </span>
+        </div>
+        <div class="vdiv"></div>
+        <div class="acts">
+          <button data-na>
+            <img class="i24" src="images/aviv-proto/eye-slash.svg" alt="" />
+            <span>Deaktivieren</span>
+          </button>
+          <button data-na>
+            <img class="i24" src="images/aviv-proto/download-inverted.svg" alt="" />
+            <span>Exposé</span>
+          </button>
+          <button data-na>
+            <img class="i24" src="images/aviv-proto/trash-inverted.svg" alt="" />
+            <span>Löschen</span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Listing detail -->
+    <main class="screen" id="detail" hidden>
+      <section class="dh">
+        <div class="crumbs">
+          <button data-go="list">Anzeigen</button>
+          <img class="i16" src="images/aviv-proto/chevron-right.svg" alt="" />
+          <span class="link" id="dCrumb" aria-current="page"></span>
+        </div>
+        <div class="dtitle">
+          <h1 id="dTitle"></h1>
+          <div class="cta">
+            <button class="btn primary" id="dBoost">
+              <img class="i24" src="images/aviv-proto/power.svg" alt="" />
+              Aufwerten
+            </button>
+            <button class="btn ghost" data-na>
+              <img class="i20" src="images/aviv-proto/d2/pen.svg" alt="" />
+              Bearbeiten
+            </button>
+            <button class="btn icon" id="dMore" aria-label="Weitere Aktionen">
+              <img class="i24" src="images/aviv-proto/ellipsis-vertical.svg" alt="" />
+            </button>
+          </div>
+        </div>
+        <div class="divider"></div>
+      </section>
+
+      <div class="dbody">
+        <div class="dmain">
+          <section class="dinfo">
+            <img class="dthumb" id="dImg" alt="" />
+            <div class="dfacts">
+              <div class="info-top">
+                <div class="info-tags" id="dTags"></div>
+                <div class="price" id="dPrice"></div>
+                <div class="feat" id="dFeat"></div>
+                <div class="helper" id="dRef"></div>
+              </div>
+              <div class="boosts" id="dBoosts"></div>
+            </div>
+          </section>
+
+          <section class="stats">
+            <div class="stats-head">
+              <div>
+                <h2>Statistiken</h2>
+              </div>
+              <div class="stats-acts">
+                <button class="btn ghost" id="dateBtn" aria-haspopup="true">
+                  <span id="dateLbl">Letzte 30 Tage</span>
+                  <img class="i24" src="images/aviv-proto/d2/filter-sliders.svg" alt="" />
+                </button>
+                <button class="btn outline" data-na>
+                  <img class="i24" src="images/aviv-proto/d2/download.svg" alt="" />
+                  Bericht herunterladen
+                </button>
+              </div>
+            </div>
+            <div class="kpis" id="dKpis"></div>
+          </section>
+
+          <section class="chartc">
+            <div class="ch-head">
+              <div>
+                <h3>Leistungsverlauf</h3>
+              </div>
+              <button class="period" id="periodBtn" aria-haspopup="true">
+                <span id="periodLbl">Wöchentlich</span>
+                <img class="i24" src="images/aviv-proto/d2/chevron-down.svg" alt="" />
+              </button>
+            </div>
+            <div class="chips" id="chips" role="tablist">
+              <button class="chip on" data-set="enquiries" role="tab" aria-selected="true">
+                <img class="i20" src="images/aviv-proto/d2/chip-comment.svg?v=2" alt="" />
+                Kontakte
+              </button>
+              <button class="chip" data-set="views" role="tab" aria-selected="false">
+                <img class="i20" src="images/aviv-proto/d2/chip-eye.svg" alt="" />
+                Exposéaufrufe
+              </button>
+              <button class="chip" data-set="searchViews" role="tab" aria-selected="false">
+                <img class="i20" src="images/aviv-proto/d2/chip-search.svg" alt="" />
+                Suchanzeigen
+              </button>
+              <button class="chip" data-set="favorites" role="tab" aria-selected="false">
+                <img class="i20" src="images/aviv-proto/d2/chip-heart.svg" alt="" />
+                Favoriten
+              </button>
+            </div>
+            <div class="chart-wrap">
+              <div class="chart" id="chart"></div>
+              <div class="ctip" id="ctip"></div>
+              <div class="legend" id="legend"></div>
+            </div>
+            <div class="dbanner">
+              <div class="ill"><img src="images/aviv-proto/d2/banner-ill.svg" width="72" alt="" /></div>
+              <div>
+                <h4>Die Gesamtzahl der E-Mail-Anfragen ist seit letzter Woche um 5 % gesunken</h4>
+                <p>
+                  Hier sind einige praktische Schritte, die Sie unternehmen können, um die Leistung schnell zu
+                  verbessern
+                </p>
+                <button class="btn outline" id="toRecs">Empfehlungen entdecken</button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <aside class="recs" id="recs" aria-label="Empfehlungen">
+          <div class="recs-body">
+            <div class="rec-head">
+              <p class="age-lab" id="rAgeLab">Alter der Anzeige</p>
+              <div class="rec-title">
+                <h3 id="rDay"></h3>
+                <span id="rIco"></span>
+                <small id="rSince"></small>
+              </div>
+              <div class="life" id="rLife"></div>
+              <p id="rText"></p>
+            </div>
+            <div class="recs-sec">
+              <h3>Empfehlungen</h3>
+              <div class="rec-list" id="recList"></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <section class="del">
+        <p>Brauchen Sie dieses Angebot nicht mehr?</p>
+        <div class="row-btns">
+          <button class="btn outline" data-na>Als verkauft markieren</button>
+          <button class="btn outline" data-na>
+            <img class="i24" src="images/aviv-proto/trash.svg" alt="" />
+            Anzeige löschen
+          </button>
+        </div>
+      </section>
+
+      <footer class="foot">
+        <div class="foot-cols">
+          <div>
+            <span>Hilfe &amp; Kontakt</span>
+            <span>AGB</span>
+            <span>Impressum</span>
+          </div>
+          <div>
+            <span>Über uns</span>
+            <span>Presse</span>
+            <span>Newsletter</span>
+            <span>Jobs</span>
+          </div>
+          <div>
+            <span>Immobilien-Software</span>
+            <span>Werben auf immowelt.de</span>
+            <span>Verträge kündigen</span>
+          </div>
+        </div>
+        <div class="foot-bottom">
+          <span>Cookie Einstellungen</span>
+          <span>Datenschutz</span>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Boost dialog -->
+    <div class="scrim" id="scrim" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+        <div class="m-top">
+          <button class="m-close" id="mX" aria-label="Schließen">
+            <img class="i24" src="images/aviv-proto/close.svg" alt="" />
+          </button>
+          <h2 id="mTitle">Anzeige aufwerten</h2>
+        </div>
+        <div class="m-body">
+          <p class="m-sub">
+            Wählen Sie einen Boost aus der Liste, um die Sichtbarkeit Ihres Inserats zu erhöhen.
+          </p>
+          <div class="cards" id="cards"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Messages -->
+    <div class="snack" id="snack" hidden role="status" aria-live="polite">
+      <p id="snackText"></p>
+      <button class="undo" id="undo">Rückgängig</button>
+      <button class="x" id="snackX" aria-label="Schließen">
+        <img class="i24" src="images/aviv-proto/close-inverted.svg" alt="" />
+      </button>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="proto">
+      Prototyp · illustrative Daten · Klicken Sie irgendwo, um zu sehen, was klickbar ist
+      <button id="reset">Zurücksetzen</button>
+    </div>
+  </body>
+</html>
