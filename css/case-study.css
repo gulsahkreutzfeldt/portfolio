@@ -2826,6 +2826,10 @@ svg.road .s-bound {
   color: var(--ink-muted);
 }
 
+.bet-conf {
+  margin: 16px 0 0;
+}
+
 .bet-fig {
   margin: 0;
 }

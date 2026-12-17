@@ -516,9 +516,9 @@ function initSystemMap() {
 
 /** Illustrative shares, not AVIV data. */
 const LEADS_PER_PORTAL = [
-  { name: 'ImmoScout24', percent: 58, color: '#4472c4' },
-  { name: 'Kleinanzeigen', percent: 26, color: '#ed7d31' },
-  { name: 'Immowelt', percent: 16, color: '#a5a5a5', isHighlighted: true },
+  { name: 'Portal A', percent: 58, color: '#4472c4' },
+  { name: 'Portal B', percent: 26, color: '#ed7d31' },
+  { name: 'Our portal', percent: 16, color: '#a5a5a5', isHighlighted: true },
 ];
 
 function initDonut() {
