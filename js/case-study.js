@@ -832,6 +832,7 @@ function initHoverLift(image) {
 /** Readers click inside the prototype, but the mouse wheel always scrolls the case study. */
 function initPrototypeFrame() {
   const frame = document.querySelector('.proto-frame');
+  if (!frame) return;
 
   const passScrollToPage = () => {
     const prototype = frame.contentDocument;
@@ -858,6 +859,7 @@ function initPrototypeFrame() {
 
 function initSetupPanel() {
   const button = document.querySelector('.setup-btn');
+  if (!button) return;
   const panel = document.getElementById(button.getAttribute('aria-controls'));
 
   button.addEventListener('click', () => {

@@ -1753,100 +1753,91 @@
                     height="720"
                     loading="lazy"
                   />
-                  <p class="proto-note">
-                    <b>Prototype available on request</b>
-                    <span>Kept private for confidentiality. I am happy to show it in a call.</span>
-                    <a class="kbtn pri" href="mailto:ggulsahkoc@gmail.com?subject=AVIV%20prototype%20walkthrough">Ask for a walkthrough</a>
-                  </p>
+                  <div class="proto-body">
+                    <p class="proto-note">
+                      <b>Prototype available on request</b>
+                      <span>Kept private for confidentiality. I am happy to show it in a call.</span>
+                      <a class="kbtn pri" href="mailto:ggulsahkoc@gmail.com?subject=AVIV%20prototype%20walkthrough">Ask for a walkthrough</a>
+                    </p>
+                    <div class="setup open" id="setup">
+                      <div class="setup-in">
+                        <p class="setup-k">How the prototype was made</p>
+                        <ol class="setup-flow">
+                          <li>
+                            <b>Figma</b>
+                            <span>My final designs: frames, components and tokens, in one file.</span>
+                          </li>
+                          <li>
+                            <b>Figma MCP</b>
+                            <span>
+                              Connects the file to Claude Code, so it reads frames, specs and assets directly
+                              instead of from screenshots.
+                            </span>
+                          </li>
+                          <li>
+                            <b>Claude Code</b>
+                            <span>
+                              Builds the screens as one self-contained HTML file, with the interactions and
+                              generated listing data.
+                            </span>
+                          </li>
+                          <li>
+                            <b>My review</b>
+                            <span>
+                              I click through every screen, then set the next rule or fix in plain language. The
+                              loop repeats until it behaves like the product.
+                            </span>
+                          </li>
+                        </ol>
+                        <div
+                          class="setup-split"
+                          role="img"
+                          aria-label="7 parts came from Figma frames, 11 were added in Claude Code"
+                        >
+                          <i style="flex: 7"></i>
+                          <i style="flex: 11"></i>
+                        </div>
+                        <div class="setup-cols">
+                          <div>
+                            <p class="setup-n"><b>7</b> frames from Figma, read through MCP</p>
+                            <ul>
+                              <li>Portfolio list</li>
+                              <li>Action menu</li>
+                              <li>Boost modal</li>
+                              <li>Snackbar with Undo</li>
+                              <li>Listing detail</li>
+                              <li>Navigation</li>
+                              <li>Recommendations panel</li>
+                            </ul>
+                          </div>
+                          <div>
+                            <p class="setup-n">
+                              <b>11</b> states and interactions added in Claude Code, not in the Figma file
+                            </p>
+                            <ul>
+                              <li>Leads breakdown per listing, with missed calls first</li>
+                              <li>At-risk badge after 14 days with fewer than 10 leads</li>
+                              <li>Listing life bar up to the average day of sale</li>
+                              <li>7-day trends, shown from day 14</li>
+                              <li>Daily, weekly and monthly chart views</li>
+                              <li>Status and date menus</li>
+                              <li>37 listings that load as you scroll</li>
+                              <li>Running boost button that opens the boost settings</li>
+                              <li>Leads shortcut in every row</li>
+                              <li>German copy on every screen</li>
+                              <li>Reset button to start the flow again</li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
               <figcaption class="proto-cap">
                 <span class="ai-chip">Made with Claude Code and Figma MCP</span>
-                <button type="button" class="setup-btn" aria-expanded="false" aria-controls="setup">
-                  See the setup<svg viewBox="0 0 16 16" aria-hidden="true">
-                    <path
-                      d="M4 6l4 4 4-4"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.6"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                </button>
               </figcaption>
-              <div class="setup" id="setup">
-                <div class="setup-in">
-                  <p class="setup-k">How the prototype was made</p>
-                  <ol class="setup-flow">
-                    <li>
-                      <b>Figma</b>
-                      <span>My final designs: frames, components and tokens, in one file.</span>
-                    </li>
-                    <li>
-                      <b>Figma MCP</b>
-                      <span>
-                        Connects the file to Claude Code, so it reads frames, specs and assets directly
-                        instead of from screenshots.
-                      </span>
-                    </li>
-                    <li>
-                      <b>Claude Code</b>
-                      <span>
-                        Builds the screens as one self-contained HTML file, with the interactions and
-                        generated listing data.
-                      </span>
-                    </li>
-                    <li>
-                      <b>My review</b>
-                      <span>
-                        I click through every screen, then set the next rule or fix in plain language. The
-                        loop repeats until it behaves like the product.
-                      </span>
-                    </li>
-                  </ol>
-                  <div
-                    class="setup-split"
-                    role="img"
-                    aria-label="7 parts came from Figma frames, 11 were added in Claude Code"
-                  >
-                    <i style="flex: 7"></i>
-                    <i style="flex: 11"></i>
-                  </div>
-                  <div class="setup-cols">
-                    <div>
-                      <p class="setup-n"><b>7</b> frames from Figma, read through MCP</p>
-                      <ul>
-                        <li>Portfolio list</li>
-                        <li>Action menu</li>
-                        <li>Boost modal</li>
-                        <li>Snackbar with Undo</li>
-                        <li>Listing detail</li>
-                        <li>Navigation</li>
-                        <li>Recommendations panel</li>
-                      </ul>
-                    </div>
-                    <div>
-                      <p class="setup-n">
-                        <b>11</b> states and interactions added in Claude Code, not in the Figma file
-                      </p>
-                      <ul>
-                        <li>Leads breakdown per listing, with missed calls first</li>
-                        <li>At-risk badge after 14 days with fewer than 10 leads</li>
-                        <li>Listing life bar up to the average day of sale</li>
-                        <li>7-day trends, shown from day 14</li>
-                        <li>Daily, weekly and monthly chart views</li>
-                        <li>Status and date menus</li>
-                        <li>37 listings that load as you scroll</li>
-                        <li>Running boost button that opens the boost settings</li>
-                        <li>Leads shortcut in every row</li>
-                        <li>German copy on every screen</li>
-                        <li>Reset button to start the flow again</li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              </div>
+
             </figure>
           </section>
 
