@@ -333,9 +333,9 @@ const SYSTEM_NODES = [
     label: '',
     isCenter: true,
     icon: '<path class="gl" d="M-13,3 L0,-10 L13,3 M-9,0 V12 H9 V0"/>',
-    kicker: 'Where the roadmap looked',
+    kicker: 'Where the starting view looked',
     title: 'The listing',
-    text: 'The roadmap drew the boundary around a single listing and its statistics. The product only spoke one listing at a time.',
+    text: 'The starting view focused on a single listing and its statistics. The product only spoke one listing at a time.',
   },
   {
     id: 'portfolio',
@@ -449,7 +449,7 @@ function initSystemMap() {
   svg.innerHTML = `
     ${SYSTEM_LINKS.map(systemLinkSVG).join('')}
     <circle class="s-bound" cx="380" cy="260" r="78"/>
-    <text class="s-bound-t" x="380" y="362">The roadmap's boundary</text>
+    <text class="s-bound-t" x="380" y="362">The starting boundary</text>
     ${SYSTEM_NODES.map(systemNodeSVG).join('')}`;
 
   const nodes = svg.querySelectorAll('.s-node');
@@ -516,9 +516,9 @@ function initSystemMap() {
 
 /** Illustrative shares, not AVIV data. */
 const LEADS_PER_PORTAL = [
-  { name: 'ImmoScout24', percent: 58, color: '#4472c4' },
-  { name: 'Kleinanzeigen', percent: 26, color: '#ed7d31' },
-  { name: 'Immowelt', percent: 16, color: '#a5a5a5', isHighlighted: true },
+  { name: 'Portal A', percent: 58, color: '#4472c4' },
+  { name: 'Portal B', percent: 26, color: '#ed7d31' },
+  { name: 'Our portal', percent: 16, color: '#a5a5a5', isHighlighted: true },
 ];
 
 function initDonut() {
@@ -832,6 +832,7 @@ function initHoverLift(image) {
 /** Readers click inside the prototype, but the mouse wheel always scrolls the case study. */
 function initPrototypeFrame() {
   const frame = document.querySelector('.proto-frame');
+  if (!frame) return;
 
   const passScrollToPage = () => {
     const prototype = frame.contentDocument;
@@ -858,6 +859,7 @@ function initPrototypeFrame() {
 
 function initSetupPanel() {
   const button = document.querySelector('.setup-btn');
+  if (!button) return;
   const panel = document.getElementById(button.getAttribute('aria-controls'));
 
   button.addEventListener('click', () => {
