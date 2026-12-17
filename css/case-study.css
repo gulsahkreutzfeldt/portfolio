@@ -1078,6 +1078,79 @@ figcaption .ai-chip {
   }
 }
 
+.show-float {
+  position: absolute;
+  z-index: 5;
+  margin: 0;
+  animation: floatIn calc(800ms * var(--t, 1)) var(--ease, ease) both;
+}
+
+.show-float img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+  border-radius: clamp(8px, 1vw, 14px);
+  box-shadow:
+    0 0 0 1px rgba(20, 20, 20, 0.06),
+    0 2px 4px rgba(20, 20, 20, 0.06),
+    0 28px 56px -18px rgba(20, 20, 20, 0.35);
+}
+
+.sf-k {
+  position: absolute;
+  top: 0;
+  left: clamp(10px, 1.4vw, 18px);
+  translate: 0 -55%;
+  z-index: 1;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #ffd400;
+  color: #111;
+  font-size: clamp(0.65rem, 0.9vw, 0.8rem);
+  font-weight: 600;
+}
+
+.show-float.read {
+  left: 0;
+  top: 56%;
+  width: 28%;
+  animation-delay: 650ms;
+}
+
+.show-float.tri {
+  left: 50%;
+  top: 38%;
+  width: 58%;
+  margin-left: -31%;
+  animation-delay: 500ms;
+}
+
+.show-float.dec {
+  right: 0;
+  top: 10%;
+  width: 21%;
+  animation-delay: 800ms;
+}
+
+@keyframes floatIn {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .show-float {
+    animation: none;
+  }
+}
+
 .show-legend {
   list-style: none;
   margin: clamp(20px, 3vw, 32px) auto 0;
@@ -1112,6 +1185,19 @@ figcaption .ai-chip {
     left: auto;
     transform: none;
     width: 100%;
+  }
+
+  .show-float.read,
+  .show-float.dec {
+    display: none;
+  }
+
+  .show-float.tri {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    margin: -24px 0 0;
   }
 
   .show-legend {
