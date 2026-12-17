@@ -4229,7 +4229,7 @@ svg.road .s-bound {
   gap: 20px;
   margin: 40px 0 8px;
   padding: 20px 24px;
-  background: transparent;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 16px;
 }
