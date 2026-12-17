@@ -333,9 +333,9 @@ const SYSTEM_NODES = [
     label: '',
     isCenter: true,
     icon: '<path class="gl" d="M-13,3 L0,-10 L13,3 M-9,0 V12 H9 V0"/>',
-    kicker: 'Where the roadmap looked',
+    kicker: 'Where the starting view looked',
     title: 'The listing',
-    text: 'The roadmap drew the boundary around a single listing and its statistics. The product only spoke one listing at a time.',
+    text: 'The starting view focused on a single listing and its statistics. The product only spoke one listing at a time.',
   },
   {
     id: 'portfolio',
@@ -449,7 +449,7 @@ function initSystemMap() {
   svg.innerHTML = `
     ${SYSTEM_LINKS.map(systemLinkSVG).join('')}
     <circle class="s-bound" cx="380" cy="260" r="78"/>
-    <text class="s-bound-t" x="380" y="362">The roadmap's boundary</text>
+    <text class="s-bound-t" x="380" y="362">The starting boundary</text>
     ${SYSTEM_NODES.map(systemNodeSVG).join('')}`;
 
   const nodes = svg.querySelectorAll('.s-node');
