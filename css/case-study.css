@@ -4482,6 +4482,57 @@ svg.road .s-bound {
   background: #fff;
 }
 
+.proto-lock {
+  position: relative;
+  border-radius: 0 0 18px 18px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.proto-lock img {
+  display: block;
+  width: 100%;
+  height: auto;
+  opacity: 0.85;
+}
+
+.proto-note {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px;
+  text-align: center;
+  color: #111;
+}
+
+.proto-note b {
+  font-size: clamp(20px, 2.4vw, 28px);
+}
+
+.proto-note .kbtn {
+  margin-top: 8px;
+}
+
+@media (max-width: 600px) {
+  .proto-note {
+    padding: 12px;
+    gap: 4px;
+  }
+
+  .proto-note b {
+    font-size: 17px;
+  }
+
+  .proto-note span {
+    display: none;
+  }
+}
+
 .proto-cap {
   display: flex;
   flex-wrap: wrap;
