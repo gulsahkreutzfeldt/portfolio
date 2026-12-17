@@ -1009,3 +1009,19 @@ initImageViewer(); // after initAnnotations, so the lines can follow a lifted sc
 initPrototypeFrame();
 initSetupPanel();
 initReadingCursor();
+
+/* Go back: return to the previous page when it was this site, else open the work section. */
+document.querySelectorAll('.js-back').forEach((link) => {
+  link.addEventListener('click', (event) => {
+    let sameSite = false;
+    try {
+      sameSite = document.referrer && new URL(document.referrer).host === location.host;
+    } catch {
+      sameSite = false;
+    }
+    if (sameSite && history.length > 1) {
+      event.preventDefault();
+      history.back();
+    }
+  });
+});
