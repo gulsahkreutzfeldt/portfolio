@@ -10,7 +10,6 @@ Plain HTML, CSS and JavaScript. No framework, no build step, no cookies and no t
 | ---------------------- | -------------------------------------------------------------------------- |
 | `index.html`           | Homepage                                                                   |
 | `aviv-case-study.html` | Case study: portfolio management for real estate agents at AVIV Group      |
-| `aviv-prototype.html`  | Clickable prototype from the case study, in German, with illustrative data |
 | `table-component.html` | Table component documentation with a playground                            |
 | `datenschutz.html`     | Privacy policy, in German                                                  |
 
