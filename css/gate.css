@@ -1,0 +1,429 @@
+/*
+ * Password gate for case studies. Pairs with js/gate.js and scripts/gate-template.html.
+ *
+ *   1. Tokens
+ *   2. Card and lock
+ *   3. Field, peek and unlock button
+ *   4. Remember checkbox and messages
+ *   5. States: busy, wrong, open, nudged
+ *   6. Locked chapters in the side navigation
+ *   7. Content arriving
+ */
+
+/* ---------- 1. Tokens ---------- */
+
+.gate {
+  --pink: #f7c5cc;
+  --pink-wash: #fdf0f2;
+  --pink-ink: #141414;
+  --gate-ink: var(--ink, #0f1111);
+  --gate-surface: var(--surface, #fff);
+  --gate-ease: var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));
+  --gate-t: var(--t, 1);
+}
+
+:root[data-theme='dark'] .gate {
+  --pink: #f0b3bd;
+  --pink-wash: #3a2328;
+}
+
+/* ---------- 2. Card and lock ---------- */
+
+.gate-card {
+  grid-column: 1 / -1;
+  max-width: 640px;
+  padding: clamp(28px, 5vw, 48px);
+  border: 1.5px solid var(--gate-ink);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 1px 1px, var(--dots, #dcdcdc) 1px, transparent 0) 0 0 / 14px 14px,
+    var(--gate-surface);
+  box-shadow: 0 5px 0 var(--gate-ink);
+}
+
+.gate-lock {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 22px;
+  border: 1.5px solid var(--gate-ink);
+  border-radius: 16px;
+  background: var(--pink);
+  box-shadow: 0 3px 0 var(--gate-ink);
+}
+
+.gate-lock svg {
+  width: 36px;
+  height: 36px;
+  fill: none;
+  stroke: var(--pink-ink);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+
+.gate-lock circle {
+  fill: var(--pink-ink);
+  stroke: none;
+}
+
+.gate-shackle {
+  transform-origin: 33px 22px;
+  transition: transform calc(380ms * var(--gate-t)) var(--gate-ease);
+}
+
+.gate-card:hover .gate-shackle,
+.gate-card:focus-within .gate-shackle {
+  transform: translateY(-2px);
+}
+
+.gate-kicker {
+  margin: 0 0 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted, #5f5f5f);
+}
+
+.gate h2 {
+  margin: 0 0 12px;
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.gate-lede {
+  margin: 0 0 28px;
+  color: var(--ink-muted, #5f5f5f);
+  line-height: 1.55;
+}
+
+/* ---------- 3. Field, peek and unlock button ---------- */
+
+.gate-label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.gate-row {
+  display: flex;
+  gap: 12px;
+}
+
+.gate-field {
+  position: relative;
+  flex: 1;
+}
+
+.gate-field input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 52px 10px 14px;
+  border: 1.5px solid var(--gate-ink);
+  border-radius: 10px;
+  background: var(--gate-surface);
+  color: var(--gate-ink);
+  font: inherit;
+  font-size: 1rem;
+  transition: box-shadow calc(140ms * var(--gate-t)) var(--gate-ease);
+}
+
+.gate-field input:hover {
+  box-shadow: 0 0 0 3px var(--pink-wash);
+}
+
+.gate-field input:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--pink);
+}
+
+.gate-peek {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--gate-ink);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: background-color calc(140ms * var(--gate-t));
+}
+
+.gate-peek:hover {
+  background: var(--pink-wash);
+}
+
+.gate-peek:active,
+.gate-peek[aria-pressed='true'] {
+  background: var(--pink);
+  color: var(--pink-ink);
+}
+
+.gate-peek:focus-visible {
+  outline: 2px solid var(--gate-ink);
+  outline-offset: 1px;
+}
+
+.gate-peek svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.gate-peek[aria-pressed='true'] .gate-peek-slash {
+  display: none;
+}
+
+.gate-go {
+  position: relative;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 1.5px solid var(--gate-ink);
+  border-radius: 10px;
+  background: var(--pink);
+  color: var(--pink-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--gate-ink);
+  transition:
+    transform calc(140ms * var(--gate-t)) var(--gate-ease),
+    box-shadow calc(140ms * var(--gate-t)) var(--gate-ease),
+    filter calc(140ms * var(--gate-t));
+}
+
+.gate-go:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 var(--gate-ink);
+  filter: brightness(1.03) saturate(1.1);
+}
+
+.gate-go:active,
+.gate.is-busy .gate-go {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 var(--gate-ink);
+  transition-duration: calc(60ms * var(--gate-t));
+}
+
+.gate-go:focus-visible {
+  outline: 2px solid var(--gate-ink);
+  outline-offset: 3px;
+}
+
+.gate-go:disabled {
+  cursor: progress;
+}
+
+.gate-go-busy,
+.gate.is-busy .gate-go-idle {
+  display: none;
+}
+
+.gate.is-busy .gate-go-busy {
+  display: inline;
+}
+
+.gate.is-busy .gate-go-busy::after {
+  content: '';
+  display: inline-block;
+  width: 1.2em;
+  text-align: left;
+  animation: gate-dots calc(900ms * var(--gate-t)) steps(4) infinite;
+}
+
+@keyframes gate-dots {
+  0% { content: ''; }
+  25% { content: '.'; }
+  50% { content: '..'; }
+  75% { content: '...'; }
+}
+
+/* ---------- 4. Remember checkbox and messages ---------- */
+
+.gate-remember {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  font-size: 0.92rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.gate-remember input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.gate-box {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--gate-ink);
+  border-radius: 6px;
+  background: var(--gate-surface);
+  box-shadow: 0 2px 0 var(--gate-ink);
+  transition:
+    transform calc(120ms * var(--gate-t)) var(--gate-ease),
+    box-shadow calc(120ms * var(--gate-t)) var(--gate-ease),
+    background-color calc(120ms * var(--gate-t));
+}
+
+.gate-remember:hover .gate-box {
+  background: var(--pink-wash);
+}
+
+.gate-remember:active .gate-box {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 var(--gate-ink);
+}
+
+.gate-remember input:checked + .gate-box {
+  background: var(--pink);
+}
+
+.gate-remember input:checked + .gate-box::after {
+  content: '';
+  width: 9px;
+  height: 5px;
+  margin-top: -3px;
+  border: solid var(--pink-ink);
+  border-width: 0 0 2px 2px;
+  transform: rotate(-45deg);
+}
+
+.gate-remember input:focus-visible + .gate-box {
+  outline: 2px solid var(--gate-ink);
+  outline-offset: 2px;
+}
+
+.gate-msg {
+  min-height: 1.5em;
+  margin: 14px 0 0;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.gate-msg:empty {
+  margin: 0;
+  min-height: 0;
+}
+
+.gate-msg.is-error {
+  padding: 10px 14px;
+  border-left: 3px solid var(--pink);
+  border-radius: 0 8px 8px 0;
+  background: var(--pink-wash);
+}
+
+.gate-ask .link {
+  background-image: linear-gradient(var(--pink), var(--pink));
+  color: var(--gate-ink);
+}
+
+.gate-ask .link:hover {
+  color: var(--pink-ink);
+}
+
+.gate-ask {
+  margin: 24px 0 0;
+  padding-top: 18px;
+  border-top: 1px dashed var(--line, #e3e3e3);
+  font-size: 0.92rem;
+  color: var(--ink-muted, #5f5f5f);
+}
+
+/* ---------- 5. States: busy, wrong, open, nudged ---------- */
+
+.gate.is-wrong .gate-field {
+  animation: gate-shake calc(360ms * var(--gate-t)) var(--gate-ease);
+}
+
+.gate.is-wrong .gate-field input {
+  box-shadow: 0 0 0 4px var(--pink);
+}
+
+@keyframes gate-shake {
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(2px); }
+}
+
+.gate.is-open .gate-shackle {
+  transform: translateY(-5px) rotate(28deg);
+}
+
+.gate.is-open .gate-card {
+  transition:
+    opacity calc(380ms * var(--gate-t)) calc(120ms * var(--gate-t)),
+    transform calc(380ms * var(--gate-t)) calc(120ms * var(--gate-t)) var(--gate-ease);
+  opacity: 0;
+  transform: translateY(-8px) scale(0.985);
+}
+
+.gate.is-nudged .gate-card {
+  animation: gate-nudge calc(520ms * var(--gate-t)) var(--gate-ease);
+}
+
+@keyframes gate-nudge {
+  30% { box-shadow: 0 5px 0 var(--gate-ink), 0 0 0 8px var(--pink); }
+}
+
+@media (max-width: 520px) {
+  .gate-row {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gate *,
+  .gate-in {
+    animation: none !important;
+  }
+}
+
+/* ---------- 6. Locked chapters in the side navigation ---------- */
+
+.snav li.is-locked a::after {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 11px;
+  margin-left: 6px;
+  vertical-align: -1px;
+  background: currentColor;
+  opacity: 0.55;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 11'%3E%3Cpath d='M2 5V3.5a2.5 2.5 0 0 1 5 0V5h.5A1.5 1.5 0 0 1 9 6.5v3A1.5 1.5 0 0 1 7.5 11h-6A1.5 1.5 0 0 1 0 9.5v-3A1.5 1.5 0 0 1 1.5 5zm1 0h3V3.5a1.5 1.5 0 0 0-3 0z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 11'%3E%3Cpath d='M2 5V3.5a2.5 2.5 0 0 1 5 0V5h.5A1.5 1.5 0 0 1 9 6.5v3A1.5 1.5 0 0 1 7.5 11h-6A1.5 1.5 0 0 1 0 9.5v-3A1.5 1.5 0 0 1 1.5 5zm1 0h3V3.5a1.5 1.5 0 0 0-3 0z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* ---------- 7. Content arriving ---------- */
+
+.gate-in {
+  animation: gate-in calc(560ms * var(--t, 1)) calc(min(var(--i, 0), 3) * 90ms * var(--t, 1)) var(--ease, ease) both;
+}
+
+@keyframes gate-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}

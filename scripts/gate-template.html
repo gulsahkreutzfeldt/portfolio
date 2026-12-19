@@ -1,0 +1,63 @@
+          <!-- Password gate: js/gate.js swaps this section for the decrypted content -->
+          <section class="ch g gate" id="unlock" aria-labelledby="gate-h">
+            <div class="gate-card">
+              <div class="gate-lock" aria-hidden="true">
+                <svg viewBox="0 0 48 48">
+                  <path class="gate-shackle" d="M15 22v-6a9 9 0 0 1 18 0v6" />
+                  <rect x="10" y="21" width="28" height="21" rx="5" />
+                  <circle cx="24" cy="30" r="2.6" />
+                  <path d="M24 32.5v4" />
+                </svg>
+              </div>
+              <p class="gate-kicker">The detailed chapters</p>
+              <h2 id="gate-h">The good part is behind a small door</h2>
+              <p class="gate-lede">
+                This is where the client detail lives, so the rest of the case study is password protected.
+                If I sent you a password, it goes here. If I did not, ask. I answer faster than most
+                design reviews.
+              </p>
+              <form class="gate-form" novalidate>
+                <label class="gate-label" for="gate-pw">Password</label>
+                <div class="gate-row">
+                  <div class="gate-field">
+                    <input
+                      id="gate-pw"
+                      name="password"
+                      type="password"
+                      autocomplete="current-password"
+                      autocapitalize="off"
+                      spellcheck="false"
+                      aria-describedby="gate-msg"
+                      required
+                    />
+                    <button class="gate-peek" type="button" aria-pressed="false" aria-label="Show password">
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" />
+                        <circle cx="12" cy="12" r="3" />
+                        <path class="gate-peek-slash" d="M4 4l16 16" />
+                      </svg>
+                    </button>
+                  </div>
+                  <button class="gate-go" type="submit">
+                    <span class="gate-go-idle">Unlock</span><span class="gate-go-busy">Checking</span>
+                  </button>
+                </div>
+                <label class="gate-remember">
+                  <input type="checkbox" name="remember" />
+                  <span class="gate-box" aria-hidden="true"></span>
+                  Remember on this device
+                </label>
+                <p class="gate-msg" id="gate-msg" role="status" aria-live="polite"></p>
+              </form>
+              <p class="gate-ask">
+                No password yet?
+                <a
+                  class="link"
+                  href="mailto:ggulsahkoc@gmail.com?subject=Password%20for%20your%20case%20study"
+                  >Ask me for one</a
+                >
+              </p>
+              <noscript><p class="gate-msg is-error">Unlocking needs JavaScript. Turn it on and reload.</p></noscript>
+            </div>
+            <script type="application/json" id="gate-payload">{{PAYLOAD}}</script>
+          </section>

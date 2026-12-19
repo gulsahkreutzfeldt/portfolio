@@ -22,6 +22,26 @@ Plain HTML, CSS and JavaScript. No framework, no build step, no cookies and no t
 
 The homepage, case study and privacy policy support dark mode. Animations respect the reduced motion setting.
 
+## Password-protected case studies
+
+Part of a case study can sit behind a password. The protected part is encrypted before it is committed, so the public repository and the live site only hold ciphertext.
+
+- `NAME.src.html`: the readable source of a gated page. Ignored by git, it stays on my computer. Everything between `<!-- GATE:START -->` and `<!-- GATE:END -->` gets encrypted.
+- `private/`: ignored by git. Confidential images go here; the build puts them inside the encrypted part.
+- `scripts/gate.mjs`: the build step. AES-256-GCM, key from PBKDF2-SHA256 with 600,000 iterations and a random salt.
+- `scripts/gate-template.html`: the markup and copy of the password form.
+- `js/gate.js` and `css/gate.css`: unlocking in the browser and the look of the form.
+
+After editing a gated page, from the repository root (needs Node 18 or later):
+
+```sh
+node scripts/gate.mjs
+```
+
+It asks for the password, checks it against the current one, and rewrites `NAME.html`. Commit that file, never the `.src.html`. To change the password, run `node scripts/gate.mjs --new-password`; everyone needs the new one afterwards.
+
+Anyone can download the encrypted part and guess passwords offline, so the password is the whole protection: use 4 or more random words from a password manager.
+
 ## Run it locally
 
 ```sh

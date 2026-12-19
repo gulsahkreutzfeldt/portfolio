@@ -996,19 +996,25 @@ function initReadingCursor() {
 
 /* ---------- Start ---------- */
 
-initProgressBar();
-initDonut();
-initFullWidthBands(); // before anything that measures the bands
-initSideNavigation();
-initBeforeAfterSlider();
-initTableZones();
-document.querySelectorAll('.zones.ba, .callouts').forEach(initAnnotations);
-initSystemMap();
-initDistrustLoop();
-initImageViewer(); // after initAnnotations, so the lines can follow a lifted screenshot
-initPrototypeFrame();
-initSetupPanel();
-initReadingCursor();
+function start() {
+  initProgressBar();
+  initDonut();
+  initFullWidthBands(); // before anything that measures the bands
+  initSideNavigation();
+  initBeforeAfterSlider();
+  initTableZones();
+  document.querySelectorAll('.zones.ba, .callouts').forEach(initAnnotations);
+  initSystemMap();
+  initDistrustLoop();
+  initImageViewer(); // after initAnnotations, so the lines can follow a lifted screenshot
+  initPrototypeFrame();
+  initSetupPanel();
+  initReadingCursor();
+}
+
+// js/gate.js sets caseStudyGate when part of the page is password protected: start once it is open.
+if (window.caseStudyGate) window.caseStudyGate.then(start);
+else start();
 
 /* Go back: return to the previous page when it was this site, else open the work section. */
 document.querySelectorAll('.js-back').forEach((link) => {

@@ -1,0 +1,4 @@
+# Plaintext sources of password-gated pages, and confidential images they inline.
+# scripts/gate.mjs encrypts them into the public NAME.html. Never commit these.
+*.src.html
+private/
